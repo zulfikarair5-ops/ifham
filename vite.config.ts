@@ -31,9 +31,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
+        globIgnores: ['fonts/qpc-v1/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: base + 'index.html',
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith(base + 'fonts/qpc-v1/') || url.pathname.startsWith(base + 'data/mushaf/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'ifham-mushaf', expiration: { maxEntries: 1300 } },
+          },
           {
             urlPattern: ({ url }) => url.pathname.startsWith(base + 'data/roots/') || url.pathname.startsWith(base + 'data/ayat/'),
             handler: 'CacheFirst',

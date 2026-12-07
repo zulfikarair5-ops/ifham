@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, type Ayah, type Card } from '../data';
+import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
 import { back, route, toast, Bar, LargeTitle, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
@@ -96,7 +96,7 @@ export function Reader({ n }: { n: number }) {
         <span class="foot muted b">{page} / {PAGES}</span>
         <button class="round" onClick={() => goPage(page - 1)} disabled={page <= 1} aria-label="Muka surat sebelumnya"><IconArrow /></button>
       </div>
-      {sel && ayat[sel.s] && (() => { const ay = ayat[sel.s][sel.a]; return <WordSheet s={sel.s} a={sel.a} word={ay[0][sel.w]} cards={wordCards(ay[2]?.[sel.w])} tr={ay[1]} onClose={() => setSel(null)} />; })()}
+      {sel && ayat[sel.s] && (() => { const ay = ayat[sel.s][sel.a]; if (!ay || !ay[0][sel.w]) return null; return <WordSheet s={sel.s} a={sel.a} word={ay[0][sel.w]} cards={wordCards(ay[2]?.[sel.w])} tr={ay[1]} onClose={() => setSel(null)} />; })()}
     </div>
   );
 }
@@ -112,30 +112,41 @@ function pageAyat(p: number): [number, number][] {
 }
 
 function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; known: Record<string, number> }) {
-  const list = pageAyat(p);
+  const [lines, setLines] = useState<MLine[] | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const ready = list.every(([s]) => ayat[s]);
-  // shrink the type until the page fits the screen, like a printed page
+  useEffect(() => { let live = true; loadMushafPage(p).then((l) => live && setLines(l)); return () => { live = false; }; }, [p]);
+  // size the page like print: widest line fills the width, 15 lines fill the height
   useLayoutEffect(() => {
-    const el = ref.current; if (!el || !ready) return;
-    const max = 26 * state.value.arabicScale, min = 14;
-    let f = max; el.style.fontSize = f + 'px';
-    while (el.scrollHeight > el.clientHeight + 1 && f > min) { f -= 1; el.style.fontSize = f + 'px'; }
-  }, [ready, p, state.value.arabicScale]);
-  if (!ready) return <div class="mtext"><Skeleton rows={6} /></div>;
-  const blocks: any[] = []; let run: any[] = [];
-  const flush = () => { if (run.length) { blocks.push(<p class="ar mflow" lang="ar" key={'r' + blocks.length}>{run}</p>); run = []; } };
-  for (const [s, a] of list) {
-    const ay = ayat[s][a - 1];
-    if (a === 1) {
-      flush();
-      blocks.push(<div class="surah-head" key={'h' + s}><span class="ar" lang="ar">سُورَةُ {surahName(s).ar}</span></div>);
-      if (s !== 1 && s !== 9) blocks.push(<p class="basmala ar" lang="ar" key={'b' + s}>{BASMALA}</p>);
-    }
-    run.push(<span key={s + ':' + a}>{ay[0].map((word, wi) => <><span class={'w' + status(wordCards(ay[2]?.[wi]), known)} data-s={s} data-a={a - 1} data-w={wi}>{word}</span>{' '}</>)}<span class="end">{arNum(a)}</span>{' '}</span>);
-  }
-  flush();
-  return <div class="mtext" ref={ref}>{blocks}</div>;
+    const el = ref.current; if (!el || !lines) return;
+    const fit = () => {
+      el.style.fontSize = '100px';
+      const rows = [...el.querySelectorAll<HTMLElement>('.mline.t')];
+      for (const r of rows) r.style.justifyContent = 'flex-start';
+      const nats = rows.map((r) => r.scrollWidth); const wide = Math.max(1, ...nats);
+      const W = el.clientWidth - 4, H = el.clientHeight;
+      const byW = (W / wide) * 100, byH = H / (lines.length * 1.62);
+      const fs = Math.min(byW, byH);
+      el.style.fontSize = fs.toFixed(2) + 'px';
+      rows.forEach((r, k) => { r.style.justifyContent = p <= 2 || nats[k] < wide * 0.75 ? 'center' : 'space-between'; });
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
+  }, [lines]);
+  if (!lines) return <div class="mtext"><Skeleton rows={6} /></div>;
+  const stat = (s: number, a: number, w: number) => { const ay = ayat[s]?.[a - 1]; return ay ? status(wordCards(ay[2]?.[w - 1]), known) : ''; };
+  return (
+    <div class={'mtext qpc' + (p <= 2 ? ' opening' : '')} ref={ref} style={{ fontFamily: `qpc${p}` }}>
+      {lines.map((l, i) => l[0] === 'h' ? (
+        <div class="mline surah-head" key={i}><span class="ar" lang="ar">سُورَةُ {surahName(l[1]).ar}</span></div>
+      ) : l[0] === 'b' ? (
+        <div class="mline basm" key={i}><span class="ar" lang="ar">{BASMALA}</span></div>
+      ) : (
+        <div class="mline t" key={i} dir="rtl">
+          {l[1].map(([s, a, w, g]) => <span class={'w' + stat(s, a, w)} data-s={s} data-a={a - 1} data-w={w - 1} key={s + ':' + a + ':' + w}>{g}</span>)}
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
