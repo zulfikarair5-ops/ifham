@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
-import { surahName, juzList, type Card } from '../data';
+import { surahName, type Card } from '../data';
 import { state, save } from '../store';
 import { portionCoverage, unknownIn, currentCard, fmt, pct } from '../logic';
 import { go, back, Bar, TopBar, Skeleton, Empty, IconArrow, IconBook, IconChevron } from '../ui';
 import { startSession } from './Card';
 
-const juzStart = (j: number) => { const x = juzList()[j - 1] || [1, 1]; return `${x[0]}?a=${x[1]}`; };
 
 /** one surah or juz: coverage, read, learn its words */
 export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
@@ -20,17 +19,19 @@ export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
   const what = kind === 'juz' ? 'juzuk' : 'surah';
   return (
     <div class="stack">
-      <TopBar title={S ? S.ms : `Juz ${n}`} onBack={() => back('/baca')} right={S ? <span class="ar title-ar" lang="ar">{S.ar}</span> : undefined} />
+      <TopBar title={S ? S.ms : `Juz ${n}`} onBack={() => back(S ? '/baca' : '/kemajuan')} right={S ? <span class="ar title-ar" lang="ar">{S.ar}</span> : undefined} />
       <div class="panel">
         <div class="big">{pc === null ? '…' : pct(pc)}%</div>
         <div class="foot muted" style={{ marginBottom: '10px' }}>perkataan dalam {what} ini anda fahami{S ? ` · ${S.ayat} ayat` : ''}</div>
         <Bar value={pc || 0} />
       </div>
-      <button class="btn btn-accent" onClick={() => go(`/baca/${S ? n : juzStart(n)}`)}>
-        <span>Baca {what} ini</span><span class="arrow"><IconBook /></span>
-      </button>
+      {S && (
+        <button class="btn btn-accent" onClick={() => go(`/baca/${n}`)}>
+          <span>Baca surah ini</span><span class="arrow"><IconBook /></span>
+        </button>
+      )}
       {list && list.length > 0 && (
-        <button class="btn btn-dark" onClick={startFocus}>
+        <button class={'btn ' + (S ? 'btn-dark' : 'btn-accent')} onClick={startFocus}>
           <span>{focused ? 'Sambung belajar' : 'Belajar perkataan'} {what} ini</span><IconArrow />
         </button>
       )}

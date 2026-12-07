@@ -265,7 +265,7 @@ for (const S of surahs) {
 const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify(cards), 6);
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
-fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ }));
+fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ, pages: JSON.parse(read('pages.json')) }));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 
 // worksheet for drafting meanings
