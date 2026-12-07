@@ -52,12 +52,12 @@ export function Home() {
 
       <div class="stat-grid">
         <div class="panel stat"><div class="foot muted">Hari ini</div><div class="n">{fmt(td)}</div><div class="foot muted">perkataan baharu</div></div>
-        <a class="panel stat" href="#/baca?t=faham"><div class="foot muted">Jumlah difahami</div><div class="n">{fmt(kc)}</div><div class="foot muted">daripada {fmt(ix.cards.length)}</div></a>
+        <a class="panel stat" href="#/kemajuan?t=faham"><div class="foot muted">Jumlah difahami</div><div class="n">{fmt(kc)}</div><div class="foot muted">daripada {fmt(ix.cards.length)}</div></a>
       </div>
 
       <div class="section">Belajar ikut</div>
       <div class="group">
-        <Row href="#/baca" title="Surah tertentu" sub="Fokus pada perkataan dalam surah yang anda baca" />
+        <Row href="#/kemajuan?t=surah" title="Surah tertentu" sub="Fokus pada perkataan dalam surah yang anda baca" />
       </div>
 
       {needExport && (

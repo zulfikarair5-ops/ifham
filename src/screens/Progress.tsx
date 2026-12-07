@@ -2,8 +2,9 @@ import { useEffect, useState } from 'preact/hooks';
 import { idx } from '../data';
 import { state, knownCount } from '../store';
 import { coveragePct, portionCoverage, catProgress, fmt, pct } from '../logic';
-import { Bar, LargeTitle, Row } from '../ui';
-import { SurahRows } from './Read';
+import { route, go, Bar, LargeTitle, Seg } from '../ui';
+import { SurahRows, ContinueReading } from './Read';
+import { Words } from './Words';
 
 const DAY = ['A', 'I', 'S', 'R', 'K', 'J', 'S'];
 
@@ -17,6 +18,7 @@ function last7(known: Record<string, number>) {
 }
 
 export function Progress() {
+  const tab = (route.value.match(/[?&]t=(\w+)/)?.[1] || 'ringkasan') as 'ringkasan' | 'surah' | 'faham';
   const ix = idx();
   const [pc, setPc] = useState<{ juz: number[]; surah: number[] } | null>(null);
   useEffect(() => { portionCoverage().then(setPc); }, [state.value.known]);
@@ -29,6 +31,12 @@ export function Progress() {
   return (
     <div class="stack">
       <LargeTitle title="Kemajuan" />
+      <Seg label="Paparan" value={tab} onChange={(t) => go(t === 'ringkasan' ? '/kemajuan' : `/kemajuan?t=${t}`, true)} options={[['ringkasan', 'Ringkasan'], ['surah', 'Surah'], ['faham', 'Difahami']]} />
+      {tab === 'faham' ? <Words /> : tab === 'surah' ? <>
+        <ContinueReading />
+        <div class="foot muted" style={{ margin: '0 4px' }}>Peratus perkataan dalam setiap surah yang anda fahami. Tekan surah untuk baca atau belajar perkataannya.</div>
+        <SurahRows pc={pc} />
+      </> : <>
       <div class="panel">
         <div class="foot muted">Liputan Al-Quran</div>
         <div class="display">{pct(cov)}<small>%</small></div>
@@ -47,9 +55,6 @@ export function Progress() {
         ))}
       </div>
 
-      <div class="section">Ikut surah</div>
-      <SurahRows pc={pc} />
-
       <div class="section">Ikut jenis kata</div>
       <div class="panel stack" style={{ gap: '16px' }}>
         {ix.cats.map((c) => { const p = cp[c.id]; const v = p ? (p.occKnown / p.occ) * 100 : 0; return (
@@ -60,9 +65,7 @@ export function Progress() {
         ); })}
       </div>
 
-      <div class="group">
-        <Row href="#/baca?t=faham" title="Senarai sudah faham" right={<span class="muted">{fmt(knownCount.value)}</span>} />
-      </div>
+      </>}
     </div>
   );
 }
