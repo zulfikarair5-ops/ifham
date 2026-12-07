@@ -101,8 +101,8 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       {!d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
         <>
           <Ayat d={d} example />
+          {g && <RootFamily g={g} self={id} root={c.root} lemma={c.lemma} meaning={c.meaning} own={d.forms} />}
           <div class="group" style={{ marginTop: '12px' }}>
-            {g && <DerivsDisclosure g={g} self={id} root={c.root} />}
             <Disclosure k="nahu" title="Tatabahasa" sub={d.sarf?.bab ? `${d.posMs} · ${d.sarf.bab}` : d.posMs}><Facts d={d} root={c.root} /></Disclosure>
             {d.forms.length > 1 && (
               <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${fmt(d.nForms)} bentuk berbeza`}><Forms d={d} /></Disclosure>
@@ -215,24 +215,43 @@ function Facts({ d, root }: { d: LemmaDetail; root: string }) {
   );
 }
 
-function DerivsDisclosure({ g, self, root }: { g: GroupDetail; self: string; root: string }) {
+/** words sharing this root, shown open on the card: lemma, meaning and how it appears in the Quran */
+function RootFamily({ g, self, root, lemma, meaning, own }: { g: GroupDetail; self: string; root: string; lemma: string; meaning: string; own: [string, number][] }) {
+  const [all, setAll] = useState(false);
   const others = groupCards(g.id).filter((x) => x.id !== self);
-  if (!root && !others.length) return null;
+  if (!root || !others.length) return null;
+  const forms = new Map(g.lemmas.map((l) => [l.id, l.forms] as const));
+  const list = all ? others : others.slice(0, 5);
   return (
-    <Disclosure k="akar" title={<>Akar {root ? <bdi class="ar rootinline" lang="ar">{root}</bdi> : null}</>} sub={others.length ? `${others.length} perkataan lain dari akar ini` : 'Tiada terbitan lain'}>
-      <div class="chips">
-        {others.slice(0, 30).map((o) => {
+    <section class="family" aria-label="Perkataan lain dari akar yang sama">
+      <div class="family-h">
+        <div class="grow"><div class="t">Sekeluarga akar <bdi class="ar rootinline" lang="ar">{root}</bdi></div><div class="s">{others.length} perkataan lain · faham satu, mudah faham semua</div></div>
+      </div>
+      <div class="family-list">
+        <div class="famrow self">
+          <span class="ar lem" lang="ar">{lemma}</span>
+          <div class="grow" style={{ minWidth: 0 }}>
+            <div class="t">{meaning || '—'} <span class="here">· kad ini</span></div>
+            {own.length > 0 && <div class="fs" lang="ar" dir="rtl">{own.slice(0, 3).map(([f]) => <span class="ar" key={f}>{f}</span>)}</div>}
+          </div>
+        </div>
+        {list.map((o) => {
           const k = isKnown(o.id);
+          const fs = (forms.get(o.id) || []).slice(0, 3);
           return (
-            <a class="derivchip" href={`#/kad/${o.id}`} key={o.id}>
-              <span class="ar" lang="ar">{o.lemma}</span>
-              <span class="m">{o.meaning}</span>
-              <span class={'st' + (k ? ' on' : '')}>{k ? <IconCheck /> : <span class="cnt">{o.freq}</span>}</span>
+            <a class="famrow" href={`#/kad/${o.id}`} key={o.id}>
+              <span class="ar lem" lang="ar">{o.lemma}</span>
+              <div class="grow" style={{ minWidth: 0 }}>
+                <div class="t">{o.meaning || '—'}</div>
+                {fs.length > 0 && <div class="fs" lang="ar" dir="rtl">{fs.map(([f]) => <span class="ar" key={f}>{f}</span>)}</div>}
+              </div>
+              <span class={'st' + (k ? ' on' : '')} aria-label={k ? 'Difahami' : `muncul ${o.freq} kali`}>{k ? <IconCheck /> : <span class="cnt">{fmt(o.freq)}</span>}</span>
             </a>
           );
         })}
       </div>
-    </Disclosure>
+      {others.length > 5 && <button class="linkbtn" onClick={() => setAll(!all)}>{all ? 'Tunjuk kurang' : `Tunjuk ${others.length - 5} lagi`}</button>}
+    </section>
   );
 }
 

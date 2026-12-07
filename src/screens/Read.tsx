@@ -17,8 +17,6 @@ const status = (cards: Card[], known: Record<string, number>) => {
 };
 
 export function ReadList() {
-  const [pc, setPc] = useState<{ surah: number[] } | null>(null);
-  useEffect(() => { portionCoverage().then(setPc); }, [state.value.known]);
   const tab = route.value.includes('t=faham') ? 'faham' : 'surah';
   const lp = state.value.lastPage;
   const lastS = lp ? (pageList()[lp - 1] || [0])[0] : state.value.lastRead;
@@ -35,24 +33,24 @@ export function ReadList() {
         </a>
       )}
       <div class="section">114 surah</div>
-      <SurahRows pc={pc} />
+      <SurahRows pc={null} plain />
       </>}
     </div>
   );
 }
 
 /** 114 surah rows with understood-word coverage */
-export function SurahRows({ pc }: { pc: { surah: number[] } | null }) {
+export function SurahRows({ pc, plain }: { pc: { surah: number[] } | null; plain?: boolean }) {
   return (
     <div class="group">
       {surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
-        <a class="lrow surah" href={`#/baca/surah/${s.n}`} key={s.n}>
+        <a class="lrow surah" href={plain ? `#/baca/${s.n}` : `#/baca/surah/${s.n}`} key={s.n}>
           <span class="no">{s.n}</span>
           <div class="grow">
             <div class="row" style={{ gap: '8px' }}><span class="t grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
-            <div class="minibar"><Bar value={p} /></div>
+            {plain ? <div class="s">{s.ayat} ayat · muka surat {pageOf(s.n, 1)}</div> : <div class="minibar"><Bar value={p} /></div>}
           </div>
-          <span class="p">{pc ? pct(p) + '%' : ''}</span>
+          {!plain && <span class="p">{pc ? pct(p) + '%' : ''}</span>}
         </a>
       ); })}
     </div>
