@@ -104,7 +104,7 @@ export function Words() {
                   <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">{c.root ? <bdi lang="ar">{c.root}</bdi> : 'tanpa akar'} · muncul {fmt(c.freq)} kali</div></div>
                 </a>
                 {tab === 'faham' ? (
-                  <button class="okdot btnhit" onClick={() => { setKnown(c.id, false); toast('Tanda faham dibuang', { label: 'Buat asal', run: () => setKnown(c.id, true) }); }} aria-label={`Buang tanda faham: ${c.meaning}`}><IconCheck /></button>
+                  <button class="okdot btnhit" onClick={() => { setKnown(c.id, false); toast('Tanda faham dibuang', { label: 'Undur', run: () => setKnown(c.id, true) }); }} aria-label={`Buang tanda faham: ${c.meaning}`}><IconCheck /></button>
                 ) : k ? <span class="okdot" aria-label="Difahami"><IconCheck /></span> : <span class="chev"><IconChevron /></span>}
               </div>
             );

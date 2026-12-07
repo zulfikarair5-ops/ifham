@@ -47,11 +47,11 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const undo = () => { setKnown(id, false); const s2 = session.value; if (s2) session.value = { ...s2, done: Math.max(0, s2.done - 1), known: Math.max(0, s2.known - 1) }; go(`/kad/${id}?s=1`, true); };
   const faham = () => {
     setKnown(id, true);
-    if (seq) { step(true); toast('Ditanda faham', { label: 'Buat asal', run: undo }); goNext(); }
-    else toast('Ditanda faham', { label: 'Buat asal', run: () => setKnown(id, false) });
+    if (seq) { step(true); toast('Ditanda faham', { label: 'Undur', run: undo }); goNext(); }
+    else toast('Ditanda faham', { label: 'Undur', run: () => setKnown(id, false) });
   };
   const langkau = () => { step(false); goNext(); };
-  const unmark = () => { setKnown(id, false); toast('Tanda faham dibuang', { label: 'Buat asal', run: () => setKnown(id, true) }); };
+  const unmark = () => { setKnown(id, false); toast('Tanda faham dibuang', { label: 'Undur', run: () => setKnown(id, true) }); };
 
   // swipe (sequence mode only): left = langkau, right = previous card
   const onStart = (e: TouchEvent) => { if (!seq) return; const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, dx: 0 }; };
