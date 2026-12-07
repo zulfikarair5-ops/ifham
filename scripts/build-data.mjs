@@ -10,6 +10,8 @@ const OUT = path.join(ROOT, 'public', 'data');
 const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
 const sha = (s, n = 8) => crypto.createHash('sha1').update(s).digest('hex').slice(0, n);
 
+// KFGQPC Uthmanic Hafs has no glyph for U+06DF (small high rounded zero); it draws that sign as U+06E0
+const J = (o) => JSON.stringify(o).replace(/\u06DF/g, '\u06E0');
 const surahs = JSON.parse(read('surah.json'));
 const cats = JSON.parse(read('categories.json')).categories;
 const tags = JSON.parse(read('tags.json'));
@@ -253,17 +255,17 @@ for (const G of gList) {
       occ: L.occ.join(','),
     })),
   };
-  fs.writeFileSync(path.join(OUT, 'roots', G.id + '.json'), JSON.stringify(detail));
+  fs.writeFileSync(path.join(OUT, 'roots', G.id + '.json'), J(detail));
 }
 
 for (const S of surahs) {
   const ay = [];
   for (let a = 1; a <= S.ayat; a++) { const k = S.n + ':' + a; const wl = wordLem[k] || []; ay.push([tanzil[k], basmeih[k] || '', tanzil[k].map((_, i) => (wl[i] || []).map((L) => L.order).join('.'))]); }
-  fs.writeFileSync(path.join(OUT, 'ayat', S.n + '.json'), JSON.stringify(ay));
+  fs.writeFileSync(path.join(OUT, 'ayat', S.n + '.json'), J(ay));
 }
 
 const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify(cards), 6);
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
+fs.writeFileSync(path.join(OUT, 'index.json'), J({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
 fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ, pages: JSON.parse(read('pages.json')) }));
 { // mushaf page layout (Madinah 1405, QPC V1 glyphs), one file per page
