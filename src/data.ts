@@ -98,3 +98,16 @@ export async function downloadAll(onProgress: (done: number, total: number) => v
 const strip = (s: string) => s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s/g, '');
 export const arNorm = strip;
 export const isArabic = (s: string) => /[؀-ۿ]/.test(s);
+
+// ---------- mushaf layout (Madinah 1405, QPC V1 page fonts) ----------
+export type MLine = ['h', number] | ['b'] | ['t', [number, number, number, string][]];
+const mushafCache = new Map<number, Promise<MLine[]>>();
+const fontReady = new Map<number, Promise<unknown>>();
+export function loadMushafPage(p: number) {
+  if (!mushafCache.has(p)) mushafCache.set(p, fetch(`${D}/mushaf/p${p}.json`).then((r) => r.json()));
+  if (!fontReady.has(p)) {
+    const f = new FontFace('qpc' + p, `url(${import.meta.env.BASE_URL}fonts/qpc-v1/p${p}.woff2)`, { display: 'block' });
+    fontReady.set(p, f.load().then((ff) => { (document.fonts as any).add(ff); }).catch(() => {}));
+  }
+  return Promise.all([mushafCache.get(p)!, fontReady.get(p)!]).then(([l]) => l);
+}

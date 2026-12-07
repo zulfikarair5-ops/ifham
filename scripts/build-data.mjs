@@ -266,6 +266,11 @@ const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
 fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ, pages: JSON.parse(read('pages.json')) }));
+{ // mushaf page layout (Madinah 1405, QPC V1 glyphs), one file per page
+  const M = JSON.parse(read('mushaf-v1.json'));
+  fs.mkdirSync(path.join(OUT, 'mushaf'), { recursive: true });
+  M.forEach((pg, i) => fs.writeFileSync(path.join(OUT, 'mushaf', 'p' + (i + 1) + '.json'), JSON.stringify(pg)));
+}
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 
 // worksheet for drafting meanings
