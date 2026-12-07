@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import { idx, downloadAll } from '../data';
 import { state, save, exportJSON, importJSON, resetAll, knownCount } from '../store';
-import { go, back, TopBar, toast, IconArrow } from '../ui';
+import { go, back, TopBar, Row, Seg, ask, toast, IconCheck } from '../ui';
+import type { CatId } from '../data';
 import { fmt } from '../logic';
 
 export function Settings() {
@@ -23,39 +24,53 @@ export function Settings() {
     i.onchange = async () => { const f = i.files?.[0]; if (!f) return; try { importJSON(await f.text()); toast('Kemajuan dipulihkan'); } catch (e: any) { toast(e.message || 'Fail tidak sah'); } };
     i.click();
   };
-  const doReset = () => { if (confirm('Padam semua kemajuan dalam peranti ini? Eksport sandaran dahulu jika perlu.')) { resetAll(); toast('Kemajuan dipadam'); go('/'); } };
-  const doDownload = async () => { setDl('0%'); await downloadAll((d, t) => setDl(Math.round((d / t) * 100) + '%')); setDl('siap'); toast('Semua data tersedia tanpa internet'); };
+  const doReset = () => ask({ title: 'Padam semua kemajuan?', message: `${fmt(knownCount.value)} perkataan yang ditanda faham dan pembetulan makna akan dipadam dari peranti ini. Tindakan ini tidak boleh dibuat asal.`, confirm: 'Padam semua', destructive: true, run: () => { resetAll(); toast('Kemajuan dipadam'); go('/'); } });
+  const toggleCat = (id: CatId) => { const on = s.cats.includes(id); if (on && s.cats.length === 1) return toast('Pilih sekurang-kurangnya satu jenis'); save({ cats: on ? s.cats.filter((c) => c !== id) : [...s.cats, id] }); };
+  const doDownload = async () => { if (dl && dl !== 'siap') return; setDl('0%'); await downloadAll((d, t) => setDl(Math.round((d / t) * 100) + '%')); setDl('siap'); toast('Semua data tersedia tanpa internet'); };
 
   return (
-    <div class="stack" style={{ gap: '14px' }}>
-      <div class="topbar"><div class="title" style={{ fontSize: '30px' }}>Tetapan</div></div>
+    <div class="stack">
+      <TopBar title="Tetapan" onBack={() => back('/')} />
 
+      <div class="section">Paparan</div>
       <div class="panel">
-        <div class="row"><b class="grow">Saiz tulisan Arab</b><span class="muted" style={{ fontWeight: 700 }}>{Math.round(s.arabicScale * 100)}%</span></div>
+        <div class="row"><span class="grow headline">Saiz tulisan Arab</span><span class="muted b">{Math.round(s.arabicScale * 100)}%</span></div>
         <div class="ar center" lang="ar" style={{ fontSize: `calc(40px * ${s.arabicScale})`, lineHeight: 1.9, margin: '6px 0' }}>عَلِمَ</div>
         <input type="range" min="0.8" max="1.6" step="0.1" value={s.arabicScale} onInput={(e) => save({ arabicScale: +(e.target as HTMLInputElement).value })} aria-label="Saiz tulisan Arab" />
       </div>
-
       <div class="panel row">
-        <b class="grow">Tema</b>
-        <div class="seg" style={{ background: 'var(--surface-2)' }}>
-          <button class={s.theme === 'dark' ? 'on' : ''} onClick={() => save({ theme: 'dark' })}>Gelap</button>
-          <button class={s.theme === 'light' ? 'on' : ''} onClick={() => save({ theme: 'light' })}>Cerah</button>
-        </div>
+        <span class="grow headline">Tema</span>
+        <Seg label="Tema" value={s.theme} onChange={(v) => save({ theme: v })} options={[['dark', 'Gelap'], ['light', 'Cerah']]} />
       </div>
 
-      <div class="label" style={{ margin: '10px 4px 0' }}>Kemajuan</div>
-      <div class="setgroup">
-        <button class="setrow" onClick={doExport}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Eksport kemajuan</div><div class="s">{fmt(knownCount.value)} perkataan · {Object.keys(s.edits).length} pembetulan makna</div></div><IconArrow size={20} /></button>
-        <button class="setrow" onClick={doImport}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Import kemajuan</div><div class="s">Pulihkan dari fail sandaran JSON</div></div><IconArrow size={20} /></button>
-        <button class="setrow" onClick={() => save({ onboarded: false })}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Tanda pantas perkataan biasa</div><div class="s">Buka semula skrin permulaan</div></div><IconArrow size={20} /></button>
-        <button class="setrow" onClick={doReset}><div class="grow" style={{ textAlign: 'left' }}><div class="t" style={{ color: '#ff6b5b' }}>Set semula</div><div class="s">Padam semua kemajuan dalam peranti ini</div></div></button>
+      <div class="section">Pembelajaran</div>
+      <div class="foot muted" style={{ margin: '-6px 4px 0' }}>Jenis perkataan yang muncul dalam giliran kad.</div>
+      <div class="group">
+        {idx().cats.map((c) => { const on = s.cats.includes(c.id); return (
+          <button class="lrow" key={c.id} onClick={() => toggleCat(c.id)} role="checkbox" aria-checked={on}>
+            <span class="grow t">{c.ms}</span>
+            <span class={'check' + (on ? ' on' : '')}>{on && <IconCheck />}</span>
+          </button>
+        ); })}
+      </div>
+      <div class="group">
+        <Row onClick={() => save({ onboarded: false })} title="Tanda pantas perkataan biasa" sub="Pilih perkataan yang sudah anda tahu dari 50 teratas" />
       </div>
 
-      <div class="label" style={{ margin: '10px 4px 0' }}>Data</div>
-      <div class="setgroup">
-        <button class="setrow" onClick={doDownload} disabled={!!dl && dl !== 'siap'}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Muat turun semua untuk luar talian</div><div class="s">{dl ? `Kemajuan: ${dl}` : 'Kira-kira 12 MB'}</div></div><IconArrow size={20} /></button>
-        <button class="setrow" onClick={() => go('/tetapan/sumber')}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Sumber dan lesen</div><div class="s">Versi data {idx().version}</div></div><IconArrow size={20} /></button>
+      <div class="section">Sandaran</div>
+      <div class="group">
+        <Row onClick={doExport} title="Eksport kemajuan" sub={`${fmt(knownCount.value)} perkataan · ${Object.keys(s.edits).length} pembetulan makna`} />
+        <Row onClick={doImport} title="Import kemajuan" sub="Pulihkan dari fail sandaran" />
+      </div>
+
+      <div class="section">Data</div>
+      <div class="group">
+        <Row onClick={doDownload} title="Muat turun untuk luar talian" sub={dl ? (dl === 'siap' ? 'Siap. Semua data tersedia tanpa internet' : `Memuat turun ${dl}`) : 'Kira-kira 12 MB'} chevron={!dl} />
+        <Row href="#/tetapan/sumber" title="Sumber dan lesen" sub={`Versi data ${idx().version}`} />
+      </div>
+
+      <div class="group">
+        <Row onClick={doReset} title="Padam semua kemajuan" danger chevron={false} />
       </div>
     </div>
   );

@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
-import { loadSurah, surahList, surahName, byOrder, type Ayah, type Card } from '../data';
+import { signal } from '@preact/signals';
+import { loadSurah, surahList, surahName, byOrder, juzList, type Ayah, type Card } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { go, back, route, toast, Bar, TopBar, IconArrow, IconCheck } from '../ui';
+import { go, back, route, toast, Bar, TopBar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron } from '../ui';
+
+const listMode = signal<'surah' | 'juz'>('surah');
 
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
@@ -14,27 +17,40 @@ const status = (cards: Card[], known: Record<string, number>) => {
 };
 
 export function ReadList() {
-  const [pc, setPc] = useState<number[] | null>(null);
-  useEffect(() => { portionCoverage().then((p) => setPc(p.surah)); }, [state.value.known]);
+  const [pc, setPc] = useState<{ surah: number[]; juz: number[] } | null>(null);
+  useEffect(() => { portionCoverage().then(setPc); }, [state.value.known]);
   const last = state.value.lastRead;
+  const mode = listMode.value;
+  const juz = juzList();
   return (
-    <div class="stack" style={{ gap: '14px' }}>
-      <div class="topbar"><div class="title" style={{ fontSize: '30px' }}>Baca</div></div>
-      <div class="muted" style={{ fontSize: '14px', margin: '-8px 4px 0' }}>Perkataan yang sudah anda fahami ditanda <b style={{ color: 'var(--accent-text)' }}>hijau</b>. Ketik mana-mana perkataan untuk melihat maknanya.</div>
+    <div class="stack">
+      <LargeTitle title="Baca" />
       {last > 0 && (
-        <button class="btn btn-accent" onClick={() => go(`/baca/${last}`)}>
-          <span>Sambung · {surahName(last).ms}</span><span class="arrow"><IconArrow /></span>
-        </button>
+        <a class="panel row" href={`#/baca/${last}`}>
+          <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(last).ms}</div></div>
+          <span class="ar title-ar" lang="ar">{surahName(last).ar}</span>
+          <span class="chev"><IconChevron /></span>
+        </a>
       )}
-      <div class="stack" style={{ gap: '8px' }}>
-        {surahList().map((s) => { const p = pc ? pc[s.n] : 0; return (
-          <a class="surahrow" href={`#/baca/${s.n}`} key={s.n}>
+      <Seg label="Senarai" value={mode} onChange={(v) => (listMode.value = v)} options={[['surah', 'Surah'], ['juz', 'Juzuk']]} />
+      <div class="group">
+        {mode === 'surah' ? surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
+          <a class="lrow surah" href={`#/baca/surah/${s.n}`} key={s.n}>
             <span class="no">{s.n}</span>
             <div class="grow">
-              <div class="row" style={{ gap: '8px' }}><span class="nm grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
-              <div style={{ marginTop: '6px' }}><Bar value={p} /></div>
+              <div class="row" style={{ gap: '8px' }}><span class="t grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
+              <div class="minibar"><Bar value={p} /></div>
             </div>
-            <span class="p">{pct(p)}%</span>
+            <span class="p">{pc ? pct(p) + '%' : ''}</span>
+          </a>
+        ); }) : Array.from({ length: 30 }, (_, i) => { const p = pc ? pc.juz[i + 1] : 0; const st = juz[i]; return (
+          <a class="lrow surah" href={`#/baca/juz/${i + 1}`} key={i}>
+            <span class="no">{i + 1}</span>
+            <div class="grow">
+              <div class="row" style={{ gap: '8px' }}><span class="t grow">Juz {i + 1}</span><span class="s">{st ? `${surahName(st[0]).ms} ${st[0]}:${st[1]}` : ''}</span></div>
+              <div class="minibar"><Bar value={p} /></div>
+            </div>
+            <span class="p">{pc ? pct(p) + '%' : ''}</span>
           </a>
         ); })}
       </div>
@@ -69,15 +85,16 @@ export function Reader({ n }: { n: number }) {
 
   return (
     <div>
-      <TopBar title={S.ms} onBack={() => back('/baca')} right={<span class="ar" lang="ar" style={{ fontSize: '24px' }}>{S.ar}</span>} />
-      <div class="panel" style={{ padding: '14px 18px', marginBottom: '12px' }}>
-        <div class="row" style={{ fontSize: '13px', fontWeight: 700, marginBottom: '8px' }}>
+      <TopBar title={S.ms} onBack={() => back('/baca')} right={<span class="ar title-ar" lang="ar">{S.ar}</span>} />
+      <div class="panel" style={{ padding: '14px 16px', marginBottom: '12px' }}>
+        <div class="row foot b" style={{ marginBottom: '8px' }}>
           <span class="grow">{pc === null ? '…' : pct(pc)}% difahami · {S.ayat} ayat</span>
-          <button class={'pill' + (showTr ? ' on' : '')} style={{ height: '32px' }} onClick={() => save({ showTr: !showTr })} aria-pressed={showTr}>Terjemahan</button>
+          <button class={'pill' + (showTr ? ' on' : '')} onClick={() => save({ showTr: !showTr })} aria-pressed={showTr}>Terjemahan</button>
         </div>
         <Bar value={pc || 0} />
+        <div class="foot muted" style={{ marginTop: '8px' }}>Perkataan <span class="accent-text b">berwarna</span> sudah anda fahami. Ketik mana-mana perkataan untuk maknanya.</div>
       </div>
-      {!ayat ? <div class="muted center" style={{ padding: '30px' }}>Memuat…</div> : (
+      {!ayat ? <Skeleton rows={4} /> : (
         <div class="reader" onClick={onTap}>
           {n !== 1 && n !== 9 && <p class="basmala ar" lang="ar">{BASMALA}</p>}
           {showTr ? ayat.map((ay, i) => (
@@ -99,27 +116,25 @@ export function Reader({ n }: { n: number }) {
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
   const known = state.value.known;
-  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Ditanda faham' : 'Tanda faham dibuang'); };
+  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Ditanda faham' : 'Tanda faham dibuang', { label: 'Buat asal', run: () => setKnown(c.id, !on) }); };
   return (
-    <div class="sheet-bg" onClick={onClose}>
-      <div class="sheet stack" onClick={(e) => e.stopPropagation()}>
+    <Sheet onClose={onClose} label="Makna perkataan">
         <div class="row">
-          <span class="muted grow" style={{ fontSize: '13px', fontWeight: 700 }}>{surahName(s).ms} {s}:{a + 1}</span>
+          <span class="foot b muted grow">{surahName(s).ms} {s}:{a + 1}</span>
           <span class="ar" lang="ar" style={{ fontSize: '40px', lineHeight: 1.6 }}>{word}</span>
         </div>
-        {!cards.length && <div class="muted">Tiada data perkataan.</div>}
+        {!cards.length && <div class="muted">Tiada data untuk perkataan ini.</div>}
         {cards.map((c) => { const k = !!known[c.id]; return (
           <div class="wordrow" key={c.id}>
             <a class="grow row" href={`#/kad/${c.id}`} style={{ gap: '12px', minWidth: 0 }}>
               <span class="ar" lang="ar">{c.lemma}</span>
-              <div class="grow" style={{ minWidth: 0 }}><div class="t">{c.meaning || '—'}</div><div class="s">{fmt(c.freq)}× dalam Quran · lihat kad ›</div></div>
+              <div class="grow" style={{ minWidth: 0 }}><div class="t">{c.meaning || '—'}</div><div class="s">muncul {fmt(c.freq)} kali · lihat kad</div></div>
             </a>
-            <button class={'round' + (k ? ' accent' : '')} onClick={() => toggle(c)} aria-label={k ? 'Nyahtanda faham' : 'Tanda faham'}>{k ? <IconCheck /> : <span style={{ fontSize: '12px', fontWeight: 800 }}>Faham</span>}</button>
+            <button class={'round' + (k ? ' accent' : '')} onClick={() => toggle(c)} aria-label={k ? 'Nyahtanda faham' : 'Tanda faham'}>{k ? <IconCheck /> : <span class="foot b">Faham</span>}</button>
           </div>
         ); })}
-        {tr && <div class="muted" style={{ fontSize: '13px', lineHeight: 1.5 }}>{tr}</div>}
-        {cards.some((c) => known[c.id]) && cards.some((c) => !known[c.id]) ? <div class="muted" style={{ fontSize: '12px' }}>Perkataan ini separuh difahami: sebahagian unsurnya belum difahami.</div> : null}
-      </div>
-    </div>
+        {tr && <div class="foot muted" style={{ lineHeight: 1.5 }}>{tr}</div>}
+        {cards.some((c) => known[c.id]) && cards.some((c) => !known[c.id]) ? <div class="foot muted">Perkataan ini separuh difahami: sebahagian unsurnya belum difahami.</div> : null}
+    </Sheet>
   );
 }
