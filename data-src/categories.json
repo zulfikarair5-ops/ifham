@@ -1,0 +1,10 @@
+{
+  "categories": [
+    {"id": "verb", "ms": "Kata kerja", "ar": "فعل", "tags": ["V"]},
+    {"id": "noun", "ms": "Kata nama", "ar": "اسم", "tags": ["N"]},
+    {"id": "adj", "ms": "Kata sifat", "ar": "صفة", "tags": ["ADJ"]},
+    {"id": "propn", "ms": "Nama khas", "ar": "علم", "tags": ["PN"]},
+    {"id": "pron", "ms": "Kata ganti", "ar": "ضمير", "tags": ["PRON", "DEM", "REL"]},
+    {"id": "part", "ms": "Huruf & partikel", "ar": "حرف", "tags": ["P"]}
+  ]
+}

@@ -1,0 +1,273 @@
+// Ifham data build: Tanzil Uthmani + Quranic Arabic Corpus morphology + Basmeih (JAKIM) translation
+// Usage: node scripts/build-data.mjs  -> writes public/data/*
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const SRC = path.join(ROOT, 'data-src');
+const OUT = path.join(ROOT, 'public', 'data');
+const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
+const sha = (s, n = 8) => crypto.createHash('sha1').update(s).digest('hex').slice(0, n);
+
+const surahs = JSON.parse(read('surah.json'));
+const cats = JSON.parse(read('categories.json')).categories;
+const tags = JSON.parse(read('tags.json'));
+
+// ---------- Juz boundaries (Mushaf Madinah) ----------
+const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const juzOf = (s, a) => { let j = 1; for (let i = 0; i < 30; i++) { const [js, ja] = JUZ[i]; if (s > js || (s === js && a >= ja)) j = i + 1; } return j; };
+
+// ---------- Tanzil text ----------
+const PAUSE = /^[ۖ-ۭ]+$/;
+const tanzil = {}; // "s:a" -> array of display tokens (pause marks attached) ; words only for matching
+for (const line of read('quran-uthmani.txt').split('\n')) {
+  const p = line.split('|'); if (p.length < 3 || line.startsWith('#')) continue;
+  const s = +p[0], a = +p[1];
+  let toks = p[2].trim().split(' ').filter(Boolean);
+  if (a === 1 && s !== 1 && s !== 9) toks = toks.slice(4); // basmala printed as surah header, not part of ayah 1 (as in Corpus)
+  const words = [];
+  for (const t of toks) { if (PAUSE.test(t) && words.length) words[words.length - 1] += ' ' + t; else words.push(t); }
+  tanzil[s + ':' + a] = words;
+}
+const basmeih = {};
+for (const line of read('basmeih-ms.txt').split('\n')) { const i = line.indexOf('|'), j = line.indexOf('|', i + 1); if (j < 0) continue; basmeih[line.slice(0, j).replace('|', ':')] = line.slice(j + 1); }
+
+// ---------- Corpus morphology ----------
+const PGN = /^[123][MF]?[SDP]$/;
+// Pronouns without a lemma in the Corpus (attached and some independent ones) become synthetic lemmas.
+// class key -> [display form, Malay meaning]
+const PRON_CLASS = {
+  'ه|3MS': ['ـهُۥ', 'dia (lelaki); -nya'], 'ها|3FS': ['ـهَا', 'dia (perempuan); -nya'], 'هما|3D': ['ـهُمَا', 'mereka berdua'], 'هم|3MP': ['ـهُمْ', 'mereka'], 'هن|3FP': ['ـهُنَّ', 'mereka (perempuan)'],
+  'ك|2MS': ['ـكَ', 'engkau; -mu'], 'ك|2FS': ['ـكِ', 'engkau (perempuan); -mu'], 'كما|2D': ['ـكُمَا', 'kamu berdua'], 'كم|2MP': ['ـكُمْ', 'kamu (semua)'], 'كن|2FP': ['ـكُنَّ', 'kamu (perempuan)'],
+  'ى|1S': ['ـِى / ـنِى', 'aku; -ku'], 'نا|1P': ['ـنَا', 'kami; kita'],
+  'و|3MP': ['ـُوا۟ / ـُونَ', 'mereka (pelaku)'], 'و|2MP': ['ـُوا۟ / ـُونَ', 'kamu (pelaku)'],
+  'ت|1S': ['ـْتُ', 'aku (pelaku)'], 'ت|2MS': ['ـْتَ', 'engkau (pelaku)'], 'ت|2FS': ['ـْتِ', 'engkau (perempuan, pelaku)'], 'تم|2MP': ['ـْتُمْ', 'kamu (pelaku)'], 'تما|2D': ['ـْتُمَا', 'kamu berdua (pelaku)'], 'تن|2FP': ['ـْتُنَّ', 'kamu (perempuan, pelaku)'],
+  'ا|3D': ['ـَا / ـَانِ', 'mereka berdua (pelaku)'], 'ا|2D': ['ـَا / ـَانِ', 'kamu berdua (pelaku)'], 'ت|3FD': ['ـَتَا', 'mereka berdua (perempuan, pelaku)'],
+  'ن|3FP': ['ـْنَ', 'mereka (perempuan, pelaku)'], 'ن|2FP': ['ـْنَ', 'kamu (perempuan, pelaku)'], 'ى|2FS': ['ـِى / ـِينَ', 'engkau (perempuan, pelaku)'],
+  'هو|3MS': ['هُوَ', 'dia (lelaki)'], 'هى|3FS': ['هِىَ', 'dia (perempuan)'], 'هم!|3MP': ['هُمْ', 'mereka'], 'هما!|3D': ['هُمَا', 'mereka berdua'], 'هن!|3FP': ['هُنَّ', 'mereka (perempuan)'],
+  'أنت|2MS': ['أَنتَ', 'engkau'], 'أنتما|2D': ['أَنتُمَا', 'kamu berdua'], 'أنتم|2MP': ['أَنتُمْ', 'kamu (semua)'], 'أنا|1S': ['أَنَا', 'aku; saya'], 'نحن|1P': ['نَحْنُ', 'kami; kita'],
+};
+const INDEP = new Set(['هو', 'هى', 'هم', 'هما', 'هن', 'أنت', 'أنتم', 'أنتما', 'أنا', 'نحن']);
+function pronClass(form, pgn, suff) {
+  let sk = form.replace(/[^ء-ي]/g, '').replace(/ي/g, 'ى');
+  let p = pgn === '3MD' ? '3D' : pgn === '2MD' ? '2D' : pgn;
+  if (!suff && INDEP.has(sk)) return (['هم', 'هما', 'هن'].includes(sk) ? sk + '!' : sk) + '|' + p;
+  if (sk === 'هىه') return 'هى|3FS';
+  if (p === '1S') return ['ت'].includes(sk) ? 'ت|1S' : 'ى|1S';
+  if (p === '1P') return 'نا|1P';
+  if (['وا', 'و', 'ون', 'ءو'].includes(sk) || (sk === 'ا' && p === '2MP')) return 'و|' + p;
+  if (sk === 'تمو') sk = 'تم'; if (sk === 'كمو') sk = 'كم';
+  if (sk === 'ان') sk = 'ا';
+  if (sk === 'تا') return 'ت|3FD';
+  if (sk === 'ن' && p === '3D') return 'ا|3D';
+  const k = sk + '|' + p;
+  return PRON_CLASS[k] ? k : null;
+}
+const segs = []; // {s,a,w,form,coarse,tag,feats,lem,root,vf,pgn,...}
+for (const line of read('quran-morphology.txt').split('\n')) {
+  if (!line) continue;
+  const [loc, form, coarse, f] = line.split('\t');
+  const [s, a, w] = loc.split(':').map(Number);
+  const feats = f.split('|');
+  const g = (k) => { const x = feats.find((t) => t.startsWith(k + ':')); return x ? x.slice(k.length + 1) : null; };
+  const seg = { s, a, w, form, coarse, feats, tag: feats[0], lem: g('LEM'), root: g('ROOT'), vf: g('VF'), pgn: feats.find((t) => PGN.test(t)) || null, suff: feats.includes('SUFF'), pref: feats.includes('PREF') };
+  if (!seg.lem) {
+    if (seg.tag === 'PRON') { const k = pronClass(form, seg.pgn, seg.suff); if (!k) { console.warn('unclassified pronoun', loc, form, f); continue; } seg.lem = 'PRON:' + k; seg.synthetic = PRON_CLASS[k][0]; seg.pgnKey = k.split('|')[1]; seg.builtinMeaning = PRON_CLASS[k][1]; }
+    else if (seg.tag === 'INL') { seg.lem = form; }
+    else continue; // ADDR suffix (kaf khitab) not counted
+  }
+  segs.push(seg);
+}
+
+// category of a segment
+const catOf = (sg) => {
+  if (sg.coarse === 'V') return 'verb';
+  if (sg.coarse === 'P' || sg.tag === 'INTG') return 'part';
+  if (sg.feats.includes('PN') || sg.tag === 'PN') return 'propn';
+  if (['PRON', 'DEM', 'REL'].includes(sg.tag)) return 'pron';
+  if (sg.feats.includes('ADJ')) return 'adj';
+  return 'noun';
+};
+const posTag = (sg) => {
+  if (sg.coarse === 'V') return sg.tag === 'IMPV' ? 'IMPV_V' : sg.tag; // PERF/IMPF/IMPV
+  if (sg.coarse === 'P' || sg.tag === 'INTG') return sg.tag;
+  for (const t of ['PN', 'PRON', 'DEM', 'REL', 'ACT_PCPL', 'PASS_PCPL', 'VN', 'T', 'LOC', 'NV', 'IMPN', 'ADJ']) if (sg.feats.includes(t)) return t;
+  return 'N';
+};
+
+// ---------- Align Corpus words with Tanzil tokens ----------
+const skel = (x) => x.replace(/[^ء-يٱ]/g, '');
+const wordMap = {}; // "s:a" -> corpus word index (1-based) -> tanzil token index (0-based)
+const corpusWords = {};
+for (const sg of segs) { const k = sg.s + ':' + sg.a; (corpusWords[k] ??= {}); corpusWords[k][sg.w] = (corpusWords[k][sg.w] || '') + sg.form; }
+// include forms of skipped segments for alignment
+for (const line of read('quran-morphology.txt').split('\n')) { if (!line) continue; const [loc, form, , f] = line.split('\t'); if (f.includes('LEM:') || f.startsWith('PRON') || f.startsWith('INL')) continue; const [s, a, w] = loc.split(':'); const k = s + ':' + a; corpusWords[k] ??= {}; corpusWords[k][w] = (corpusWords[k][w] || '') + form; }
+let mismatch = 0;
+for (const k of Object.keys(tanzil)) {
+  const t = tanzil[k], cw = corpusWords[k] || {};
+  const n = Math.max(...Object.keys(cw).map(Number));
+  const map = {};
+  if (n === t.length) { for (let i = 1; i <= n; i++) map[i] = i - 1; }
+  else {
+    mismatch++;
+    let j = 0;
+    for (let i = 1; i <= n; i++) { map[i] = j; let acc = skel(t[j]); const target = skel(cw[i] || ''); while (acc.length < target.length && j + 1 < t.length) { j++; acc += skel(t[j]); } j++; }
+  }
+  wordMap[k] = map;
+}
+console.log('ayat needing merged alignment:', mismatch);
+
+// ---------- Lemmas ----------
+const lemmas = new Map(); // key -> lemma
+for (const sg of segs) {
+  const key = sg.lem + '|' + (sg.root || '');
+  let L = lemmas.get(key);
+  if (!L) { L = { builtinMeaning: sg.builtinMeaning, key, id: 'L' + sha(key, 7), lemma: sg.synthetic || sg.lem, lemRaw: sg.lem, root: sg.root, synthetic: !!sg.synthetic, pgnKey: sg.pgnKey, freq: 0, cats: {}, pos: {}, vf: {}, pgn: {}, passive: 0, forms: {}, occ: [], occSet: new Set(), juz: {}, surah: {}, segForms: {} }; lemmas.set(key, L); }
+  L.freq++;
+  const c = catOf(sg); L.cats[c] = (L.cats[c] || 0) + 1;
+  const p = posTag(sg); L.pos[p] = (L.pos[p] || 0) + 1;
+  if (sg.vf) L.vf[sg.vf] = (L.vf[sg.vf] || 0) + 1;
+  if (sg.pgn) L.pgn[sg.pgn] = (L.pgn[sg.pgn] || 0) + 1;
+  if (sg.feats.includes('PASS')) L.passive++;
+  // attested verb forms (segment level)
+  if (sg.coarse === 'V') { const sk = sg.tag + ':' + (sg.pgn || '') + (sg.feats.includes('PASS') ? ':P' : ''); (L.segForms[sk] ??= {}); L.segForms[sk][sg.form] = (L.segForms[sk][sg.form] || 0) + 1; }
+  const k = sg.s + ':' + sg.a, wi = wordMap[k][sg.w];
+  const loc = `${sg.s}:${sg.a}:${wi}`;
+  if (!L.occSet.has(loc)) { L.occSet.add(loc); L.occ.push(loc); const surface = tanzil[k][wi].split(' ')[0]; L.forms[surface] = (L.forms[surface] || 0) + 1; }
+  const j = juzOf(sg.s, sg.a); L.juz[j] = (L.juz[j] || 0) + 1; L.surah[sg.s] = (L.surah[sg.s] || 0) + 1;
+}
+const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
+for (const L of lemmas.values()) { L.cat = top(L.cats); L.mainPos = top(L.pos); }
+
+// ---------- Malay meanings ----------
+const meanings = {};
+const mfile = path.join(SRC, 'makna-lemma.csv');
+if (fs.existsSync(mfile)) {
+  for (const line of fs.readFileSync(mfile, 'utf8').split('\n').slice(1)) {
+    if (!line.trim()) continue; const [id, , makna, status] = line.split('\t'); if (makna) meanings[id] = { m: makna.trim(), d: (status || 'draf').trim() !== 'disemak' };
+  }
+}
+
+// ---------- Groups (root or standalone lemma), ordering ----------
+const groups = new Map();
+for (const L of lemmas.values()) {
+  const gk = L.root ? 'r_' + sha('ROOT:' + L.root, 8) : 'l_' + L.id.slice(1);
+  let G = groups.get(gk); if (!G) { G = { id: gk, root: L.root, lemmas: [], freq: 0 }; groups.set(gk, G); }
+  G.lemmas.push(L); G.freq += L.freq; L.group = gk;
+}
+const gList = [...groups.values()].sort((a, b) => b.freq - a.freq || a.id.localeCompare(b.id));
+for (const G of gList) G.lemmas.sort((a, b) => b.freq - a.freq || a.id.localeCompare(b.id));
+
+// ---------- Sarf helpers ----------
+const WAZAN = {
+  1: ['فَعَلَ', 'يَفْعَلُ', '—', 'فَاعِل', 'مَفْعُول'],
+  2: ['فَعَّلَ', 'يُفَعِّلُ', 'تَفْعِيل', 'مُفَعِّل', 'مُفَعَّل'],
+  3: ['فَاعَلَ', 'يُفَاعِلُ', 'مُفَاعَلَة', 'مُفَاعِل', 'مُفَاعَل'],
+  4: ['أَفْعَلَ', 'يُفْعِلُ', 'إِفْعَال', 'مُفْعِل', 'مُفْعَل'],
+  5: ['تَفَعَّلَ', 'يَتَفَعَّلُ', 'تَفَعُّل', 'مُتَفَعِّل', 'مُتَفَعَّل'],
+  6: ['تَفَاعَلَ', 'يَتَفَاعَلُ', 'تَفَاعُل', 'مُتَفَاعِل', 'مُتَفَاعَل'],
+  7: ['ٱنفَعَلَ', 'يَنفَعِلُ', 'ٱنفِعَال', 'مُنفَعِل', 'مُنفَعَل'],
+  8: ['ٱفْتَعَلَ', 'يَفْتَعِلُ', 'ٱفْتِعَال', 'مُفْتَعِل', 'مُفْتَعَل'],
+  9: ['ٱفْعَلَّ', 'يَفْعَلُّ', 'ٱفْعِلَال', 'مُفْعَلّ', '—'],
+  10: ['ٱسْتَفْعَلَ', 'يَسْتَفْعِلُ', 'ٱسْتِفْعَال', 'مُسْتَفْعِل', 'مُسْتَفْعَل'],
+  11: ['ٱفْعَالَّ', 'يَفْعَالُّ', 'ٱفْعِيلَال', 'مُفْعَالّ', '—'],
+  12: ['ٱفْعَوْعَلَ', 'يَفْعَوْعِلُ', 'ٱفْعِيعَال', 'مُفْعَوْعِل', '—'],
+};
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+const PGN_MS = { '1S': 'aku', '1P': 'kami', '2MS': 'engkau (lelaki)', '2FS': 'engkau (perempuan)', '2MP': 'kamu semua (lelaki)', '2FP': 'kamu semua (perempuan)', '2D': 'kamu berdua', '2MD': 'kamu berdua', '3MS': 'dia (lelaki)', '3FS': 'dia (perempuan)', '3MP': 'mereka (lelaki)', '3FP': 'mereka (perempuan)', '3D': 'mereka berdua', '3MD': 'mereka berdua (lelaki)', '3FD': 'mereka berdua (perempuan)' };
+const pickForm = (L, k) => { const o = L.segForms[k]; return o ? top(o) : null; };
+const weak = (r) => r && /[وىيءأؤئا]/.test(r);
+
+function sarfOf(L, G) {
+  const vf = top(L.vf);
+  if (L.cat === 'verb') {
+    const f = +(vf || 1), w = WAZAN[f] || WAZAN[1];
+    const rel = (tag) => G.lemmas.find((x) => x !== L && x.pos[tag] && (top(x.vf) || '1') === String(f));
+    return {
+      bab: f === 1 ? 'Bab I (thulathi mujarrad)' : `Bab ${ROMAN[f]}`, wazan: f === 1 ? undefined : w[0],
+      table: [
+        ['Madhi (lampau)', L.lemma, 'q'],
+        ['Mudhari\' (kini)', pickForm(L, 'IMPF:3MS') || null, pickForm(L, 'IMPF:3MS') ? 'q' : null],
+        ['Amr (perintah)', pickForm(L, 'IMPV:2MS') || pickForm(L, 'IMPV:2MP') || null, 'q'],
+        ['Masdar', rel('VN')?.lemma || null, 'q'],
+        ['Isim fa\'il', rel('ACT_PCPL')?.lemma || null, 'q'],
+        ['Isim maf\'ul', rel('PASS_PCPL')?.lemma || null, 'q'],
+      ].filter((r) => r[1]),
+      pattern: { madhi: w[0], mudhari: f === 1 ? null : w[1], masdar: f === 1 ? null : w[2], fail: w[3], maful: w[4] === '—' ? null : w[4] },
+      passive: L.passive || 0,
+      weak: weak(L.root),
+    };
+  }
+  if (L.cat === 'noun' || L.cat === 'adj') {
+    const deriv = ['VN', 'ACT_PCPL', 'PASS_PCPL'].find((t) => L.pos[t]);
+    const out = {};
+    if (deriv) { out.deriv = tags[deriv][0]; out.derivAr = tags[deriv][1]; const f = +(vf || 1); out.bab = f === 1 ? 'Bab I (thulathi mujarrad)' : `Bab ${ROMAN[f]}`; const w = WAZAN[f]; if (deriv === 'ACT_PCPL') out.wazan = w[3]; else if (deriv === 'PASS_PCPL') out.wazan = w[4] === '—' ? undefined : w[4]; else if (f > 1) out.wazan = w[2];
+      const verb = G.lemmas.find((x) => x.cat === 'verb' && (top(x.vf) || '1') === String(f)); if (verb) out.verb = verb.lemma; }
+    return Object.keys(out).length ? out : null;
+  }
+  return null;
+}
+function baseOf(L) {
+  const t = L.mainPos;
+  if (L.synthetic) return INDEP.has(L.lemRaw.split(':')[1].split('|')[0].replace('!', '')) && !L.lemRaw.startsWith('PRON:ه|') ? `Kata ganti diri berasingan (dhamir munfasil), ${PGN_MS[L.pgnKey] || ''}` : `Kata ganti bersambung (dhamir muttasil), ${PGN_MS[L.pgnKey] || ''}`;
+  if (L.cat === 'verb') return `Fi'l madhi, ${PGN_MS['3MS']} — bentuk kamus`;
+  const g = Object.keys(L.pgn);
+  const d = tags[t] ? tags[t][0] : 'Kata';
+  if (L.cat === 'noun' || L.cat === 'adj') {
+    const fem = L.lemma.endsWith('ة') || L.lemma.endsWith('ةٌ');
+    return `${d}, mufrad${fem ? ' muannath' : ''}`;
+  }
+  return d;
+}
+
+// ---------- Write outputs ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'roots'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'ayat'), { recursive: true });
+
+const totalOcc = segs.length;
+const juzTotal = Array(31).fill(0), surahTotal = Array(115).fill(0);
+for (const sg of segs) { juzTotal[juzOf(sg.s, sg.a)]++; surahTotal[sg.s]++; }
+
+const cards = [];
+const cov = {}; // id -> "j:c,j:c;s:c,s:c"
+let order = 0, missing = 0;
+for (const G of gList) {
+  for (const L of G.lemmas) {
+    order++;
+    const mm = meanings[L.id] || (L.builtinMeaning ? { m: L.builtinMeaning, d: true } : null);
+    if (!mm) missing++;
+    cards.push([L.id, L.lemma, G.id, G.root ? [...G.root].join(' ') : '', L.cat, L.freq, mm ? mm.m : '', mm ? (mm.d ? 1 : 0) : 1]);
+    cov[L.id] = Object.entries(L.juz).map(([k, v]) => k + ':' + v).join(',') + ';' + Object.entries(L.surah).map(([k, v]) => k + ':' + v).join(',');
+  }
+  const detail = {
+    id: G.id, root: G.root ? [...G.root].join(' ') : null, freq: G.freq,
+    lemmas: G.lemmas.map((L) => ({
+      id: L.id, lemma: L.lemma, cat: L.cat, pos: L.mainPos, posMs: L.cat === 'verb' ? "Kata kerja (fi'l)" : (tags[L.mainPos] || ['Kata'])[0], posAr: L.cat === 'verb' ? 'فِعْل' : (tags[L.mainPos] || ['', ''])[1], freq: L.freq,
+      base: baseOf(L), sarf: sarfOf(L, G),
+      forms: Object.entries(L.forms).sort((a, b) => b[1] - a[1]).slice(0, 16),
+      nForms: Object.keys(L.forms).length,
+      occ: L.occ.join(','),
+    })),
+  };
+  fs.writeFileSync(path.join(OUT, 'roots', G.id + '.json'), JSON.stringify(detail));
+}
+
+for (const S of surahs) {
+  const ay = [];
+  for (let a = 1; a <= S.ayat; a++) ay.push([tanzil[S.n + ':' + a], basmeih[S.n + ':' + a] || '']);
+  fs.writeFileSync(path.join(OUT, 'ayat', S.n + '.json'), JSON.stringify(ay));
+}
+
+const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify(cards), 6);
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
+fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
+fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ }));
+fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
+
+// worksheet for drafting meanings
+const ws = ['id\tlemma\troot\tcat\tpos\tfreq'];
+for (const G of gList) for (const L of G.lemmas) ws.push([L.id, L.lemma, L.root || '', L.cat, L.mainPos, L.freq].join('\t'));
+fs.writeFileSync(path.join(ROOT, 'scripts', '.lemma-worksheet.tsv'), ws.join('\n'));
+console.log({ version, lemmas: lemmas.size, groups: gList.length, occurrences: totalOcc, meaningsMissing: missing });

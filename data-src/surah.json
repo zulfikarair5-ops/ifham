@@ -1,0 +1,800 @@
+[
+{
+"n": 1,
+"ar": "الفاتحة",
+"ms": "Al-Fatihah",
+"ayat": 7,
+"type": "Makkiyah"
+},
+{
+"n": 2,
+"ar": "البقرة",
+"ms": "Al-Baqarah",
+"ayat": 286,
+"type": "Madaniyah"
+},
+{
+"n": 3,
+"ar": "آل عمران",
+"ms": "Ali 'Imran",
+"ayat": 200,
+"type": "Madaniyah"
+},
+{
+"n": 4,
+"ar": "النساء",
+"ms": "An-Nisa'",
+"ayat": 176,
+"type": "Madaniyah"
+},
+{
+"n": 5,
+"ar": "المائدة",
+"ms": "Al-Ma'idah",
+"ayat": 120,
+"type": "Madaniyah"
+},
+{
+"n": 6,
+"ar": "الانعام",
+"ms": "Al-An'am",
+"ayat": 165,
+"type": "Makkiyah"
+},
+{
+"n": 7,
+"ar": "الأعراف",
+"ms": "Al-A'raf",
+"ayat": 206,
+"type": "Makkiyah"
+},
+{
+"n": 8,
+"ar": "الأنفال",
+"ms": "Al-Anfal",
+"ayat": 75,
+"type": "Madaniyah"
+},
+{
+"n": 9,
+"ar": "التوبة‎‎",
+"ms": "At-Taubah",
+"ayat": 129,
+"type": "Madaniyah"
+},
+{
+"n": 10,
+"ar": "ينوس",
+"ms": "Yunus",
+"ayat": 109,
+"type": "Makkiyah"
+},
+{
+"n": 11,
+"ar": "هود",
+"ms": "Hud",
+"ayat": 123,
+"type": "Makkiyah"
+},
+{
+"n": 12,
+"ar": "يوسف",
+"ms": "Yusuf",
+"ayat": 111,
+"type": "Makkiyah"
+},
+{
+"n": 13,
+"ar": "الرعد",
+"ms": "Ar-Ra'd",
+"ayat": 43,
+"type": "Makkiyah"
+},
+{
+"n": 14,
+"ar": "إبراهيم",
+"ms": "Ibrahim",
+"ayat": 52,
+"type": "Makkiyah"
+},
+{
+"n": 15,
+"ar": "الحجر",
+"ms": "Al-Hijr",
+"ayat": 99,
+"type": "Makkiyah"
+},
+{
+"n": 16,
+"ar": "النحل",
+"ms": "An-Nahl",
+"ayat": 128,
+"type": "Makkiyah"
+},
+{
+"n": 17,
+"ar": "بني إسرائيل",
+"ms": "Al-Isra'",
+"ayat": 111,
+"type": "Makkiyah"
+},
+{
+"n": 18,
+"ar": "الكهف",
+"ms": "Al-Kahf",
+"ayat": 110,
+"type": "Makkiyah"
+},
+{
+"n": 19,
+"ar": "مريم",
+"ms": "Maryam",
+"ayat": 98,
+"type": "Makkiyah"
+},
+{
+"n": 20,
+"ar": "طه",
+"ms": "Taha",
+"ayat": 135,
+"type": "Makkiyah"
+},
+{
+"n": 21,
+"ar": "الأنبياء",
+"ms": "Al-Anbiya'",
+"ayat": 112,
+"type": "Makkiyah"
+},
+{
+"n": 22,
+"ar": "الحج",
+"ms": "Al-Hajj",
+"ayat": 78,
+"type": "Madaniyah"
+},
+{
+"n": 23,
+"ar": "المؤمنون",
+"ms": "Al-Mu'minun",
+"ayat": 118,
+"type": "Makkiyah"
+},
+{
+"n": 24,
+"ar": "النور",
+"ms": "An-Nur",
+"ayat": 64,
+"type": "Madaniyah"
+},
+{
+"n": 25,
+"ar": "الفرقان",
+"ms": "Al-Furqan",
+"ayat": 77,
+"type": "Makkiyah"
+},
+{
+"n": 26,
+"ar": "الشعراء",
+"ms": "Asy-Syu'ara'",
+"ayat": 227,
+"type": "Makkiyah"
+},
+{
+"n": 27,
+"ar": "النمل",
+"ms": "An-Naml",
+"ayat": 93,
+"type": "Makkiyah"
+},
+{
+"n": 28,
+"ar": "القصص",
+"ms": "Al-Qasas",
+"ayat": 88,
+"type": "Makkiyah"
+},
+{
+"n": 29,
+"ar": "العنكبوت",
+"ms": "Al-'Ankabut",
+"ayat": 69,
+"type": "Makkiyah"
+},
+{
+"n": 30,
+"ar": "الروم",
+"ms": "Ar-Rum",
+"ayat": 60,
+"type": "Makkiyah"
+},
+{
+"n": 31,
+"ar": "لقمان",
+"ms": "Luqman",
+"ayat": 34,
+"type": "Makkiyah"
+},
+{
+"n": 32,
+"ar": "السجدة",
+"ms": "As-Sajdah",
+"ayat": 30,
+"type": "Makkiyah"
+},
+{
+"n": 33,
+"ar": "الْأحزاب",
+"ms": "Al-Ahzab",
+"ayat": 73,
+"type": "Madaniyah"
+},
+{
+"n": 34,
+"ar": "سبا",
+"ms": "Saba'",
+"ayat": 54,
+"type": "Makkiyah"
+},
+{
+"n": 35,
+"ar": "فاطر",
+"ms": "Fatir",
+"ayat": 45,
+"type": "Makkiyah"
+},
+{
+"n": 36,
+"ar": "يس",
+"ms": "Yasin",
+"ayat": 83,
+"type": "Makkiyah"
+},
+{
+"n": 37,
+"ar": "الصافات",
+"ms": "As-Saffat",
+"ayat": 182,
+"type": "Makkiyah"
+},
+{
+"n": 38,
+"ar": "ص",
+"ms": "Sad",
+"ayat": 88,
+"type": "Makkiyah"
+},
+{
+"n": 39,
+"ar": "الزمر",
+"ms": "Az-Zumar",
+"ayat": 75,
+"type": "Makkiyah"
+},
+{
+"n": 40,
+"ar": "المؤمن",
+"ms": "Ghafir",
+"ayat": 85,
+"type": "Makkiyah"
+},
+{
+"n": 41,
+"ar": "فصلت",
+"ms": "Fussilat",
+"ayat": 54,
+"type": "Makkiyah"
+},
+{
+"n": 42,
+"ar": "الشورى",
+"ms": "Asy-Syura",
+"ayat": 53,
+"type": "Makkiyah"
+},
+{
+"n": 43,
+"ar": "الزخرف",
+"ms": "Az-Zukhruf",
+"ayat": 89,
+"type": "Makkiyah"
+},
+{
+"n": 44,
+"ar": "الدخان",
+"ms": "Ad-Dukhan",
+"ayat": 59,
+"type": "Makkiyah"
+},
+{
+"n": 45,
+"ar": "الجاثية",
+"ms": "Al-Jathiyah",
+"ayat": 37,
+"type": "Makkiyah"
+},
+{
+"n": 46,
+"ar": "الَأحقاف",
+"ms": "Al-Ahqaf",
+"ayat": 35,
+"type": "Makkiyah"
+},
+{
+"n": 47,
+"ar": "محمد",
+"ms": "Muhammad",
+"ayat": 38,
+"type": "Madaniyah"
+},
+{
+"n": 48,
+"ar": "الفتح",
+"ms": "Al-Fath",
+"ayat": 29,
+"type": "Madaniyah"
+},
+{
+"n": 49,
+"ar": "الحجرات",
+"ms": "Al-Hujurat",
+"ayat": 18,
+"type": "Madaniyah"
+},
+{
+"n": 50,
+"ar": "ق",
+"ms": "Qaf",
+"ayat": 45,
+"type": "Makkiyah"
+},
+{
+"n": 51,
+"ar": "الذاريات",
+"ms": "Az-Zariyat",
+"ayat": 60,
+"type": "Makkiyah"
+},
+{
+"n": 52,
+"ar": "الطور",
+"ms": "At-Tur",
+"ayat": 49,
+"type": "Makkiyah"
+},
+{
+"n": 53,
+"ar": "النجْم",
+"ms": "An-Najm",
+"ayat": 62,
+"type": "Makkiyah"
+},
+{
+"n": 54,
+"ar": "القمر",
+"ms": "Al-Qamar",
+"ayat": 55,
+"type": "Makkiyah"
+},
+{
+"n": 55,
+"ar": "الرحْمن",
+"ms": "Ar-Rahman",
+"ayat": 78,
+"type": "Madaniyah"
+},
+{
+"n": 56,
+"ar": "الواقعه",
+"ms": "Al-Waqi'ah",
+"ayat": 96,
+"type": "Makkiyah"
+},
+{
+"n": 57,
+"ar": "الحديد",
+"ms": "Al-Hadid",
+"ayat": 29,
+"type": "Madaniyah"
+},
+{
+"n": 58,
+"ar": "المجادلة",
+"ms": "Al-Mujadalah",
+"ayat": 22,
+"type": "Madaniyah"
+},
+{
+"n": 59,
+"ar": "الحشْر",
+"ms": "Al-Hasyr",
+"ayat": 24,
+"type": "Madaniyah"
+},
+{
+"n": 60,
+"ar": "الممتحنة",
+"ms": "Al-Mumtahanah",
+"ayat": 13,
+"type": "Madaniyah"
+},
+{
+"n": 61,
+"ar": "الصف",
+"ms": "As-Saff",
+"ayat": 14,
+"type": "Madaniyah"
+},
+{
+"n": 62,
+"ar": "الجمعة",
+"ms": "Al-Jumu'ah",
+"ayat": 11,
+"type": "Madaniyah"
+},
+{
+"n": 63,
+"ar": "المنافقون",
+"ms": "Al-Munafiqun",
+"ayat": 11,
+"type": "Madaniyah"
+},
+{
+"n": 64,
+"ar": "التغابن",
+"ms": "At-Taghabun",
+"ayat": 18,
+"type": "Madaniyah"
+},
+{
+"n": 65,
+"ar": "الطلاق",
+"ms": "At-Talaq",
+"ayat": 12,
+"type": "Madaniyah"
+},
+{
+"n": 66,
+"ar": "التحريم",
+"ms": "At-Tahrim",
+"ayat": 12,
+"type": "Madaniyah"
+},
+{
+"n": 67,
+"ar": "الملك",
+"ms": "Al-Mulk",
+"ayat": 30,
+"type": "Makkiyah"
+},
+{
+"n": 68,
+"ar": "القلم",
+"ms": "Al-Qalam",
+"ayat": 52,
+"type": "Makkiyah"
+},
+{
+"n": 69,
+"ar": "الحآقة",
+"ms": "Al-Haqqah",
+"ayat": 52,
+"type": "Makkiyah"
+},
+{
+"n": 70,
+"ar": "المعارج",
+"ms": "Al-Ma'arij",
+"ayat": 44,
+"type": "Makkiyah"
+},
+{
+"n": 71,
+"ar": "نوح",
+"ms": "Nuh",
+"ayat": 28,
+"type": "Makkiyah"
+},
+{
+"n": 72,
+"ar": "الجن",
+"ms": "Al-Jinn",
+"ayat": 28,
+"type": "Makkiyah"
+},
+{
+"n": 73,
+"ar": "المزمل",
+"ms": "Al-Muzzammil",
+"ayat": 20,
+"type": "Makkiyah"
+},
+{
+"n": 74,
+"ar": "المدشر",
+"ms": "Al-Muddaththir",
+"ayat": 56,
+"type": "Makkiyah"
+},
+{
+"n": 75,
+"ar": "القيمة",
+"ms": "Al-Qiyamah",
+"ayat": 40,
+"type": "Makkiyah"
+},
+{
+"n": 76,
+"ar": "الْاٍنسان",
+"ms": "Al-Insan",
+"ayat": 31,
+"type": "Madaniyah"
+},
+{
+"n": 77,
+"ar": "المرسلات",
+"ms": "Al-Mursalat",
+"ayat": 50,
+"type": "Makkiyah"
+},
+{
+"n": 78,
+"ar": "النبا",
+"ms": "An-Naba'",
+"ayat": 40,
+"type": "Makkiyah"
+},
+{
+"n": 79,
+"ar": "النازعات",
+"ms": "An-Nazi'at",
+"ayat": 46,
+"type": "Makkiyah"
+},
+{
+"n": 80,
+"ar": "عبس",
+"ms": "'Abasa",
+"ayat": 42,
+"type": "Makkiyah"
+},
+{
+"n": 81,
+"ar": "التكوير",
+"ms": "At-Takwir",
+"ayat": 29,
+"type": "Makkiyah"
+},
+{
+"n": 82,
+"ar": "الانفطار",
+"ms": "Al-Infitar",
+"ayat": 19,
+"type": "Makkiyah"
+},
+{
+"n": 83,
+"ar": "المطففين",
+"ms": "Al-Mutaffifin",
+"ayat": 36,
+"type": "Makkiyah"
+},
+{
+"n": 84,
+"ar": "الانشقاق",
+"ms": "Al-Insyiqaq",
+"ayat": 25,
+"type": "Makkiyah"
+},
+{
+"n": 85,
+"ar": "البروج",
+"ms": "Al-Buruj",
+"ayat": 22,
+"type": "Makkiyah"
+},
+{
+"n": 86,
+"ar": "الطارق",
+"ms": "At-Tariq",
+"ayat": 17,
+"type": "Makkiyah"
+},
+{
+"n": 87,
+"ar": "الْأعلى",
+"ms": "Al-A'la",
+"ayat": 19,
+"type": "Makkiyah"
+},
+{
+"n": 88,
+"ar": "الغاشية",
+"ms": "Al-Ghasyiyah",
+"ayat": 26,
+"type": "Makkiyah"
+},
+{
+"n": 89,
+"ar": "الفجر",
+"ms": "Al-Fajr",
+"ayat": 30,
+"type": "Makkiyah"
+},
+{
+"n": 90,
+"ar": "البلد",
+"ms": "Al-Balad",
+"ayat": 20,
+"type": "Makkiyah"
+},
+{
+"n": 91,
+"ar": "الشمس",
+"ms": "Asy-Syams",
+"ayat": 15,
+"type": "Makkiyah"
+},
+{
+"n": 92,
+"ar": "اليل",
+"ms": "Al-Lail",
+"ayat": 21,
+"type": "Makkiyah"
+},
+{
+"n": 93,
+"ar": "الضحى‎‎",
+"ms": "Ad-Duha",
+"ayat": 11,
+"type": "Makkiyah"
+},
+{
+"n": 94,
+"ar": "الانشراح‎‎",
+"ms": "Asy-Syarh",
+"ayat": 8,
+"type": "Makkiyah"
+},
+{
+"n": 95,
+"ar": "التِينِ",
+"ms": "At-Tin",
+"ayat": 8,
+"type": "Makkiyah"
+},
+{
+"n": 96,
+"ar": "العَلَق",
+"ms": "Al-'Alaq",
+"ayat": 19,
+"type": "Makkiyah"
+},
+{
+"n": 97,
+"ar": "الْقَدْرِ",
+"ms": "Al-Qadr",
+"ayat": 5,
+"type": "Makkiyah"
+},
+{
+"n": 98,
+"ar": "الْبَيِنَةُ",
+"ms": "Al-Bayyinah",
+"ayat": 8,
+"type": "Madaniyah"
+},
+{
+"n": 99,
+"ar": "الزلزلة‎‎",
+"ms": "Az-Zalzalah",
+"ayat": 8,
+"type": "Makkiyah"
+},
+{
+"n": 100,
+"ar": "العاديات‎‎",
+"ms": "Al-'Adiyat",
+"ayat": 11,
+"type": "Makkiyah"
+},
+{
+"n": 101,
+"ar": "القارعة‎‎",
+"ms": "Al-Qari'ah",
+"ayat": 11,
+"type": "Makkiyah"
+},
+{
+"n": 102,
+"ar": "التكاثر‎‎",
+"ms": "At-Takathur",
+"ayat": 8,
+"type": "Makkiyah"
+},
+{
+"n": 103,
+"ar": "العصر",
+"ms": "Al-'Asr",
+"ayat": 3,
+"type": "Makkiyah"
+},
+{
+"n": 104,
+"ar": "الهُمَزة‎‎",
+"ms": "Al-Humazah",
+"ayat": 9,
+"type": "Makkiyah"
+},
+{
+"n": 105,
+"ar": "الْفِيلِ",
+"ms": "Al-Fil",
+"ayat": 5,
+"type": "Makkiyah"
+},
+{
+"n": 106,
+"ar": "قُرَيْشٍ",
+"ms": "Quraisy",
+"ayat": 4,
+"type": "Makkiyah"
+},
+{
+"n": 107,
+"ar": "الْمَاعُونَ",
+"ms": "Al-Ma'un",
+"ayat": 7,
+"type": "Makkiyah"
+},
+{
+"n": 108,
+"ar": "الكوثر",
+"ms": "Al-Kauthar",
+"ayat": 3,
+"type": "Makkiyah"
+},
+{
+"n": 109,
+"ar": "الْكَافِرُونَ",
+"ms": "Al-Kafirun",
+"ayat": 6,
+"type": "Makkiyah"
+},
+{
+"n": 110,
+"ar": "النصر‎‎",
+"ms": "An-Nasr",
+"ayat": 3,
+"type": "Madaniyah"
+},
+{
+"n": 111,
+"ar": "المسد‎‎",
+"ms": "Al-Masad",
+"ayat": 5,
+"type": "Makkiyah"
+},
+{
+"n": 112,
+"ar": "الإخلاص‎‎",
+"ms": "Al-Ikhlas",
+"ayat": 4,
+"type": "Makkiyah"
+},
+{
+"n": 113,
+"ar": "الْفَلَقِ",
+"ms": "Al-Falaq",
+"ayat": 5,
+"type": "Makkiyah"
+},
+{
+"n": 114,
+"ar": "النَاسِ",
+"ms": "An-Nas",
+"ayat": 6,
+"type": "Makkiyah"
+}
+]

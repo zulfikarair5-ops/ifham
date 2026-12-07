@@ -1,0 +1,4 @@
+node_modules/
+dist/
+public/data/
+scripts/.lemma-worksheet.tsv

@@ -1,0 +1,28 @@
+# Ifham (افهم)
+
+App web peribadi (PWA, iPhone dahulu) untuk belajar makna setiap perkataan Al-Quran, satu lemma satu kad, disusun ikut kekerapan dan dikumpul ikut akar.
+
+## Bina
+
+```bash
+npm install
+npm run build:data   # jana public/data/ dari data-src/
+npm run dev          # pelayan pembangunan
+npm run build        # binaan produksi ke dist/
+```
+
+## Data (`data-src/`)
+
+| Fail | Sumber | Lesen |
+| --- | --- | --- |
+| `quran-uthmani.txt` | Tanzil Quran Text (Uthmani 1.1), tanzil.net | CC BY 3.0, teks tidak boleh diubah |
+| `quran-morphology.txt` | Quranic Arabic Corpus 0.4 (fork mustafa0x/quran-morphology) | GNU GPL |
+| `basmeih-ms.txt` | Tafsir Pimpinan Ar-Rahman (Abdullah Muhammad Basmeih, JAKIM), melalui Tanzil | Hak cipta JAKIM; jangan ubah teks |
+| `makna-lemma.csv` | Makna Melayu per lemma, draf berpandukan terjemahan JAKIM | Milik projek |
+| `categories.json`, `tags.json`, `surah.json` | Konfigurasi kategori, nama jenis kata dan surah | Milik projek |
+
+Untuk mengubah makna: sunting `data-src/makna-lemma.csv` (lajur `status`: `draf` atau `disemak`), kemudian `npm run build:data`.
+
+## Deploy
+
+Netlify membina dari cawangan `main` menggunakan `netlify.toml`.

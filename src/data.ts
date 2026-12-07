@@ -1,0 +1,86 @@
+// Data loading: static JSON produced by scripts/build-data.mjs
+export type CatId = 'verb' | 'noun' | 'adj' | 'propn' | 'pron' | 'part';
+export interface Cat { id: CatId; ms: string; ar: string; tags: string[] }
+export interface Card {
+  id: string; lemma: string; group: string; root: string; cat: CatId; freq: number; meaning: string; draft: boolean; order: number;
+}
+export interface Index { version: string; total: number; juzTotal: number[]; surahTotal: number[]; cats: Cat[]; cards: Card[] }
+export interface Surah { n: number; ar: string; ms: string; ayat: number; type: string }
+export interface SarfRow { 0: string; 1: string; 2?: string | null }
+export interface LemmaDetail {
+  id: string; lemma: string; cat: CatId; pos: string; posMs: string; posAr: string; freq: number; base: string;
+  sarf: null | {
+    bab?: string; wazan?: string; table?: [string, string, string | null][]; pattern?: Record<string, string | null>;
+    passive?: number; weak?: boolean; deriv?: string; derivAr?: string; verb?: string;
+  };
+  forms: [string, number][]; nForms: number; occ: string;
+}
+export interface GroupDetail { id: string; root: string | null; freq: number; lemmas: LemmaDetail[] }
+export type Ayah = [string[], string];
+
+let index: Index | null = null;
+let byId = new Map<string, Card>();
+let byGroup = new Map<string, Card[]>();
+let surahs: Surah[] = [];
+let juzStarts: [number, number][] = [];
+let coverage: Map<string, { juz: [number, number][]; surah: [number, number][] }> | null = null;
+
+export async function loadCore() {
+  const [ix, sj] = await Promise.all([
+    fetch('/data/index.json').then((r) => r.json()),
+    fetch('/data/surah.json').then((r) => r.json()),
+  ]);
+  const cards: Card[] = ix.cards.map((c: any[], i: number) => ({
+    id: c[0], lemma: c[1], group: c[2], root: c[3], cat: c[4], freq: c[5], meaning: c[6], draft: !!c[7], order: i + 1,
+  }));
+  index = { ...ix, cards };
+  byId = new Map(cards.map((c) => [c.id, c]));
+  byGroup = new Map();
+  for (const c of cards) { const a = byGroup.get(c.group) || []; a.push(c); byGroup.set(c.group, a); }
+  surahs = sj.surahs; juzStarts = sj.juz;
+  return index!;
+}
+export const idx = () => index!;
+export const card = (id: string) => byId.get(id);
+export const groupCards = (g: string) => byGroup.get(g) || [];
+export const groupsInOrder = () => [...byGroup.keys()];
+export const surahList = () => surahs;
+export const surahName = (n: number) => surahs[n - 1];
+export const juzList = () => juzStarts;
+
+export async function loadCoverage() {
+  if (coverage) return coverage;
+  const raw: Record<string, string> = await fetch('/data/coverage.json').then((r) => r.json());
+  const m = new Map<string, { juz: [number, number][]; surah: [number, number][] }>();
+  const parse = (s: string) => (s ? s.split(',').map((p) => p.split(':').map(Number) as [number, number]) : []);
+  for (const [id, v] of Object.entries(raw)) { const [j, s] = v.split(';'); m.set(id, { juz: parse(j), surah: parse(s) }); }
+  coverage = m;
+  return m;
+}
+
+const groupCache = new Map<string, Promise<GroupDetail>>();
+export function loadGroup(g: string) {
+  let p = groupCache.get(g);
+  if (!p) { p = fetch(`/data/roots/${g}.json`).then((r) => r.json()); groupCache.set(g, p); p.catch(() => groupCache.delete(g)); }
+  return p;
+}
+const ayatCache = new Map<number, Promise<Ayah[]>>();
+export function loadSurah(n: number) {
+  let p = ayatCache.get(n);
+  if (!p) { p = fetch(`/data/ayat/${n}.json`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
+  return p;
+}
+
+/** Fetch every data file so the whole app works offline (service worker caches them). */
+export async function downloadAll(onProgress: (done: number, total: number) => void) {
+  const groups = groupsInOrder();
+  const files = [...groups.map((g) => `/data/roots/${g}.json`), ...Array.from({ length: 114 }, (_, i) => `/data/ayat/${i + 1}.json`)];
+  let done = 0;
+  const queue = [...files];
+  const worker = async () => { while (queue.length) { const f = queue.shift()!; try { await fetch(f); } catch {} onProgress(++done, files.length); } };
+  await Promise.all(Array.from({ length: 6 }, worker));
+}
+
+const strip = (s: string) => s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s/g, '');
+export const arNorm = strip;
+export const isArabic = (s: string) => /[؀-ۿ]/.test(s);

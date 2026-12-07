@@ -1,0 +1,297 @@
+261	diberi peringatan
+262	peringatan
+263	orang yang mengambil pelajaran
+264	orang yang mengingati
+265	pemberi peringatan
+266	yang disebut-sebut
+267	perempuan yang mengingati
+268	peringatanku
+269	teringat
+270	seperti; sebagaimana
+271	kebenaran; hak
+272	tetap; pasti berlaku
+273	lebih berhak
+274	menegakkan (kebenaran)
+275	hari kiamat (yang pasti berlaku)
+276	berhak; layak
+277	sewajarnya; patut
+278	mendustakan
+279	dusta
+280	pendusta
+281	orang yang mendustakan
+282	berdusta
+283	pendusta besar
+284	dusta; pendustaan
+285	didustakan
+286	pendustaan
+287	atau
+288	datang
+289	hamba
+290	menyembah
+291	penyembah; orang yang beribadat
+292	ibadat; penyembahan
+293	yang menyembah
+294	memperhambakan
+295	mengambil; menyeksa
+296	mengambil; menjadikan
+297	menghukum; mengambil kira (kesalahan)
+298	seksaan; pengambilan
+299	yang memegang; yang mengambil
+300	yang mengambil; menjadikan
+301	pengambilan
+302	mencipta; menjadikan
+303	ciptaan; kejadian
+304	Pencipta
+305	bahagian
+306	sempurna kejadian
+307	akhlak; adat kebiasaan
+308	Maha Pencipta
+309	rekaan dusta
+310	bertakwa; takut (kepada Allah)
+311	orang yang bertakwa
+312	takwa
+313	memelihara; menjaga
+314	yang bertakwa
+315	pelindung
+316	yang paling bertakwa
+317	berjaga-jaga (takut)
+318	akhirat; yang akhir
+319	yang lain
+320	menangguhkan; melambatkan
+321	terkemudian; meminta tangguh
+322	terkemudian
+323	yang terkemudian
+324	urusan; perintah
+325	menyuruh; memerintah
+326	berunding (berpakat)
+327	yang menyuruh
+328	perkara yang mungkar (besar)
+329	yang sangat menyuruh
+330	sungguh-sungguh (nun taukid)
+332	sesudah; selepas
+333	jauh
+334	kebinasaan; jauh (dari rahmat)
+335	menjadi jauh
+336	jauhkanlah
+337	yang dijauhkan
+338	Maha Pengampun
+339	mengampunkan
+340	memohon ampun
+341	keampunan
+342	Maha Pengampun
+343	yang mengampun
+344	ampunan
+345	orang yang memohon ampun
+346	permohonan ampun
+347	pelindung; wali
+348	berpaling; menjadikan pemimpin
+349	memalingkan; berpaling
+350	pelindung; maula
+351	lebih berhak; lebih utama
+352	waris; kaum kerabat
+353	perlindungan; hak menolong
+354	berhampiran (dengan)
+355	yang menghadap (ke arahnya)
+356	yang lebih berhak (dua orang)
+357	pelindung
+358	menyeru; berdoa
+359	doa; seruan
+360	seruan; doa
+361	seruan; pengakuan
+362	penyeru
+363	yang berdoa; penyeru
+364	meminta; menyeru
+365	Maha Bijaksana
+366	menghukum; memutuskan
+367	hukum; keputusan
+368	hikmah
+369	hakim
+370	pendamai; hakim
+371	disusun dengan kukuh
+372	yang jelas (muhkam)
+373	menjadikan hakim
+374	yang paling adil
+375	hakim-hakim; pihak berkuasa
+376	berhakim (mencari keputusan)
+377	malaikat
+378	kerajaan; kekuasaan
+379	memiliki
+380	raja
+381	yang memiliki; pemilik
+382	kerajaan (alam ghaib)
+383	raja; Yang Maha Berkuasa
+384	yang dimiliki
+385	kemampuan; kehendak
+387	sekiranya; kalau
+388	syurga; kebun
+389	jin
+390	gila
+391	jin; gila
+392	jin; ular
+393	perisai
+394	menjadi gelap (malam menyelubungi)
+395	janin
+396	di sisi; pada
+397	yang degil
+398	kebaikan; lebih baik
+399	kebaikan; yang baik-baik
+400	memilih
+401	pilihan
+402	memilih
+403	api; neraka
+404	cahaya
+405	yang menerangi
+406	orang yang berbuat baik
+407	yang terbaik; lebih baik
+408	kebaikan
+409	baik
+410	berbuat baik
+411	yang terbaik
+412	kebaikan; elok
+413	ihsan; berbuat baik
+414	menjadi baik; elok
+415	perempuan yang berbuat baik
+416	dua kebaikan
+417	menyesatkan
+418	sesat
+419	kesesatan
+420	yang sesat
+421	lebih sesat
+422	kesesatan
+423	yang menyesatkan
+424	sia-sia (kesesatan)
+425	kehidupan
+426	menghidupkan
+427	yang hidup
+428	membiarkan hidup; malu
+429	hidup
+430	salam penghormatan
+431	Yahya
+432	memberi salam
+433	yang menghidupkan
+434	hidup (masa hidup)
+435	kehidupan (sebenar)
+436	ular
+437	malu
+438	mendengar
+439	Maha Mendengar
+440	pendengaran
+441	mendengar (dengan teliti)
+442	memperdengarkan
+443	yang suka mendengar
+444	yang mendengar
+445	yang didengar
+446	mendengar-dengar
+447	yang memperdengarkan
+448	anak-anak; Bani
+449	anak lelaki
+450	anak perempuan
+451	membina
+452	bangunan
+453	bumbung; binaan
+454	anak perempuan
+455	tukang bina
+456	yang dibina
+457	mengeluarkan
+458	keluar
+459	pengusiran
+460	keluar
+461	yang dikeluarkan; jalan keluar
+462	mengeluarkan
+463	yang keluar
+464	yang mengeluarkan
+465	bayaran
+466	balasan; bayaran
+467	jalan keluar
+469	soleh; amal baik
+470	amal soleh
+471	memperbaiki; berbuat baik
+472	perbaikan; pembaikan
+473	orang yang membuat kebaikan
+474	perdamaian
+475	soleh; menjadi baik
+476	jalan
+477	mengikut
+478	menyusul; diikuti
+479	mengikut
+480	pengikut
+481	pengikut
+482	yang diikuti
+483	mengikut (perbuatan)
+484	berturut-turut
+485	penuntut (bela)
+486	membunuh
+487	memerangi
+488	peperangan
+489	pembunuhan
+490	dibunuh (beramai-ramai)
+491	berbunuh-bunuhan
+492	dibunuh habis-habisan
+493	orang yang dibunuh
+494	perumpamaan; contoh
+495	seperti; yang sama
+496	patung-patung
+497	yang terbaik
+498	menjelma
+499	contoh hukuman (azab)
+500	yang utama; ideal
+501	hati
+502	berbalik; kembali
+503	membolak-balikkan
+504	berulang-alik; pergerakan
+505	yang kembali
+506	tempat kembali
+507	berbolak-balik
+508	dikembalikan
+509	tempat bergerak (beraktiviti)
+510	mempersekutukan
+511	orang musyrik
+512	sekutu
+513	perempuan musyrik
+514	syirik; perkongsian
+515	yang berkongsi
+516	berkongsilah
+517	kebanyakan; lebih banyak
+518	banyak
+519	banyak
+520	memperbanyak
+521	memperbanyak
+522	banyak (jumlah)
+523	menjadi banyak
+524	berbangga dengan banyak
+525	membiakkan
+526	al-Kauthar (kebaikan yang banyak)
+527	kejahatan
+528	keburukan; kejahatan
+529	amat buruk
+530	buruk; jahat
+531	aurat; mayat
+532	berbuat jahat
+533	yang buruk
+534	yang paling buruk
+535	orang yang berbuat jahat
+536	kesudahan yang buruk
+537	ketika; tatkala
+538	kematian
+539	mati
+540	yang mati
+541	mematikan
+542	bangkai
+543	yang mati
+544	kematian
+545	mati (saat mati)
+546	bersama
+547	menyombong diri
+548	besar
+549	lebih besar
+550	besar; menjadi berat
+551	yang paling besar
+552	orang yang sombong
+553	besar; dosa besar
+554	usia tua
+555	yang menyombong
+556	membesarkan (Allah)
+557	kesombongan
+558	kebesaran; keagungan
+559	menyombong
+560	bahagian terbesar

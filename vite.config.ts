@@ -1,0 +1,41 @@
+import { defineConfig } from 'vite';
+import preact from '@preact/preset-vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  plugins: [
+    preact(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/*.png', 'icons/*.svg'],
+      manifest: {
+        name: 'Ifham — Makna Perkataan Al-Quran',
+        short_name: 'Ifham',
+        description: 'Belajar makna setiap perkataan Al-Quran, satu perkataan satu skrin.',
+        lang: 'ms',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#0B0B0C',
+        theme_color: '#0B0B0C',
+        start_url: '/',
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        navigateFallback: '/index.html',
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/data/roots/') || url.pathname.startsWith('/data/ayat/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'ifham-data', expiration: { maxEntries: 3000 } },
+          },
+        ],
+      },
+    }),
+  ],
+});
