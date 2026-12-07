@@ -362,6 +362,6 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .sh-frame .sh-star { fill: var(--accent-text); stroke: none; }
 .sh-frame .sh-in { opacity: .55; }
 .sh-frame .sh-dot { fill: var(--bg); stroke: none; }
-.sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: rtl; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
+.sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
 .mline.basm .ar { font-size: .62em; line-height: 1.6; }

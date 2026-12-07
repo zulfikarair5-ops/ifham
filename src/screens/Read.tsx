@@ -169,7 +169,7 @@ function SurahHead({ s }: { s: number }) {
           <path d="M0 5H100M0 35H100" /><path class="sh-in" d="M0 9H100M0 31H100" />
         </svg>
         <span class="sh-end l">{CAP}</span>
-        <span class="sh-name" lang="ar" translate={false}>{'surah' + String(s).padStart(3, '0')}</span>
+        <span class="sh-name" lang="ar" translate={false}>{String(s).padStart(3, '0') + ' surah'}</span>
       </div>
     </div>
   );
