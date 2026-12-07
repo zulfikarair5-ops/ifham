@@ -116,7 +116,7 @@ export function Reader({ n }: { n: number }) {
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
   const known = state.value.known;
-  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Ditanda faham' : 'Tanda faham dibuang', { label: 'Undur', run: () => setKnown(c.id, !on) }); };
+  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Difahami ✓' : 'Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(c.id, !on) }); };
   return (
     <Sheet onClose={onClose} label="Makna perkataan">
         <div class="row">
