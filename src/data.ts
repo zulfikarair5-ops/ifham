@@ -1,4 +1,5 @@
 // Data loading: static JSON produced by scripts/build-data.mjs
+const D = import.meta.env.BASE_URL + 'data';
 export type CatId = 'verb' | 'noun' | 'adj' | 'propn' | 'pron' | 'part';
 export interface Cat { id: CatId; ms: string; ar: string; tags: string[] }
 export interface Card {
@@ -27,8 +28,8 @@ let coverage: Map<string, { juz: [number, number][]; surah: [number, number][] }
 
 export async function loadCore() {
   const [ix, sj] = await Promise.all([
-    fetch('/data/index.json').then((r) => r.json()),
-    fetch('/data/surah.json').then((r) => r.json()),
+    fetch(D + '/index.json').then((r) => r.json()),
+    fetch(D + '/surah.json').then((r) => r.json()),
   ]);
   const cards: Card[] = ix.cards.map((c: any[], i: number) => ({
     id: c[0], lemma: c[1], group: c[2], root: c[3], cat: c[4], freq: c[5], meaning: c[6], draft: !!c[7], order: i + 1, orig: c[6], origDraft: !!c[7],
@@ -57,7 +58,7 @@ export const juzList = () => juzStarts;
 
 export async function loadCoverage() {
   if (coverage) return coverage;
-  const raw: Record<string, string> = await fetch('/data/coverage.json').then((r) => r.json());
+  const raw: Record<string, string> = await fetch(D + '/coverage.json').then((r) => r.json());
   const m = new Map<string, { juz: [number, number][]; surah: [number, number][] }>();
   const parse = (s: string) => (s ? s.split(',').map((p) => p.split(':').map(Number) as [number, number]) : []);
   for (const [id, v] of Object.entries(raw)) { const [j, s] = v.split(';'); m.set(id, { juz: parse(j), surah: parse(s) }); }
@@ -68,20 +69,20 @@ export async function loadCoverage() {
 const groupCache = new Map<string, Promise<GroupDetail>>();
 export function loadGroup(g: string) {
   let p = groupCache.get(g);
-  if (!p) { p = fetch(`/data/roots/${g}.json?v=${index?.version}`).then((r) => r.json()); groupCache.set(g, p); p.catch(() => groupCache.delete(g)); }
+  if (!p) { p = fetch(`${D}/roots/${g}.json?v=${index?.version}`).then((r) => r.json()); groupCache.set(g, p); p.catch(() => groupCache.delete(g)); }
   return p;
 }
 const ayatCache = new Map<number, Promise<Ayah[]>>();
 export function loadSurah(n: number) {
   let p = ayatCache.get(n);
-  if (!p) { p = fetch(`/data/ayat/${n}.json?v=${index?.version}`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
+  if (!p) { p = fetch(`${D}/ayat/${n}.json?v=${index?.version}`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
   return p;
 }
 
 /** Fetch every data file so the whole app works offline (service worker caches them). */
 export async function downloadAll(onProgress: (done: number, total: number) => void) {
   const groups = groupsInOrder();
-  const v = index?.version; const files = [...groups.map((g) => `/data/roots/${g}.json?v=${v}`), ...Array.from({ length: 114 }, (_, i) => `/data/ayat/${i + 1}.json?v=${v}`)];
+  const v = index?.version; const files = [...groups.map((g) => `${D}/roots/${g}.json?v=${v}`), ...Array.from({ length: 114 }, (_, i) => `${D}/ayat/${i + 1}.json?v=${v}`)];
   let done = 0;
   const queue = [...files];
   const worker = async () => { while (queue.length) { const f = queue.shift()!; try { await fetch(f); } catch {} onProgress(++done, files.length); } };
