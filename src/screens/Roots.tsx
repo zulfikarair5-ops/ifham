@@ -85,7 +85,7 @@ export function Roots() {
                   <span class="ar" lang="ar">{head.root ? head.root.replace(/ /g, '') : head.lemma}</span>
                   <div class="grow">
                     <div class="t">{head.meaning || '—'}</div>
-                    <div class="s">{head.root ? `${cards.length} lemma` : 'tiada akar'} · {fmt(cards.reduce((n, c) => n + c.freq, 0))}× · <span class="ar" lang="ar" style={{ fontSize: '15px' }}>{cards.slice(0, 3).map((c) => c.lemma).join('، ')}</span></div>
+                    <div class="s">{head.root ? `${cards.length} perkataan` : 'tiada akar'} · {fmt(cards.reduce((n, c) => n + c.freq, 0))}× · <span class="ar" lang="ar" style={{ fontSize: '15px' }}>{cards.slice(0, 3).map((c) => c.lemma).join('، ')}</span></div>
                   </div>
                   <div style={{ position: 'relative' }}>
                     <Ring value={known / cards.length} />

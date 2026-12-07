@@ -55,3 +55,6 @@ export function catProgress() {
 
 export const fmt = (n: number) => n.toLocaleString('ms-MY');
 export const pct = (n: number) => (n >= 99.95 ? '100' : n < 10 ? n.toFixed(1) : Math.floor(n).toString());
+
+export const impactPct = (freq: number, total: number) => { const v = (freq / total) * 100; return v >= 1 ? v.toFixed(1) : v >= 0.01 ? v.toFixed(2) : '<0.01'; };
+export const todayCount = (known: Record<string, number>) => { const t = new Date(); t.setHours(0, 0, 0, 0); const ms = t.getTime(); return Object.values(known).filter((v) => v >= ms).length; };

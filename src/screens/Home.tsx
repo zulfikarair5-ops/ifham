@@ -1,6 +1,6 @@
 import { idx } from '../data';
 import { state, knownCount } from '../store';
-import { coveragePct, nextCard, fmt, pct, catProgress } from '../logic';
+import { coveragePct, nextCard, fmt, pct, catProgress, todayCount } from '../logic';
 import { go, Bar, IconArrow } from '../ui';
 
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam'; };
@@ -10,6 +10,7 @@ export function Home() {
   const next = nextCard(state.value.cursor);
   const cov = coveragePct.value;
   const kc = knownCount.value;
+  const today = todayCount(state.value.known);
   const cp = catProgress();
   const needExport = kc - state.value.lastExportKnown >= 100;
   return (
@@ -23,7 +24,7 @@ export function Home() {
         <Bar value={cov} />
         <div class="row" style={{ marginTop: '10px', fontSize: '13px', fontWeight: 600 }}>
           <span class="muted grow">{fmt(Math.round((cov / 100) * ix.total))} / {fmt(ix.total)} kemunculan</span>
-          <span class="muted">{fmt(kc)} lemma</span>
+          <span class="muted">{fmt(kc)} perkataan</span>
         </div>
       </div>
 
@@ -42,14 +43,14 @@ export function Home() {
 
       <div class="stat-grid">
         <div class="panel stat">
-          <div class="label">Lemma difahami</div>
+          <div class="label">Perkataan difahami</div>
           <div class="n">{fmt(kc)}</div>
           <div class="muted" style={{ fontSize: '13px', fontWeight: 600 }}>daripada {fmt(ix.cards.length)}</div>
         </div>
         <div class="panel stat accent">
-          <div class="label" style={{ color: 'inherit', opacity: 0.6 }}>Kad seterusnya</div>
-          <div class="n">#{fmt(next?.order ?? ix.cards.length)}</div>
-          <div style={{ fontSize: '13px', fontWeight: 600, opacity: 0.6 }}>ikut kekerapan</div>
+          <div class="label" style={{ color: 'inherit', opacity: 0.6 }}>Hari ini</div>
+          <div class="n">{fmt(today)}</div>
+          <div style={{ fontSize: '13px', fontWeight: 600, opacity: 0.6 }}>perkataan baharu</div>
         </div>
       </div>
 
@@ -65,7 +66,7 @@ export function Home() {
 
       {needExport && (
         <button class="panel light row" onClick={() => go('/tetapan')} style={{ textAlign: 'left' }}>
-          <div class="grow"><b>Simpan sandaran</b><div style={{ fontSize: '13px', opacity: 0.7 }}>{fmt(kc - state.value.lastExportKnown)} kad baru sejak eksport terakhir.</div></div>
+          <div class="grow"><b>Simpan sandaran</b><div style={{ fontSize: '13px', opacity: 0.7 }}>{fmt(kc - state.value.lastExportKnown)} perkataan baharu sejak eksport terakhir.</div></div>
           <IconArrow size={22} />
         </button>
       )}

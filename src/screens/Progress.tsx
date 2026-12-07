@@ -26,7 +26,7 @@ export function Progress() {
       <div class="panel accent">
         <div class="label" style={{ color: 'inherit', opacity: 0.6 }}>Liputan seluruh Al-Quran</div>
         <div class="display" style={{ fontSize: '72px' }}>{pct(cov)}<small>%</small></div>
-        <div style={{ fontWeight: 700 }}>{fmt(knownCount.value)} daripada {fmt(ix.cards.length)} lemma difahami</div>
+        <div style={{ fontWeight: 700 }}>{fmt(knownCount.value)} daripada {fmt(ix.cards.length)} perkataan difahami</div>
       </div>
 
       <div class="h2" style={{ marginTop: '14px' }}>30 Juzuk</div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
 import { state, save, setKnown, isKnown } from '../store';
-import { nextCard, prevCard, fmt } from '../logic';
+import { nextCard, prevCard, fmt, impactPct } from '../logic';
 import { go, back, toast, IconArrow, IconBack, IconCheck, IconFlag, IconUndo } from '../ui';
 
 const CAT_MS: Record<string, string> = {};
@@ -60,11 +60,11 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       <div class="wcard" ref={ref} onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}>
         <div class="chips" style={{ justifyContent: 'center' }}>
           <span class="tag">{CAT_MS[c.cat]}</span>
-          {c.draft && c.meaning && <span class="tag draft">draf</span>}
           {known && <span class="tag known">faham</span>}
         </div>
         <div class="lemma ar" lang="ar">{c.lemma}</div>
         <div class={'meaning' + (c.meaning ? '' : ' empty')} lang="ms">{c.meaning || 'Makna belum disediakan'}</div>
+        <div class="impact">{known ? 'Sudah dikira' : 'Faham perkataan ini'} <b>+{impactPct(c.freq, idx().total)}%</b> Quran</div>
         {d ? <Facts d={d} root={c.root} /> : <div class="muted" style={{ padding: '20px' }}>Memuat…</div>}
       </div>
 
