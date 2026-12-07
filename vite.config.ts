@@ -11,7 +11,7 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.png', 'icons/*.svg'],
+      includeAssets: ['icons/v2/*.png', 'icons/v2/*.svg'],
       manifest: {
         name: 'Ifham — Makna Perkataan Al-Quran',
         short_name: 'Ifham',
@@ -24,9 +24,9 @@ export default defineConfig({
         start_url: base,
         scope: base,
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/v2/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/v2/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/v2/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
