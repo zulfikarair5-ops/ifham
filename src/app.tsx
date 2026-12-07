@@ -50,7 +50,7 @@ export function App() {
   else if (r.startsWith('/sesi')) { screen = <SessionDone />; nav = false; }
   else if (r.startsWith('/perkataan')) screen = <Words />;
   else if ((m = r.match(/^\/baca\/(juz|surah)\/(\d+)/))) screen = <Portion kind={m[1] as any} n={+m[2]} key={r} />;
-  else if ((m = r.match(/^\/baca\/(\d+)/))) { screen = <Reader n={+m[1]} key={m[1]} />; }
+  else if ((m = r.match(/^\/baca\/(\d+)/))) { screen = <Reader n={+m[1]} key={r} />; nav = false; }
   else if (r.startsWith('/baca')) screen = <ReadList />;
   else if (r.startsWith('/kemajuan')) screen = <Progress />;
   else if (r.startsWith('/tetapan/sumber')) screen = <Sources />;
@@ -58,7 +58,7 @@ export function App() {
   else screen = <Home />;
   return (
     <>
-      <main class={'app' + (nav ? '' : ' no-nav')}>{screen}</main>
+      <main class={'app' + (nav ? '' : ' no-nav') + (r.match(/^\/baca\/\d/) ? ' fullscreen' : '')}>{screen}</main>
       {nav && <Nav />}
       <Toast />
       <Dialog />

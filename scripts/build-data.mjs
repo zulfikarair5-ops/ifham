@@ -41,10 +41,10 @@ const PRON_CLASS = {
   'ه|3MS': ['ـهُۥ', 'dia (lelaki); -nya'], 'ها|3FS': ['ـهَا', 'dia (perempuan); -nya'], 'هما|3D': ['ـهُمَا', 'mereka berdua'], 'هم|3MP': ['ـهُمْ', 'mereka'], 'هن|3FP': ['ـهُنَّ', 'mereka (perempuan)'],
   'ك|2MS': ['ـكَ', 'engkau; -mu'], 'ك|2FS': ['ـكِ', 'engkau (perempuan); -mu'], 'كما|2D': ['ـكُمَا', 'kamu berdua'], 'كم|2MP': ['ـكُمْ', 'kamu (semua)'], 'كن|2FP': ['ـكُنَّ', 'kamu (perempuan)'],
   'ى|1S': ['ـِى / ـنِى', 'aku; -ku'], 'نا|1P': ['ـنَا', 'kami; kita'],
-  'و|3MP': ['ـُوا۟ / ـُونَ', 'mereka (pelaku)'], 'و|2MP': ['ـُوا۟ / ـُونَ', 'kamu (pelaku)'],
+  'و|3MP': ['يَـ…ـُونَ', 'mereka (pelaku)'], 'و|2MP': ['تَـ…ـُونَ', 'kamu (pelaku)'],
   'ت|1S': ['ـْتُ', 'aku (pelaku)'], 'ت|2MS': ['ـْتَ', 'engkau (pelaku)'], 'ت|2FS': ['ـْتِ', 'engkau (perempuan, pelaku)'], 'تم|2MP': ['ـْتُمْ', 'kamu (pelaku)'], 'تما|2D': ['ـْتُمَا', 'kamu berdua (pelaku)'], 'تن|2FP': ['ـْتُنَّ', 'kamu (perempuan, pelaku)'],
-  'ا|3D': ['ـَا / ـَانِ', 'mereka berdua (pelaku)'], 'ا|2D': ['ـَا / ـَانِ', 'kamu berdua (pelaku)'], 'ت|3FD': ['ـَتَا', 'mereka berdua (perempuan, pelaku)'],
-  'ن|3FP': ['ـْنَ', 'mereka (perempuan, pelaku)'], 'ن|2FP': ['ـْنَ', 'kamu (perempuan, pelaku)'], 'ى|2FS': ['ـِى / ـِينَ', 'engkau (perempuan, pelaku)'],
+  'ا|3D': ['يَـ…ـَانِ', 'mereka berdua (pelaku)'], 'ا|2D': ['تَـ…ـَانِ', 'kamu berdua (pelaku)'], 'ت|3FD': ['ـَتَا', 'mereka berdua (perempuan, pelaku)'],
+  'ن|3FP': ['يَـ…ـْنَ', 'mereka (perempuan, pelaku)'], 'ن|2FP': ['تَـ…ـْنَ', 'kamu (perempuan, pelaku)'], 'ى|2FS': ['ـِى / ـِينَ', 'engkau (perempuan, pelaku)'],
   'هو|3MS': ['هُوَ', 'dia (lelaki)'], 'هى|3FS': ['هِىَ', 'dia (perempuan)'], 'هم!|3MP': ['هُمْ', 'mereka'], 'هما!|3D': ['هُمَا', 'mereka berdua'], 'هن!|3FP': ['هُنَّ', 'mereka (perempuan)'],
   'أنت|2MS': ['أَنتَ', 'engkau'], 'أنتما|2D': ['أَنتُمَا', 'kamu berdua'], 'أنتم|2MP': ['أَنتُمْ', 'kamu (semua)'], 'أنا|1S': ['أَنَا', 'aku; saya'], 'نحن|1P': ['نَحْنُ', 'kami; kita'],
 };
@@ -265,7 +265,7 @@ for (const S of surahs) {
 const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify(cards), 6);
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
-fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ }));
+fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ, pages: JSON.parse(read('pages.json')) }));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 
 // worksheet for drafting meanings

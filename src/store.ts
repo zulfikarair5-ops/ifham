@@ -17,9 +17,10 @@ export interface State {
   focus: null | { kind: 'juz' | 'surah'; n: number; cur?: number }; // learn only words in this portion
   showTr: boolean; // reading mode: show Basmeih translation
   lastRead: number; // last surah opened in reading mode
+  lastPage: number; // last mushaf page read
 }
 const ALL: CatId[] = ['verb', 'noun', 'adj', 'propn', 'pron', 'part'];
-const initial: State = { known: {}, cursor: 1, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0, edits: {}, focus: null, showTr: false, lastRead: 0 };
+const initial: State = { known: {}, cursor: 1, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0, edits: {}, focus: null, showTr: false, lastRead: 0, lastPage: 0 };
 
 function load(): State {
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) return { ...initial, ...s }; } catch {}

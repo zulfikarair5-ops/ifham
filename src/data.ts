@@ -24,6 +24,7 @@ let byId = new Map<string, Card>();
 let byGroup = new Map<string, Card[]>();
 let surahs: Surah[] = [];
 let juzStarts: [number, number][] = [];
+let pageStarts: [number, number][] = [];
 let coverage: Map<string, { juz: [number, number][]; surah: [number, number][] }> | null = null;
 
 export async function loadCore() {
@@ -38,7 +39,7 @@ export async function loadCore() {
   byId = new Map(cards.map((c) => [c.id, c]));
   byGroup = new Map();
   for (const c of cards) { const a = byGroup.get(c.group) || []; a.push(c); byGroup.set(c.group, a); }
-  surahs = sj.surahs; juzStarts = sj.juz;
+  surahs = sj.surahs; juzStarts = sj.juz; pageStarts = sj.pages || [];
   return index!;
 }
 export const idx = () => index!;
@@ -55,6 +56,11 @@ export const groupsInOrder = () => [...byGroup.keys()];
 export const surahList = () => surahs;
 export const surahName = (n: number) => surahs[n - 1];
 export const juzList = () => juzStarts;
+export const pageList = () => pageStarts;
+const cmp = (a: [number, number], b: [number, number]) => a[0] - b[0] || a[1] - b[1];
+/** Madinah mushaf page (1-based) that holds surah:ayah */
+export function pageOf(s: number, a: number) { let lo = 0, hi = pageStarts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cmp(pageStarts[m], [s, a]) <= 0) lo = m; else hi = m - 1; } return lo + 1; }
+export function juzOf(s: number, a: number) { let j = 0; for (let i = 0; i < juzStarts.length; i++) if (cmp(juzStarts[i], [s, a]) <= 0) j = i; return j + 1; }
 
 export async function loadCoverage() {
   if (coverage) return coverage;

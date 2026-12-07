@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
-import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
+import { alignWord } from '../align';
+import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, byOrder, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
 import { state, save, setKnown, isKnown, setEdit } from '../store';
 import { followingCard, precedingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
-import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron } from '../ui';
+import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron, IconHome } from '../ui';
 
 // ---------- learning session (10 cards) ----------
 export const SESSION = 10;
@@ -74,8 +75,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   return (
     <div>
       <div class="topbar">
-        {seq ? <button class="round" onClick={() => go('/')} aria-label="Tamatkan sesi"><IconX /></button>
-             : <button class="round" onClick={() => back('/')} aria-label="Kembali"><IconBack /></button>}
+        {seq ? <span style={{ width: '44px', flex: 'none' }} /> : <button class="round" onClick={() => back('/')} aria-label="Kembali"><IconBack /></button>}
         <div class="grow center">
           {seq ? (
             <div class="sessbar" role="progressbar" aria-valuemin={0} aria-valuemax={SESSION} aria-valuenow={done} aria-label="Kemajuan sesi">
@@ -105,9 +105,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
             {g && <DerivsDisclosure g={g} self={id} root={c.root} />}
             <Disclosure k="nahu" title="Tatabahasa" sub={d.sarf?.bab ? `${d.posMs} · ${d.sarf.bab}` : d.posMs}><Facts d={d} root={c.root} /></Disclosure>
             {d.forms.length > 1 && (
-              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${d.nForms} bentuk`}>
-                <div class="chips" dir="rtl">{d.forms.map(([f, n]) => <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">×{n}</span></span>)}</div>
-              </Disclosure>
+              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${fmt(d.nForms)} bentuk berbeza`}><Forms d={d} /></Disclosure>
             )}
             <Disclosure k="ayat" title="Semua ayat" sub={`${fmt(d.occ.split(',').length)} ayat`}><Ayat d={d} /></Disclosure>
           </div>
@@ -115,9 +113,10 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       )}
 
       <div class="actions">
-        <div class={'inner' + (seq ? '' : ' one')}>
+        <div class={'inner' + (seq ? ' three' : ' one')}>
           {seq ? (
             <>
+              <button class="btn btn-dark btn-icon" onClick={() => go('/')} aria-label="Ke menu utama"><IconHome /></button>
               <button class="btn btn-dark" onClick={langkau}>Langkau</button>
               <button class="btn btn-accent center-btn" onClick={faham}>Faham <IconCheck size={22} /></button>
             </>
@@ -131,6 +130,30 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       {report && <EditSheet id={id} lemma={c.lemma} meaning={c.meaning} orig={c.orig} onClose={() => setReport(false)} />}
     </div>
   );
+}
+
+function Forms({ d }: { d: LemmaDetail }) {
+  const [all, setAll] = useState(false);
+  const list = all ? d.forms : d.forms.slice(0, 9);
+  return (
+    <>
+      <div class="chips forms">
+        {list.map(([f, n]) => (
+          <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">{fmt(n)}×</span></span>
+        ))}
+      </div>
+      {d.forms.length > 9 && <button class="linkbtn" onClick={() => setAll(!all)}>{all ? 'Tunjuk kurang' : `Tunjuk ${d.forms.length - 9} lagi`}</button>}
+      {d.nForms > d.forms.length && all && <div class="foot muted" style={{ marginTop: '4px' }}>Dipaparkan {d.forms.length} bentuk paling kerap daripada {fmt(d.nForms)}.</div>}
+    </>
+  );
+}
+
+function Tr({ ayah, w }: { ayah: Ayah; w: number }) {
+  const tr = ayah[1];
+  const cards = (ayah[2]?.[w] || '').split('.').filter(Boolean).map((o) => byOrder(+o)).filter(Boolean);
+  const sp = alignWord(tr, cards, w, ayah[0].length)[0];
+  if (!sp) return <>{tr}</>;
+  return <>{tr.slice(0, sp.start)}<mark>{tr.slice(sp.start, sp.end)}</mark>{tr.slice(sp.end)}</>;
 }
 
 function Disclosure({ k, title, sub, children }: { k: string; title: ComponentChildren; sub?: ComponentChildren; children: ComponentChildren }) {
@@ -234,7 +257,7 @@ function Ayat({ d, example }: { d: LemmaDetail; example?: boolean }) {
             <a class="ayah" key={loc} href={`#/baca/${s}?a=${a}`}>
               <div class="ref"><span>{example ? 'Contoh ayat · ' : ''}{S.ms} {s}:{a}</span><span class="ar" lang="ar">{S.ar}</span></div>
               <p class="ar" lang="ar">{ayah[0].map((word, i) => <>{i === w ? <mark>{word}</mark> : word}{' '}</>)}</p>
-              <div class="tr" lang="ms">{ayah[1]}</div>
+              <div class="tr" lang="ms"><Tr ayah={ayah} w={w} /></div>
             </a>
           );
         })}

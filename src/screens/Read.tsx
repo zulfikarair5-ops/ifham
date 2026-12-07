@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'preact/hooks';
-import { signal } from '@preact/signals';
-import { loadSurah, surahList, surahName, byOrder, juzList, type Ayah, type Card } from '../data';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, type Ayah, type Card } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { go, back, route, toast, Bar, TopBar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron } from '../ui';
-
-const listMode = signal<'surah' | 'juz'>('surah');
+import { back, route, toast, Bar, LargeTitle, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
@@ -17,37 +14,27 @@ const status = (cards: Card[], known: Record<string, number>) => {
 };
 
 export function ReadList() {
-  const [pc, setPc] = useState<{ surah: number[]; juz: number[] } | null>(null);
+  const [pc, setPc] = useState<{ surah: number[] } | null>(null);
   useEffect(() => { portionCoverage().then(setPc); }, [state.value.known]);
-  const last = state.value.lastRead;
-  const mode = listMode.value;
-  const juz = juzList();
+  const lp = state.value.lastPage;
+  const lastS = lp ? (pageList()[lp - 1] || [0])[0] : state.value.lastRead;
   return (
     <div class="stack">
       <LargeTitle title="Baca" />
-      {last > 0 && (
-        <a class="panel row" href={`#/baca/${last}`}>
-          <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(last).ms}</div></div>
-          <span class="ar title-ar" lang="ar">{surahName(last).ar}</span>
+      {lastS > 0 && (
+        <a class="panel row" href={lp ? `#/baca/${pageList()[lp - 1][0]}?a=${pageList()[lp - 1][1]}` : `#/baca/${lastS}`}>
+          <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(lastS).ms}{lp ? ` · muka surat ${lp}` : ''}</div></div>
+          <span class="ar title-ar" lang="ar">{surahName(lastS).ar}</span>
           <span class="chev"><IconChevron /></span>
         </a>
       )}
-      <Seg label="Senarai" value={mode} onChange={(v) => (listMode.value = v)} options={[['surah', 'Surah'], ['juz', 'Juzuk']]} />
+      <div class="section">114 surah</div>
       <div class="group">
-        {mode === 'surah' ? surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
+        {surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
           <a class="lrow surah" href={`#/baca/surah/${s.n}`} key={s.n}>
             <span class="no">{s.n}</span>
             <div class="grow">
               <div class="row" style={{ gap: '8px' }}><span class="t grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
-              <div class="minibar"><Bar value={p} /></div>
-            </div>
-            <span class="p">{pc ? pct(p) + '%' : ''}</span>
-          </a>
-        ); }) : Array.from({ length: 30 }, (_, i) => { const p = pc ? pc.juz[i + 1] : 0; const st = juz[i]; return (
-          <a class="lrow surah" href={`#/baca/juz/${i + 1}`} key={i}>
-            <span class="no">{i + 1}</span>
-            <div class="grow">
-              <div class="row" style={{ gap: '8px' }}><span class="t grow">Juz {i + 1}</span><span class="s">{st ? `${surahName(st[0]).ms} ${st[0]}:${st[1]}` : ''}</span></div>
               <div class="minibar"><Bar value={p} /></div>
             </div>
             <span class="p">{pc ? pct(p) + '%' : ''}</span>
@@ -58,60 +45,97 @@ export function ReadList() {
   );
 }
 
-export function Reader({ n }: { n: number }) {
-  const S = surahName(n);
-  const [ayat, setAyat] = useState<Ayah[] | null>(null);
-  const [sel, setSel] = useState<{ a: number; w: number } | null>(null);
-  const [pc, setPc] = useState<number | null>(null);
-  const known = state.value.known;
-  const showTr = state.value.showTr;
-  useEffect(() => {
-    if (state.value.lastRead !== n) save({ lastRead: n });
-    loadSurah(n).then((a) => {
-      setAyat(a);
-      const m = route.value.match(/[?&]a=(\d+)/);
-      if (m) requestAnimationFrame(() => document.getElementById('a' + m[1])?.scrollIntoView({ block: 'start' }));
-    });
-  }, [n]);
-  useEffect(() => { portionCoverage().then((p) => setPc(p.surah[n])); }, [n, known]);
+const PAGES = 604;
 
+/** Mushaf mode: Madinah pages, swipe sideways like a printed mushaf (next page to the left). */
+export function Reader({ n }: { n: number }) {
+  const startA = +(route.value.match(/[?&]a=(\d+)/)?.[1] || 1);
+  const startPage = pageOf(n, startA);
+  const [page, setPage] = useState(startPage);
+  const [sel, setSel] = useState<{ s: number; a: number; w: number } | null>(null);
+  const [ayat, setAyat] = useState<Record<number, Ayah[]>>({});
+  const strip = useRef<HTMLDivElement>(null);
+  const known = state.value.known;
+
+  // go to the starting page without animation
+  useLayoutEffect(() => { const el = strip.current; if (el) el.scrollLeft = -(startPage - 1) * el.clientWidth; }, [n]);
+  // load surahs needed for the visible pages (current ±1)
+  useEffect(() => {
+    const need = new Set<number>();
+    for (let p = Math.max(1, page - 1); p <= Math.min(PAGES, page + 1); p++) for (const [s] of pageAyat(p)) need.add(s);
+    need.forEach((s) => { if (!ayat[s]) loadSurah(s).then((a) => setAyat((x) => ({ ...x, [s]: a }))); });
+    const [s0] = pageList()[page - 1] || [n];
+    save({ lastPage: page, lastRead: s0 });
+  }, [page]);
+
+  const onScroll = () => { const el = strip.current; if (!el) return; const p = Math.round(Math.abs(el.scrollLeft) / el.clientWidth) + 1; if (p !== page) setPage(p); };
+  const goPage = (p: number) => { const el = strip.current; if (el && p >= 1 && p <= PAGES) el.scrollTo({ left: -(p - 1) * el.clientWidth, behavior: 'smooth' }); };
   const onTap = (e: MouseEvent) => {
     const t = (e.target as HTMLElement).closest('[data-w]') as HTMLElement | null;
-    if (t) setSel({ a: +t.dataset.a!, w: +t.dataset.w! });
+    if (t) setSel({ s: +t.dataset.s!, a: +t.dataset.a!, w: +t.dataset.w! });
   };
-  const words = (ay: Ayah, ai: number) => ay[0].map((word, wi) => (
-    <><span class={'w' + status(wordCards(ay[2]?.[wi]), known)} data-a={ai} data-w={wi}>{word}</span>{' '}</>
-  ));
+  const [s0, a0] = pageList()[page - 1] || [n, 1];
+  const S = surahName(s0);
 
   return (
-    <div>
-      <TopBar title={S.ms} onBack={() => back('/baca')} right={<span class="ar title-ar" lang="ar">{S.ar}</span>} />
-      <div class="panel" style={{ padding: '14px 16px', marginBottom: '12px' }}>
-        <div class="row foot b" style={{ marginBottom: '8px' }}>
-          <span class="grow">{pc === null ? '…' : pct(pc)}% difahami · {S.ayat} ayat</span>
-          <button class={'pill' + (showTr ? ' on' : '')} onClick={() => save({ showTr: !showTr })} aria-pressed={showTr}>Terjemahan</button>
-        </div>
-        <Bar value={pc || 0} />
-        <div class="foot muted" style={{ marginTop: '8px' }}>Perkataan <span class="accent-text b">berwarna</span> sudah anda fahami. Ketik mana-mana perkataan untuk maknanya.</div>
+    <div class="mushaf-screen">
+      <div class="topbar mushaf-top">
+        <button class="round" onClick={() => back('/baca')} aria-label="Kembali"><IconBack /></button>
+        <div class="grow"><div class="title">{S.ms}</div><div class="foot muted">Juz {juzOf(s0, a0)} · Muka surat {page}</div></div>
+        <span class="ar title-ar" lang="ar">{S.ar}</span>
       </div>
-      {!ayat ? <Skeleton rows={4} /> : (
-        <div class="reader" onClick={onTap}>
-          {n !== 1 && n !== 9 && <p class="basmala ar" lang="ar">{BASMALA}</p>}
-          {showTr ? ayat.map((ay, i) => (
-            <div class="ayah" id={'a' + (i + 1)} key={i}>
-              <p class="ar mushaf" lang="ar">{words(ay, i)}<span class="end">{arNum(i + 1)}</span></p>
-              <div class="tr" lang="ms"><b>{i + 1}.</b> {ay[1]}</div>
-            </div>
-          )) : (
-            <p class="ar mushaf flow" lang="ar">
-              {ayat.map((ay, i) => <span id={'a' + (i + 1)} key={i}>{words(ay, i)}<span class="end">{arNum(i + 1)}</span>{' '}</span>)}
-            </p>
-          )}
-        </div>
-      )}
-      {sel && ayat && <WordSheet s={n} a={sel.a} word={ayat[sel.a][0][sel.w]} cards={wordCards(ayat[sel.a][2]?.[sel.w])} tr={ayat[sel.a][1]} onClose={() => setSel(null)} />}
+      <div class="mushaf-strip" dir="rtl" ref={strip} onScroll={onScroll} onClick={onTap}>
+        {Array.from({ length: PAGES }, (_, i) => (
+          <section class="mpage" key={i} aria-label={`Muka surat ${i + 1}`}>
+            {Math.abs(i + 1 - page) <= 1 ? <Page p={i + 1} ayat={ayat} known={known} /> : null}
+          </section>
+        ))}
+      </div>
+      <div class="mushaf-foot">
+        <button class="round" onClick={() => goPage(page + 1)} disabled={page >= PAGES} aria-label="Muka surat seterusnya"><IconBack /></button>
+        <span class="foot muted b">{page} / {PAGES}</span>
+        <button class="round" onClick={() => goPage(page - 1)} disabled={page <= 1} aria-label="Muka surat sebelumnya"><IconArrow /></button>
+      </div>
+      {sel && ayat[sel.s] && (() => { const ay = ayat[sel.s][sel.a]; return <WordSheet s={sel.s} a={sel.a} word={ay[0][sel.w]} cards={wordCards(ay[2]?.[sel.w])} tr={ay[1]} onClose={() => setSel(null)} />; })()}
     </div>
   );
+}
+
+/** [surah, ayah] pairs on a page */
+function pageAyat(p: number): [number, number][] {
+  const P = pageList(); const st = P[p - 1]; if (!st) return [];
+  const end = P[p] || [115, 1];
+  const out: [number, number][] = [];
+  let [s, a] = st;
+  while (s < end[0] || (s === end[0] && a < end[1])) { out.push([s, a]); if (a >= surahName(s).ayat) { s++; a = 1; if (s > 114) break; } else a++; }
+  return out;
+}
+
+function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; known: Record<string, number> }) {
+  const list = pageAyat(p);
+  const ref = useRef<HTMLDivElement>(null);
+  const ready = list.every(([s]) => ayat[s]);
+  // shrink the type until the page fits the screen, like a printed page
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el || !ready) return;
+    const max = 26 * state.value.arabicScale, min = 14;
+    let f = max; el.style.fontSize = f + 'px';
+    while (el.scrollHeight > el.clientHeight + 1 && f > min) { f -= 1; el.style.fontSize = f + 'px'; }
+  }, [ready, p, state.value.arabicScale]);
+  if (!ready) return <div class="mtext"><Skeleton rows={6} /></div>;
+  const blocks: any[] = []; let run: any[] = [];
+  const flush = () => { if (run.length) { blocks.push(<p class="ar mflow" lang="ar" key={'r' + blocks.length}>{run}</p>); run = []; } };
+  for (const [s, a] of list) {
+    const ay = ayat[s][a - 1];
+    if (a === 1) {
+      flush();
+      blocks.push(<div class="surah-head" key={'h' + s}><span class="ar" lang="ar">سُورَةُ {surahName(s).ar}</span></div>);
+      if (s !== 1 && s !== 9) blocks.push(<p class="basmala ar" lang="ar" key={'b' + s}>{BASMALA}</p>);
+    }
+    run.push(<span key={s + ':' + a}>{ay[0].map((word, wi) => <><span class={'w' + status(wordCards(ay[2]?.[wi]), known)} data-s={s} data-a={a - 1} data-w={wi}>{word}</span>{' '}</>)}<span class="end">{arNum(a)}</span>{' '}</span>);
+  }
+  flush();
+  return <div class="mtext" ref={ref}>{blocks}</div>;
 }
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
