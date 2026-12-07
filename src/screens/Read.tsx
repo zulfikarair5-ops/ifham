@@ -137,7 +137,7 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
   return (
     <div class={'mtext qpc' + (p <= 2 ? ' opening' : '')} ref={ref} style={{ fontFamily: `qpc${p}` }}>
       {lines.map((l, i) => l[0] === 'h' ? (
-        <div class="mline surah-head" key={i}><span class="ar" lang="ar">سُورَةُ {surahName(l[1]).ar}</span></div>
+        <SurahHead s={l[1]} key={i} />
       ) : l[0] === 'b' ? (
         <div class="mline basm" key={i}><span class="ar" lang="ar">{BASMALA}</span></div>
       ) : (
@@ -145,6 +145,32 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
           {l[1].map(([s, a, w, g]) => <span class={'w' + stat(s, a, w)} data-s={s} data-a={a - 1} data-w={w - 1} key={s + ':' + a + ':' + w}>{g}</span>)}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Surah title band like the printed Madinah mushaf: ornamental frame + calligraphic name (sura_names font). */
+const CAP = (
+  <svg class="sh-cap" viewBox="0 0 64 40" aria-hidden="true">
+    <path class="sh-fill" d="M0 5H32C40 5 42 11 48 11C56 11 62 15 62 20C62 25 56 29 48 29C42 29 40 35 32 35H0Z" />
+    <path d="M0 5H32C40 5 42 11 48 11C56 11 62 15 62 20C62 25 56 29 48 29C42 29 40 35 32 35H0" />
+    <path class="sh-in" d="M0 9H31C37 9 39 15 47 15C51 15 53 17 53 20C53 23 51 25 47 25C39 25 37 31 31 31H0" />
+    <path class="sh-star" d="M26 11L28.6 16.2L34.4 15.6L30.8 20L34.4 24.4L28.6 23.8L26 29L23.4 23.8L17.6 24.4L21.2 20L17.6 15.6L23.4 16.2Z" />
+    <circle class="sh-dot" cx="26" cy="20" r="2.2" />
+  </svg>
+);
+function SurahHead({ s }: { s: number }) {
+  return (
+    <div class="mline surah-head" aria-label={'Surah ' + surahName(s).ms}>
+      <div class="sh-frame">
+        <span class="sh-end r">{CAP}</span>
+        <svg class="sh-mid" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="sh-fill" x="0" y="5" width="100" height="30" />
+          <path d="M0 5H100M0 35H100" /><path class="sh-in" d="M0 9H100M0 31H100" />
+        </svg>
+        <span class="sh-end l">{CAP}</span>
+        <span class="sh-name" lang="ar" translate={false}>{String(s).padStart(3, '0') + ' surah'}</span>
+      </div>
     </div>
   );
 }
