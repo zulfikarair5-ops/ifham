@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
-import { state, save, setKnown, isKnown } from '../store';
-import { nextCard, prevCard, fmt, impactPct } from '../logic';
-import { go, back, toast, IconArrow, IconBack, IconCheck, IconFlag, IconUndo } from '../ui';
+import { state, save, setKnown, isKnown, setEdit } from '../store';
+import { followingCard, precedingCard, focusLabel, fmt, impactPct } from '../logic';
+import { go, back, toast, IconArrow, IconBack, IconCheck, IconEdit, IconUndo } from '../ui';
 
 const CAT_MS: Record<string, string> = {};
 
@@ -16,9 +16,9 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   useEffect(() => {
     if (!c) return;
     loadGroup(c.group).then(setG);
-    if (seq && state.value.cursor !== c.order) save({ cursor: c.order });
+    if (seq) { const f = state.value.focus; if (f) { if (f.cur !== c.order) save({ focus: { ...f, cur: c.order } }); } else if (state.value.cursor !== c.order) save({ cursor: c.order }); }
     // preload the next 3 cards' groups
-    let o = c.order + 1; for (let i = 0; i < 3; i++) { const n = nextCard(o); if (!n) break; loadGroup(n.group); o = n.order + 1; }
+    let cur = c; for (let i = 0; i < 3; i++) { const n = followingCard(cur); if (!n) break; loadGroup(n.group); cur = n; }
   }, [id]);
 
   if (!c) return <div><p>Kad tidak dijumpai.</p></div>;
@@ -26,8 +26,8 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const d = g?.lemmas.find((l) => l.id === id);
   const known = isKnown(id);
 
-  const goNext = () => { const n = nextCard(c.order + 1); if (n) go(`/kad/${n.id}?s=1`, true); else { toast('Tiada kad lagi dalam kategori pilihan'); go('/'); } };
-  const goPrev = () => { const p = prevCard(c.order); if (p) go(`/kad/${p.id}?s=1`, true); };
+  const goNext = () => { const n = followingCard(c); if (n) go(`/kad/${n.id}?s=1`, true); else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam kategori pilihan'); go('/'); } };
+  const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
   const faham = () => { setKnown(id, true); if (seq) goNext(); else toast('Ditanda faham'); };
   const belum = () => { if (seq) goNext(); else { setKnown(id, false); toast('Tanda faham dibuang'); } };
 
@@ -42,7 +42,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     const s = touch.current; touch.current = null; const el = ref.current; if (!s || !el) return;
     el.style.transition = 'transform 200ms ease';
     if (s.dx < -70) { el.style.transform = 'translateX(-120%)'; setTimeout(goNext, 160); }
-    else if (s.dx > 70 && prevCard(c.order)) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
+    else if (s.dx > 70 && precedingCard(c)) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
     else el.style.transform = '';
     setTimeout(() => { if (el) el.style.transition = ''; }, 220);
   };
@@ -52,15 +52,16 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       <div class="topbar">
         <button class="round" onClick={() => (seq ? go('/') : back('/'))} aria-label="Kembali"><IconBack /></button>
         <div class="grow center" style={{ fontWeight: 700, fontSize: '14px' }}>
-          Kad {fmt(c.order)} <span class="muted">· muncul {fmt(c.freq)} kali</span>
+          {seq && state.value.focus ? <span class="tag known" style={{ marginRight: '6px' }}>{focusLabel(state.value.focus, (n) => surahName(n).ms)}</span> : null}Kad {fmt(c.order)} <span class="muted">· {fmt(c.freq)}×</span>
         </div>
-        <button class="round" onClick={() => setReport(true)} aria-label="Laporkan kesilapan"><IconFlag /></button>
+        <button class="round" onClick={() => setReport(true)} aria-label="Betulkan makna"><IconEdit /></button>
       </div>
 
       <div class="wcard" ref={ref} onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}>
         <div class="chips" style={{ justifyContent: 'center' }}>
           <span class="tag">{CAT_MS[c.cat]}</span>
           {known && <span class="tag known">faham</span>}
+          {state.value.edits[id] && <span class="tag">{state.value.edits[id].ok ? 'disemak' : 'dibetulkan'}</span>}
         </div>
         <div class="lemma ar" lang="ar">{c.lemma}</div>
         <div class={'meaning' + (c.meaning ? '' : ' empty')} lang="ms">{c.meaning || 'Makna belum disediakan'}</div>
@@ -99,7 +100,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
           )}
         </div>
       </div>
-      {report && <ReportSheet id={id} lemma={c.lemma} onClose={() => setReport(false)} />}
+      {report && <EditSheet id={id} lemma={c.lemma} meaning={c.meaning} orig={c.orig} onClose={() => setReport(false)} />}
     </div>
   );
 }
@@ -184,20 +185,28 @@ function Ayat({ d }: { d: LemmaDetail }) {
   );
 }
 
-function ReportSheet({ id, lemma, onClose }: { id: string; lemma: string; onClose: () => void }) {
-  const [note, setNote] = useState('');
+function EditSheet({ id, lemma, meaning, orig, onClose }: { id: string; lemma: string; meaning: string; orig: string; onClose: () => void }) {
+  const cur = state.value.edits[id];
+  const [m, setM] = useState(meaning);
+  const [ok, setOk] = useState(cur ? cur.ok : true);
   const submit = () => {
-    if (!note.trim()) return onClose();
-    save({ reports: [...state.value.reports, { id, lemma, note: note.trim(), at: Date.now() }] });
-    toast('Nota disimpan dalam peranti'); onClose();
+    const t = m.trim();
+    if (!t) return;
+    setEdit(id, { m: t, ok }); toast(ok ? 'Makna disimpan · disemak' : 'Makna disimpan'); onClose();
   };
+  const reset = () => { setEdit(id, null); toast('Makna asal dikembalikan'); onClose(); };
   return (
     <div class="sheet-bg" onClick={onClose}>
       <div class="sheet stack" onClick={(e) => e.stopPropagation()}>
-        <div class="row"><b class="grow" style={{ fontSize: '19px' }}>Laporkan kesilapan</b><span class="ar" lang="ar" style={{ fontSize: '26px' }}>{lemma}</span></div>
-        <textarea placeholder="Contoh: makna sepatutnya 'mengetahui', bukan…" value={note} onInput={(e) => setNote((e.target as HTMLTextAreaElement).value)} autoFocus />
-        <div class="muted" style={{ fontSize: '13px' }}>Nota disimpan dalam peranti dan ikut dieksport bersama sandaran.</div>
-        <button class="btn btn-accent btn-sm" onClick={submit} style={{ justifyContent: 'center' }}>Simpan nota</button>
+        <div class="row"><b class="grow" style={{ fontSize: '19px' }}>Betulkan makna</b><span class="ar" lang="ar" style={{ fontSize: '28px' }}>{lemma}</span></div>
+        <textarea class="short" value={m} onInput={(e) => setM((e.target as HTMLTextAreaElement).value)} autoFocus />
+        <label class="checkrow"><input type="checkbox" checked={ok} onChange={(e) => setOk((e.target as HTMLInputElement).checked)} /> Tandakan sebagai disemak</label>
+        {cur && <div class="muted" style={{ fontSize: '13px' }}>Draf asal: {orig}</div>}
+        <div class="muted" style={{ fontSize: '13px' }}>Disimpan dalam peranti dan ikut dieksport bersama sandaran.</div>
+        <div class="row">
+          {cur && <button class="btn btn-dark btn-sm grow" onClick={reset} style={{ justifyContent: 'center' }}>Kembalikan asal</button>}
+          <button class="btn btn-accent btn-sm grow" onClick={submit} style={{ justifyContent: 'center' }}>Simpan</button>
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { idx, groupCards, groupsInOrder, arNorm, isArabic, type CatId } from '../data';
 import { state, save } from '../store';
-import { fmt, nextCard } from '../logic';
+import { fmt, currentCard } from '../logic';
 import { go, Ring, IconSearch, IconArrow, toast } from '../ui';
 
 export function Roots() {
@@ -38,7 +38,7 @@ export function Roots() {
     io.observe(el); return () => io.disconnect();
   }, [results]);
 
-  const next = nextCard(s.cursor);
+  const next = currentCard();
   return (
     <div class="stack">
       <div class="topbar"><div class="title" style={{ fontSize: '30px' }}>Belajar</div></div>
@@ -62,7 +62,7 @@ export function Roots() {
           {results.map((c) => (
             <a class="groupitem" href={`#/kad/${c.id}`} key={c.id}>
               <span class="ar" lang="ar">{c.lemma}</span>
-              <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">Kad {fmt(c.order)} · {c.root || 'tiada akar'} · {fmt(c.freq)}×</div></div>
+              <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">Kad {fmt(c.order)} · {c.root ? <bdi lang="ar">{c.root}</bdi> : 'tiada akar'} · {fmt(c.freq)}×</div></div>
               {s.known[c.id] && <span class="tag known">faham</span>}
             </a>
           ))}

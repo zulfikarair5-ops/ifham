@@ -2,7 +2,7 @@
 export type CatId = 'verb' | 'noun' | 'adj' | 'propn' | 'pron' | 'part';
 export interface Cat { id: CatId; ms: string; ar: string; tags: string[] }
 export interface Card {
-  id: string; lemma: string; group: string; root: string; cat: CatId; freq: number; meaning: string; draft: boolean; order: number;
+  id: string; lemma: string; group: string; root: string; cat: CatId; freq: number; meaning: string; draft: boolean; order: number; orig: string; origDraft: boolean;
 }
 export interface Index { version: string; total: number; juzTotal: number[]; surahTotal: number[]; cats: Cat[]; cards: Card[] }
 export interface Surah { n: number; ar: string; ms: string; ayat: number; type: string }
@@ -16,7 +16,7 @@ export interface LemmaDetail {
   forms: [string, number][]; nForms: number; occ: string;
 }
 export interface GroupDetail { id: string; root: string | null; freq: number; lemmas: LemmaDetail[] }
-export type Ayah = [string[], string];
+export type Ayah = [string[], string, string[]]; // words, Basmeih, per-word card orders ('12.345')
 
 let index: Index | null = null;
 let byId = new Map<string, Card>();
@@ -31,7 +31,7 @@ export async function loadCore() {
     fetch('/data/surah.json').then((r) => r.json()),
   ]);
   const cards: Card[] = ix.cards.map((c: any[], i: number) => ({
-    id: c[0], lemma: c[1], group: c[2], root: c[3], cat: c[4], freq: c[5], meaning: c[6], draft: !!c[7], order: i + 1,
+    id: c[0], lemma: c[1], group: c[2], root: c[3], cat: c[4], freq: c[5], meaning: c[6], draft: !!c[7], order: i + 1, orig: c[6], origDraft: !!c[7],
   }));
   index = { ...ix, cards };
   byId = new Map(cards.map((c) => [c.id, c]));
@@ -41,6 +41,13 @@ export async function loadCore() {
   return index!;
 }
 export const idx = () => index!;
+export const byOrder = (o: number) => index!.cards[o - 1];
+/** apply the user's own meaning corrections on top of the bundled drafts */
+export function applyEdits(edits: Record<string, { m: string; ok: boolean }>) {
+  if (!index) return;
+  for (const c of index.cards) { const e = edits[c.id]; c.meaning = e ? e.m : c.orig; c.draft = e ? !e.ok : c.origDraft; }
+}
+export const coverageSync = () => coverage;
 export const card = (id: string) => byId.get(id);
 export const groupCards = (g: string) => byGroup.get(g) || [];
 export const groupsInOrder = () => [...byGroup.keys()];
@@ -61,20 +68,20 @@ export async function loadCoverage() {
 const groupCache = new Map<string, Promise<GroupDetail>>();
 export function loadGroup(g: string) {
   let p = groupCache.get(g);
-  if (!p) { p = fetch(`/data/roots/${g}.json`).then((r) => r.json()); groupCache.set(g, p); p.catch(() => groupCache.delete(g)); }
+  if (!p) { p = fetch(`/data/roots/${g}.json?v=${index?.version}`).then((r) => r.json()); groupCache.set(g, p); p.catch(() => groupCache.delete(g)); }
   return p;
 }
 const ayatCache = new Map<number, Promise<Ayah[]>>();
 export function loadSurah(n: number) {
   let p = ayatCache.get(n);
-  if (!p) { p = fetch(`/data/ayat/${n}.json`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
+  if (!p) { p = fetch(`/data/ayat/${n}.json?v=${index?.version}`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
   return p;
 }
 
 /** Fetch every data file so the whole app works offline (service worker caches them). */
 export async function downloadAll(onProgress: (done: number, total: number) => void) {
   const groups = groupsInOrder();
-  const files = [...groups.map((g) => `/data/roots/${g}.json`), ...Array.from({ length: 114 }, (_, i) => `/data/ayat/${i + 1}.json`)];
+  const v = index?.version; const files = [...groups.map((g) => `/data/roots/${g}.json?v=${v}`), ...Array.from({ length: 114 }, (_, i) => `/data/ayat/${i + 1}.json?v=${v}`)];
   let done = 0;
   const queue = [...files];
   const worker = async () => { while (queue.length) { const f = queue.shift()!; try { await fetch(f); } catch {} onProgress(++done, files.length); } };

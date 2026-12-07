@@ -13,9 +13,13 @@ export interface State {
   onboarded: boolean;
   reports: Report[];
   lastExportKnown: number;
+  edits: Record<string, { m: string; ok: boolean }>; // own meaning corrections
+  focus: null | { kind: 'juz' | 'surah'; n: number; cur?: number }; // learn only words in this portion
+  showTr: boolean; // reading mode: show Basmeih translation
+  lastRead: number; // last surah opened in reading mode
 }
 const ALL: CatId[] = ['verb', 'noun', 'adj', 'propn', 'pron', 'part'];
-const initial: State = { known: {}, cursor: 1, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0 };
+const initial: State = { known: {}, cursor: 1, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0, edits: {}, focus: null, showTr: false, lastRead: 0 };
 
 function load(): State {
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) return { ...initial, ...s }; } catch {}
@@ -26,6 +30,11 @@ export const save = (patch: Partial<State>) => {
   state.value = { ...state.value, ...patch };
   try { localStorage.setItem(KEY, JSON.stringify(state.value)); } catch {}
 };
+export function setEdit(id: string, e: { m: string; ok: boolean } | null) {
+  const edits = { ...state.value.edits };
+  if (e) edits[id] = e; else delete edits[id];
+  save({ edits });
+}
 export const knownCount = computed(() => Object.keys(state.value.known).length);
 export const isKnown = (id: string) => !!state.value.known[id];
 export function setKnown(id: string, on: boolean) {
@@ -40,7 +49,7 @@ export function exportJSON() {
 export function importJSON(text: string) {
   const d = JSON.parse(text);
   if (d.app !== 'ifham' || typeof d.known !== 'object') throw new Error('Fail ini bukan sandaran Ifham.');
-  save({ known: d.known, cursor: d.cursor || 1, cats: d.cats || ALL, reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || 'dark', onboarded: true });
+  save({ known: d.known, cursor: d.cursor || 1, cats: d.cats || ALL, reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || 'dark', edits: d.edits || {}, focus: null, onboarded: true });
 }
 export const resetAll = () => { localStorage.removeItem(KEY); state.value = { ...initial, onboarded: true }; save({}); };
 

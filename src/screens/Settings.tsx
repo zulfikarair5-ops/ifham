@@ -46,7 +46,7 @@ export function Settings() {
 
       <div class="label" style={{ margin: '10px 4px 0' }}>Kemajuan</div>
       <div class="setgroup">
-        <button class="setrow" onClick={doExport}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Eksport kemajuan</div><div class="s">{fmt(knownCount.value)} perkataan · {s.reports.length} nota kesilapan</div></div><IconArrow size={20} /></button>
+        <button class="setrow" onClick={doExport}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Eksport kemajuan</div><div class="s">{fmt(knownCount.value)} perkataan · {Object.keys(s.edits).length} pembetulan makna</div></div><IconArrow size={20} /></button>
         <button class="setrow" onClick={doImport}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Import kemajuan</div><div class="s">Pulihkan dari fail sandaran JSON</div></div><IconArrow size={20} /></button>
         <button class="setrow" onClick={() => save({ onboarded: false })}><div class="grow" style={{ textAlign: 'left' }}><div class="t">Tanda pantas perkataan biasa</div><div class="s">Buka semula skrin permulaan</div></div><IconArrow size={20} /></button>
         <button class="setrow" onClick={doReset}><div class="grow" style={{ textAlign: 'left' }}><div class="t" style={{ color: '#ff6b5b' }}>Set semula</div><div class="s">Padam semua kemajuan dalam peranti ini</div></div></button>
@@ -69,7 +69,7 @@ export function Sources() {
         <p><b>Teks Al-Quran (Uthmani)</b><br />Tanzil Quran Text (Uthmani, versi 1.1). Hak cipta © 2007–2026 Tanzil Project. Lesen Creative Commons Attribution 3.0. Teks disalin tanpa diubah; basmalah di awal surah dipaparkan sebagai tajuk, bukan sebahagian ayat 1. Semak kemas kini di <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>.</p>
         <p><b>Morfologi (akar, lemma, jenis kata, sarf)</b><br />The Quranic Arabic Corpus v0.4, Kais Dukes, University of Leeds (<a href="https://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a>), lesen GNU GPL, melalui fork berbahasa Arab <a href="https://github.com/mustafa0x/quran-morphology" target="_blank" rel="noopener">mustafa0x/quran-morphology</a>. Data terbitan dalam app ini dikongsi di bawah GPL yang sama.</p>
         <p><b>Terjemahan ayat</b><br />Tafsir Pimpinan Ar-Rahman kepada Pengertian Al-Quran, Abdullah Muhammad Basmeih, terbitan Jabatan Kemajuan Islam Malaysia (JAKIM), seperti yang diedarkan oleh Tanzil. Teks terjemahan tidak diubah.</p>
-        <p><b>Makna perkataan</b><br />Makna Melayu setiap perkataan didraf berpandukan terjemahan Basmeih (JAKIM) dan disemak secara berperingkat. Status: <span class="tag draft">draf</span> ({fmt(idx().cards.filter((c) => c.draft).length)} perkataan belum disemak). Guna butang bendera pada kad untuk melaporkan makna yang salah.</p>
+        <p><b>Makna perkataan</b><br />Makna Melayu setiap perkataan didraf berpandukan terjemahan Basmeih (JAKIM) dan disemak secara berperingkat. Status: <span class="tag draft">draf</span> ({fmt(idx().cards.filter((c) => c.draft).length)} perkataan belum disemak). Guna butang pensel pada kad untuk membetulkan makna; pembetulan anda ikut dieksport.</p>
         <p><b>Fon</b><br />Amiri Quran (SIL Open Font License) dan Plus Jakarta Sans (SIL Open Font License).</p>
         <p class="muted">Ifham tidak menghantar sebarang data keluar dari peranti anda. Tiada analitik, tiada kuki pihak ketiga.</p>
       </div>

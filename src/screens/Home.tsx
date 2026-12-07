@@ -1,13 +1,15 @@
-import { idx } from '../data';
-import { state, knownCount } from '../store';
-import { coveragePct, nextCard, fmt, pct, catProgress, todayCount } from '../logic';
-import { go, Bar, IconArrow } from '../ui';
+import { idx, surahName } from '../data';
+import { state, knownCount, save } from '../store';
+import { coveragePct, currentCard, focusLabel, fmt, pct, catProgress, todayCount } from '../logic';
+import { go, Bar, IconArrow, IconX } from '../ui';
 
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam'; };
 
 export function Home() {
   const ix = idx();
-  const next = nextCard(state.value.cursor);
+  const next = currentCard();
+  const focus = state.value.focus;
+  const fl = focus ? focusLabel(focus, (n) => surahName(n).ms) : '';
   const cov = coveragePct.value;
   const kc = knownCount.value;
   const today = todayCount(state.value.known);
@@ -28,6 +30,12 @@ export function Home() {
         </div>
       </div>
 
+      {focus && (
+        <div class="focusbar">
+          <span class="grow">Fokus: <b>{fl}</b></span>
+          <button class="pill" onClick={() => save({ focus: null })} aria-label="Keluar mod fokus"><IconX size={16} /> Keluar</button>
+        </div>
+      )}
       {next ? (
         <button class="continue" onClick={() => go(`/kad/${next.id}?s=1`)} aria-label={`Sambung ke kad ${next.order}`}>
           <div class="grow" style={{ textAlign: 'left' }}>
@@ -38,15 +46,15 @@ export function Home() {
           <span class="round accent" style={{ background: 'var(--on-accent)', color: 'var(--accent)' }}><IconArrow /></span>
         </button>
       ) : (
-        <div class="panel accent"><b>Alhamdulillah!</b> Semua kad dalam kategori pilihan sudah ditanda faham.</div>
+        <div class="panel accent"><b>Alhamdulillah!</b> {focus ? `Semua perkataan dalam ${fl} sudah difahami.` : 'Semua kad dalam kategori pilihan sudah ditanda faham.'}</div>
       )}
 
       <div class="stat-grid">
-        <div class="panel stat">
+        <a class="panel stat" href="#/faham">
           <div class="label">Perkataan difahami</div>
           <div class="n">{fmt(kc)}</div>
-          <div class="muted" style={{ fontSize: '13px', fontWeight: 600 }}>daripada {fmt(ix.cards.length)}</div>
-        </div>
+          <div class="muted" style={{ fontSize: '13px', fontWeight: 600 }}>daripada {fmt(ix.cards.length)} ›</div>
+        </a>
         <div class="panel stat accent">
           <div class="label" style={{ color: 'inherit', opacity: 0.6 }}>Hari ini</div>
           <div class="n">{fmt(today)}</div>

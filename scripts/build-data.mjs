@@ -120,6 +120,7 @@ console.log('ayat needing merged alignment:', mismatch);
 
 // ---------- Lemmas ----------
 const lemmas = new Map(); // key -> lemma
+const wordLem = {}; // 's:a' -> [word index -> lemma[]]
 for (const sg of segs) {
   const key = sg.lem + '|' + (sg.root || '');
   let L = lemmas.get(key);
@@ -135,6 +136,7 @@ for (const sg of segs) {
   const k = sg.s + ':' + sg.a, wi = wordMap[k][sg.w];
   const loc = `${sg.s}:${sg.a}:${wi}`;
   if (!L.occSet.has(loc)) { L.occSet.add(loc); L.occ.push(loc); const surface = tanzil[k][wi].split(' ')[0]; L.forms[surface] = (L.forms[surface] || 0) + 1; }
+  { const wl = (wordLem[k] ??= []); const arr = (wl[wi] ??= []); if (!arr.includes(L)) arr.push(L); }
   const j = juzOf(sg.s, sg.a); L.juz[j] = (L.juz[j] || 0) + 1; L.surah[sg.s] = (L.surah[sg.s] || 0) + 1;
 }
 const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -235,7 +237,7 @@ const cov = {}; // id -> "j:c,j:c;s:c,s:c"
 let order = 0, missing = 0;
 for (const G of gList) {
   for (const L of G.lemmas) {
-    order++;
+    order++; L.order = order;
     const mm = meanings[L.id] || (L.builtinMeaning ? { m: L.builtinMeaning, d: true } : null);
     if (!mm) missing++;
     cards.push([L.id, L.lemma, G.id, G.root ? [...G.root].join(' ') : '', L.cat, L.freq, mm ? mm.m : '', mm ? (mm.d ? 1 : 0) : 1]);
@@ -256,7 +258,7 @@ for (const G of gList) {
 
 for (const S of surahs) {
   const ay = [];
-  for (let a = 1; a <= S.ayat; a++) ay.push([tanzil[S.n + ':' + a], basmeih[S.n + ':' + a] || '']);
+  for (let a = 1; a <= S.ayat; a++) { const k = S.n + ':' + a; const wl = wordLem[k] || []; ay.push([tanzil[k], basmeih[k] || '', tanzil[k].map((_, i) => (wl[i] || []).map((L) => L.order).join('.'))]); }
   fs.writeFileSync(path.join(OUT, 'ayat', S.n + '.json'), JSON.stringify(ay));
 }
 

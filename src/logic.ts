@@ -1,5 +1,5 @@
 import { computed } from '@preact/signals';
-import { idx, loadCoverage, type Card } from './data';
+import { idx, loadCoverage, coverageSync, type Card } from './data';
 import { state } from './store';
 
 export const selected = (c: Card) => state.value.cats.includes(c.cat);
@@ -58,3 +58,37 @@ export const pct = (n: number) => (n >= 99.95 ? '100' : n < 10 ? n.toFixed(1) : 
 
 export const impactPct = (freq: number, total: number) => { const v = (freq / total) * 100; return v >= 1 ? v.toFixed(1) : v >= 0.01 ? v.toFixed(2) : '<0.01'; };
 export const todayCount = (known: Record<string, number>) => { const t = new Date(); t.setHours(0, 0, 0, 0); const ms = t.getTime(); return Object.values(known).filter((v) => v >= ms).length; };
+
+// ---------- focus mode: learn only the words of one juz / surah ----------
+const focusCache = new Map<string, Card[]>();
+export function focusList(kind: 'juz' | 'surah', n: number): Card[] {
+  const key = kind + n; const hit = focusCache.get(key); if (hit) return hit;
+  const cov = coverageSync(); if (!cov) return [];
+  const rows: { c: Card; n: number }[] = [];
+  for (const c of idx().cards) { const h = cov.get(c.id)?.[kind].find((p) => p[0] === n); if (h) rows.push({ c, n: h[1] }); }
+  const list = rows.sort((a, b) => b.n - a.n || a.c.order - b.c.order).map((r) => r.c);
+  focusCache.set(key, list); return list;
+}
+export const focusLabel = (f: { kind: 'juz' | 'surah'; n: number }, surahMs: (n: number) => string) => (f.kind === 'juz' ? `Juz ${f.n}` : surahMs(f.n));
+const focusNext = (list: Card[], start: number) => {
+  const s = state.value;
+  for (let k = 0; k < list.length; k++) { const c = list[(start + k) % list.length]; if (s.cats.includes(c.cat) && !s.known[c.id]) return c; }
+  return undefined;
+};
+/** the card to show now (Home / Sambung) */
+export function currentCard(): Card | undefined {
+  const s = state.value;
+  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.findIndex((c) => c.order === s.focus!.cur); return focusNext(list, Math.max(0, i)); }
+  return nextCard(s.cursor);
+}
+/** the card after `c` in the active sequence */
+export function followingCard(c: Card): Card | undefined {
+  const s = state.value;
+  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.indexOf(c); return focusNext(list, i + 1); }
+  return nextCard(c.order + 1);
+}
+export function precedingCard(c: Card): Card | undefined {
+  const s = state.value;
+  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.indexOf(c); for (let k = i - 1; k >= 0; k--) if (s.cats.includes(list[k].cat)) return list[k]; return undefined; }
+  return prevCard(c.order);
+}

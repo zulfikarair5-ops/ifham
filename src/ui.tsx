@@ -24,13 +24,16 @@ export const IconArrow = I(<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>)
 export const IconBack = I(<><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></>);
 export const IconCheck = I(<path d="m5 12.5 4.5 4.5L19 7.5" />);
 export const IconSearch = I(<><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></>);
+export const IconBook = I(<><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z" /><path d="M12 6.5v13" /></>);
+export const IconEdit = I(<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" /></>);
+export const IconX = I(<><path d="M6 6l12 12M18 6 6 18" /></>);
 export const IconFlag = I(<><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>);
 export const IconSkip = I(<><path d="m6 6 6 6-6 6" /><path d="m13 6 6 6-6 6" /></>);
 export const IconUndo = I(<><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>);
 
 export function Nav() {
   const r = route.value;
-  const items: [string, string, any][] = [['/', 'Utama', IconHome], ['/akar', 'Belajar', IconCards], ['/kemajuan', 'Kemajuan', IconChart], ['/tetapan', 'Tetapan', IconGear]];
+  const items: [string, string, any][] = [['/', 'Utama', IconHome], ['/akar', 'Belajar', IconCards], ['/baca', 'Baca', IconBook], ['/kemajuan', 'Kemajuan', IconChart], ['/tetapan', 'Tetapan', IconGear]];
   return (
     <nav class="nav" aria-label="Navigasi utama">
       {items.map(([p, l, Ic]) => {

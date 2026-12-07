@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
-import { idx, surahList, surahName, type Card } from '../data';
-import { state, knownCount } from '../store';
-import { coveragePct, portionCoverage, unknownIn, catProgress, fmt, pct } from '../logic';
-import { go, back, Bar, TopBar } from '../ui';
+import { idx, surahList, surahName, juzList, type Card } from '../data';
+
+const juzStart = (j: number) => { const x = juzList()[j - 1] || [1, 1]; return `${x[0]}?a=${x[1]}`; };
+import { state, knownCount, save } from '../store';
+import { coveragePct, portionCoverage, unknownIn, catProgress, currentCard, fmt, pct } from '../logic';
+import { go, back, Bar, TopBar, IconArrow, IconBook } from '../ui';
 
 const juzStyle = (p: number) => {
   if (p <= 0) return { background: 'var(--surface)', color: 'var(--muted)' };
@@ -28,6 +30,7 @@ export function Progress() {
         <div class="display" style={{ fontSize: '72px' }}>{pct(cov)}<small>%</small></div>
         <div style={{ fontWeight: 700 }}>{fmt(knownCount.value)} daripada {fmt(ix.cards.length)} perkataan difahami</div>
       </div>
+      <a class="setrow" href="#/faham" style={{ borderRadius: '24px' }}><span class="t">Senarai sudah faham</span><span class="s">{fmt(knownCount.value)}</span><IconArrow size={20} /></a>
 
       <div class="h2" style={{ marginTop: '14px' }}>30 Juzuk</div>
       <div class="juzgrid">
@@ -75,6 +78,7 @@ export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
   const [list, setList] = useState<{ card: Card; count: number }[] | null>(null);
   const [pc, setPc] = useState<number | null>(null);
   useEffect(() => { unknownIn(kind, n).then(setList); portionCoverage().then((p) => setPc(p[kind][n])); }, [kind, n, state.value.known]);
+  const startFocus = () => { save({ focus: { kind, n } }); const c = currentCard(); if (c) go(`/kad/${c.id}?s=1`); };
   const title = kind === 'juz' ? `Juz ${n}` : `${surahName(n).ms}`;
   return (
     <div class="stack">
@@ -84,13 +88,19 @@ export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
         <div class="muted" style={{ fontWeight: 600, marginBottom: '10px' }}>perkataan dalam {kind === 'juz' ? 'juzuk' : 'surah'} ini difahami</div>
         <Bar value={pc || 0} />
       </div>
+      {list && list.length > 0 && (
+        <button class="btn btn-accent" onClick={startFocus}>
+          <span>Belajar perkataan {kind === 'juz' ? 'juzuk' : 'surah'} ini</span><span class="arrow"><IconArrow /></span>
+        </button>
+      )}
+      <button class="btn btn-light" onClick={() => go(`/baca/${kind === 'surah' ? n : juzStart(n)}`)}><IconBook size={22} />&nbsp; Baca {kind === 'surah' ? 'surah' : 'juzuk'} ini</button>
       <div class="h2">Belum difahami di sini <span class="muted" style={{ fontSize: '15px' }}>{list ? fmt(list.length) : ''}</span></div>
       <div class="muted" style={{ fontSize: '13px', margin: '-6px 4px 4px' }}>Disusun ikut kekerapan dalam {kind === 'juz' ? 'juzuk' : 'surah'} ini.</div>
       <div class="stack" style={{ gap: '8px' }}>
         {list?.slice(0, 300).map(({ card: c, count }) => (
           <a class="groupitem" href={`#/kad/${c.id}`} key={c.id}>
             <span class="ar" lang="ar">{c.lemma}</span>
-            <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">Kad {fmt(c.order)} · {c.root || 'tiada akar'}</div></div>
+            <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">Kad {fmt(c.order)} · {c.root ? <bdi lang="ar">{c.root}</bdi> : 'tiada akar'}</div></div>
             <span class="tag">{count}×</span>
           </a>
         ))}
