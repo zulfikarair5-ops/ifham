@@ -241,6 +241,10 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(var(--safe-b) + 12px); background: linear-gradient(to top, var(--bg) 72%, transparent); z-index: 15; }
 .actions .inner { max-width: 488px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 .actions .inner.one { grid-template-columns: 1fr; }
+.actions .inner.three { grid-template-columns: 56px 1fr 1.6fr; }
+.btn.btn-icon { padding: 0; justify-content: center; }
+.btn.btn-icon svg { width: 24px; height: 24px; }
+.ayah .tr mark { background: none; color: var(--accent-text); font-weight: 700; }
 
 .done { padding-top: 12vh; }
 .done-badge { width: 84px; height: 84px; border-radius: 99px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; margin: 0 auto 8px; }
