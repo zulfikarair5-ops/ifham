@@ -365,3 +365,20 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
 .mline.basm .qbasm { font-family: qpc1, 'KFGQPC Hafs', serif; direction: rtl; font-size: 1.3em; line-height: 1; word-spacing: -.12em; }
+
+/* root family on the word card */
+.family { margin-top: 12px; padding: 14px 14px 8px; border-radius: var(--r-lg, 20px); background: var(--surface); }
+.family-h .t { font-weight: 800; font-size: var(--t-body); }
+.family-h .s { font-size: var(--t-foot); color: var(--muted); margin-top: 2px; }
+.family-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; }
+.famrow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+.famrow .lem { font-size: calc(26px * var(--ar-scale)); line-height: 1.6; min-width: 64px; text-align: center; }
+.famrow .t { font-weight: 700; font-size: var(--t-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.famrow .fs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; color: var(--muted); }
+.famrow .fs .ar { font-size: calc(17px * var(--ar-scale)); line-height: 1.8; }
+.famrow .st { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 99px; background: var(--bg); display: grid; place-items: center; }
+.famrow .st .cnt { font-size: var(--t-min); font-weight: 800; color: var(--muted); }
+.famrow .st.on { background: var(--accent); color: var(--on-accent); }
+.famrow .st svg { width: 14px; height: 14px; }
+.famrow.self { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+.famrow .here { color: var(--accent-text); font-weight: 600; font-size: var(--t-foot); }
