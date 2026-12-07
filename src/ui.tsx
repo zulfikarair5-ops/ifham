@@ -102,8 +102,7 @@ export const IconUndo = I(<><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1
 
 const TABS: [string, string, any, RegExp][] = [
   ['/', 'Hari ini', IconHome, /^\/$/],
-  ['/baca', 'Baca', IconBook, /^\/baca/],
-  ['/kemajuan', 'Kemajuan', IconChart, /^\/kemajuan/],
+  ['/kemajuan', 'Kemajuan', IconChart, /^\/(kemajuan|baca)/],
   ['/tetapan', 'Tetapan', IconGear, /^\/tetapan/],
 ];
 export function Nav() {

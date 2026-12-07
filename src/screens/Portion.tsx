@@ -18,7 +18,7 @@ export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
   const what = kind === 'juz' ? 'juzuk' : 'surah';
   return (
     <div class="stack">
-      <TopBar title={S ? S.ms : `Juz ${n}`} onBack={() => back('/kemajuan')} right={S ? <span class="ar title-ar" lang="ar">{S.ar}</span> : undefined} />
+      <TopBar title={S ? S.ms : `Juz ${n}`} onBack={() => back('/kemajuan?t=surah')} right={S ? <span class="ar title-ar" lang="ar">{S.ar}</span> : undefined} />
       <div class="panel">
         <div class="big">{pc === null ? '…' : pct(pc)}%</div>
         <div class="foot muted" style={{ marginBottom: '10px' }}>perkataan dalam {what} ini anda fahami{S ? ` · ${S.ayat} ayat` : ''}</div>

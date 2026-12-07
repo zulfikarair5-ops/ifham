@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { Words } from './Words';
 import { back, go, route, toast, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
 /** 1:1 word glyphs (without the ayah-end marker) in the QPC V1 page 1 font */
@@ -16,26 +15,17 @@ const status = (cards: Card[], known: Record<string, number>) => {
   return k === cards.length ? ' k' : k ? ' p' : '';
 };
 
-export function ReadList() {
-  const tab = route.value.includes('t=faham') ? 'faham' : 'surah';
+/** "Sambung bacaan" card: last mushaf page read */
+export function ContinueReading() {
   const lp = state.value.lastPage;
   const lastS = lp ? (pageList()[lp - 1] || [0])[0] : state.value.lastRead;
+  if (!(lastS > 0)) return null;
   return (
-    <div class="stack">
-      <LargeTitle title="Baca" />
-      <Seg label="Paparan" value={tab} onChange={(t) => go(t === 'surah' ? '/baca' : '/baca?t=faham', true)} options={[['surah', 'Surah'], ['faham', 'Perkataan difahami']]} />
-      {tab === 'faham' ? <Words /> : <>
-      {lastS > 0 && (
-        <a class="panel row" href={lp ? `#/baca/${pageList()[lp - 1][0]}?a=${pageList()[lp - 1][1]}` : `#/baca/${lastS}`}>
-          <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(lastS).ms}{lp ? ` · muka surat ${lp}` : ''}</div></div>
-          <span class="ar title-ar" lang="ar">{surahName(lastS).ar}</span>
-          <span class="chev"><IconChevron /></span>
-        </a>
-      )}
-      <div class="section">114 surah</div>
-      <SurahRows pc={null} plain />
-      </>}
-    </div>
+    <a class="panel row" href={lp ? `#/baca/${pageList()[lp - 1][0]}?a=${pageList()[lp - 1][1]}` : `#/baca/${lastS}`}>
+      <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(lastS).ms}{lp ? ` · muka surat ${lp}` : ''}</div></div>
+      <span class="ar title-ar" lang="ar">{surahName(lastS).ar}</span>
+      <span class="chev"><IconChevron /></span>
+    </a>
   );
 }
 
@@ -92,7 +82,7 @@ export function Reader({ n }: { n: number }) {
   return (
     <div class="mushaf-screen">
       <div class="topbar mushaf-top">
-        <button class="round" onClick={() => back('/baca')} aria-label="Kembali"><IconBack /></button>
+        <button class="round" onClick={() => back('/kemajuan?t=surah')} aria-label="Kembali"><IconBack /></button>
         <div class="grow"><div class="title">{S.ms}</div><div class="foot muted">Juz {juzOf(s0, a0)} · Muka surat {page}</div></div>
         <span class="ar title-ar" lang="ar">{S.ar}</span>
       </div>

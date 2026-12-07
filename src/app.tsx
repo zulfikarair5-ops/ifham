@@ -9,7 +9,7 @@ import { Progress } from './screens/Progress';
 import { Portion } from './screens/Portion';
 import { Settings, Sources } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
-import { Reader, ReadList } from './screens/Read';
+import { Reader } from './screens/Read';
 
 effect(() => {
   const s = state.value;
@@ -21,7 +21,8 @@ effect(() => {
 
 // old links → new structure
 const LEGACY: [RegExp, (m: RegExpMatchArray) => string][] = [
-  [/^\/(akar|faham|perkataan)/, () => '/baca?t=faham'],
+  [/^\/(akar|faham|perkataan)/, () => '/kemajuan?t=faham'],
+  [/^\/baca\/?(\?t=faham)?$/, (m) => (m[1] ? '/kemajuan?t=faham' : '/kemajuan?t=surah')],
   [/^\/kemajuan\/(juz|surah)\/(\d+)/, (m) => `/baca/${m[1]}/${m[2]}`],
 ];
 
@@ -48,7 +49,6 @@ export function App() {
   else if (r.startsWith('/sesi')) { screen = <SessionDone />; nav = false; }
   else if ((m = r.match(/^\/baca\/(juz|surah)\/(\d+)/))) screen = <Portion kind={m[1] as any} n={+m[2]} key={r} />;
   else if ((m = r.match(/^\/baca\/(\d+)/))) { screen = <Reader n={+m[1]} key={r} />; nav = false; }
-  else if (r.startsWith('/baca')) screen = <ReadList />;
   else if (r.startsWith('/kemajuan')) screen = <Progress />;
   else if (r.startsWith('/tetapan/sumber')) screen = <Sources />;
   else if (r.startsWith('/tetapan')) screen = <Settings />;
