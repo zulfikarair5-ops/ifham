@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { back, route, toast, Bar, LargeTitle, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
+import { Words } from './Words';
+import { back, go, route, toast, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
 /** 1:1 word glyphs (without the ayah-end marker) in the QPC V1 page 1 font */
 const QPC_BASMALA = '\uFB51 \uFB52 \uFB53 \uFB54';
@@ -18,11 +19,14 @@ const status = (cards: Card[], known: Record<string, number>) => {
 export function ReadList() {
   const [pc, setPc] = useState<{ surah: number[] } | null>(null);
   useEffect(() => { portionCoverage().then(setPc); }, [state.value.known]);
+  const tab = route.value.includes('t=faham') ? 'faham' : 'surah';
   const lp = state.value.lastPage;
   const lastS = lp ? (pageList()[lp - 1] || [0])[0] : state.value.lastRead;
   return (
     <div class="stack">
       <LargeTitle title="Baca" />
+      <Seg label="Paparan" value={tab} onChange={(t) => go(t === 'surah' ? '/baca' : '/baca?t=faham', true)} options={[['surah', 'Surah'], ['faham', 'Perkataan difahami']]} />
+      {tab === 'faham' ? <Words /> : <>
       {lastS > 0 && (
         <a class="panel row" href={lp ? `#/baca/${pageList()[lp - 1][0]}?a=${pageList()[lp - 1][1]}` : `#/baca/${lastS}`}>
           <div class="grow"><div class="foot muted">Sambung bacaan</div><div class="headline">{surahName(lastS).ms}{lp ? ` · muka surat ${lp}` : ''}</div></div>
@@ -31,18 +35,26 @@ export function ReadList() {
         </a>
       )}
       <div class="section">114 surah</div>
-      <div class="group">
-        {surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
-          <a class="lrow surah" href={`#/baca/surah/${s.n}`} key={s.n}>
-            <span class="no">{s.n}</span>
-            <div class="grow">
-              <div class="row" style={{ gap: '8px' }}><span class="t grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
-              <div class="minibar"><Bar value={p} /></div>
-            </div>
-            <span class="p">{pc ? pct(p) + '%' : ''}</span>
-          </a>
-        ); })}
-      </div>
+      <SurahRows pc={pc} />
+      </>}
+    </div>
+  );
+}
+
+/** 114 surah rows with understood-word coverage */
+export function SurahRows({ pc }: { pc: { surah: number[] } | null }) {
+  return (
+    <div class="group">
+      {surahList().map((s) => { const p = pc ? pc.surah[s.n] : 0; return (
+        <a class="lrow surah" href={`#/baca/surah/${s.n}`} key={s.n}>
+          <span class="no">{s.n}</span>
+          <div class="grow">
+            <div class="row" style={{ gap: '8px' }}><span class="t grow">{s.ms}</span><span class="ar" lang="ar">{s.ar}</span></div>
+            <div class="minibar"><Bar value={p} /></div>
+          </div>
+          <span class="p">{pc ? pct(p) + '%' : ''}</span>
+        </a>
+      ); })}
     </div>
   );
 }
