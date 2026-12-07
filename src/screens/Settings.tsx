@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { idx, downloadAll } from '../data';
 import { state, save, exportJSON, importJSON, resetAll, knownCount } from '../store';
-import { go, back, TopBar, Row, Seg, ask, toast, IconCheck } from '../ui';
+import { go, back, TopBar, LargeTitle, Row, Seg, ask, toast, IconCheck } from '../ui';
 import type { CatId } from '../data';
 import { fmt } from '../logic';
 
@@ -30,7 +30,7 @@ export function Settings() {
 
   return (
     <div class="stack">
-      <TopBar title="Tetapan" onBack={() => back('/')} />
+      <LargeTitle title="Tetapan" />
 
       <div class="section">Paparan</div>
       <div class="panel">

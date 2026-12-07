@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { surahName, type Card } from '../data';
 import { state, save } from '../store';
 import { portionCoverage, unknownIn, currentCard, fmt, pct } from '../logic';
-import { go, back, Bar, TopBar, Skeleton, Empty, IconArrow, IconBook, IconChevron } from '../ui';
+import { go, back, Bar, TopBar, IconArrow, IconBook } from '../ui';
 import { startSession } from './Card';
 
 
@@ -10,7 +10,6 @@ import { startSession } from './Card';
 export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
   const [list, setList] = useState<{ card: Card; count: number }[] | null>(null);
   const [pc, setPc] = useState<number | null>(null);
-  const [limit, setLimit] = useState(60);
   useEffect(() => { unknownIn(kind, n).then(setList); portionCoverage().then((p) => setPc(p[kind][n])); }, [kind, n, state.value.known]);
   const f = state.value.focus;
   const focused = f && f.kind === kind && f.n === n;
@@ -35,20 +34,6 @@ export function Portion({ kind, n }: { kind: 'juz' | 'surah'; n: number }) {
           <span>{focused ? 'Sambung belajar' : 'Belajar perkataan'} {what} ini</span><IconArrow />
         </button>
       )}
-      <div class="section">Belum difahami · {list ? fmt(list.length) : '…'}</div>
-      <div class="foot muted" style={{ margin: '-6px 4px 2px' }}>Disusun ikut kekerapan dalam {what} ini.</div>
-      {!list ? <Skeleton rows={5} /> : !list.length ? <Empty title="Alhamdulillah!">Semua perkataan dalam {what} ini sudah difahami.</Empty> : (
-        <div class="group">
-          {list.slice(0, limit).map(({ card: c, count }) => (
-            <a class="lrow word" href={`#/kad/${c.id}`} key={c.id}>
-              <span class="ar" lang="ar">{c.lemma}</span>
-              <div class="grow"><div class="t">{c.meaning || '—'}</div><div class="s">{c.root ? <bdi lang="ar">{c.root}</bdi> : 'tanpa akar'} · {count} kali di sini</div></div>
-              <span class="chev"><IconChevron /></span>
-            </a>
-          ))}
-        </div>
-      )}
-      {list && list.length > limit && <button class="btn btn-dark btn-sm center-btn" onClick={() => setLimit(limit + 100)}>Lagi · {fmt(list.length - limit)} berbaki</button>}
     </div>
   );
 }

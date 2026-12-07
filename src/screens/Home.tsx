@@ -1,7 +1,7 @@
 import { idx, surahName } from '../data';
 import { state, knownCount, save } from '../store';
 import { coveragePct, currentCard, focusLabel, fmt, pct, todayCount } from '../logic';
-import { go, LargeTitle, Row, Ring, IconArrow, IconGear, IconX, IconChevron } from '../ui';
+import { go, LargeTitle, Row, Ring, IconArrow, IconX, IconChevron } from '../ui';
 import { startSession } from './Card';
 
 const DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
@@ -20,7 +20,7 @@ export function Home() {
   const begin = () => { if (next) { startSession(); go(`/kad/${next.id}?s=1`); } };
   return (
     <div class="stack">
-      <LargeTitle title="Hari ini" sub={today()} right={<a class="round" href="#/tetapan" aria-label="Tetapan"><IconGear /></a>} />
+      <LargeTitle title="Hari ini" sub={today()} />
 
       {next ? (
         <button class="hero" onClick={begin}>
@@ -52,13 +52,12 @@ export function Home() {
 
       <div class="stat-grid">
         <div class="panel stat"><div class="foot muted">Hari ini</div><div class="n">{fmt(td)}</div><div class="foot muted">perkataan baharu</div></div>
-        <a class="panel stat" href="#/perkataan?t=faham"><div class="foot muted">Jumlah difahami</div><div class="n">{fmt(kc)}</div><div class="foot muted">daripada {fmt(ix.cards.length)}</div></a>
+        <a class="panel stat" href="#/baca?t=faham"><div class="foot muted">Jumlah difahami</div><div class="n">{fmt(kc)}</div><div class="foot muted">daripada {fmt(ix.cards.length)}</div></a>
       </div>
 
       <div class="section">Belajar ikut</div>
       <div class="group">
-        <Row href="#/baca" title="Surah atau juzuk tertentu" sub="Fokus pada perkataan dalam bacaan anda" />
-        <Row href="#/perkataan" title="Akar perkataan" sub="Pilih sendiri dari senarai akar" />
+        <Row href="#/baca" title="Surah tertentu" sub="Fokus pada perkataan dalam surah yang anda baca" />
       </div>
 
       {needExport && (

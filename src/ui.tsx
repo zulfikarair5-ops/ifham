@@ -101,17 +101,17 @@ export const IconMore = I(<><circle cx="5" cy="12" r="1.2" /><circle cx="12" cy=
 export const IconUndo = I(<><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>);
 
 const TABS: [string, string, any, RegExp][] = [
-  ['/', 'Hari ini', IconHome, /^\/(tetapan)?($|\/)/],
-  ['/perkataan', 'Perkataan', IconCards, /^\/perkataan/],
+  ['/', 'Hari ini', IconHome, /^\/$/],
   ['/baca', 'Baca', IconBook, /^\/baca/],
   ['/kemajuan', 'Kemajuan', IconChart, /^\/kemajuan/],
+  ['/tetapan', 'Tetapan', IconGear, /^\/tetapan/],
 ];
 export function Nav() {
   const r = route.value;
   return (
     <nav class="nav" aria-label="Navigasi utama">
       {TABS.map(([p, l, Ic, re]) => {
-        const on = p === '/' ? r === '/' || r.startsWith('/tetapan') : re.test(r);
+        const on = re.test(r);
         return <a href={'#' + p} class={on ? 'on' : ''} aria-current={on ? 'page' : undefined}><Ic /><span>{l}</span></a>;
       })}
     </nav>

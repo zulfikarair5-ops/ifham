@@ -5,7 +5,6 @@ import { state } from './store';
 import { route, go, Nav, Toast, Dialog, Skeleton, applyScroll } from './ui';
 import { Home } from './screens/Home';
 import { CardScreen, SessionDone } from './screens/Card';
-import { Words } from './screens/Words';
 import { Progress } from './screens/Progress';
 import { Portion } from './screens/Portion';
 import { Settings, Sources } from './screens/Settings';
@@ -22,8 +21,7 @@ effect(() => {
 
 // old links → new structure
 const LEGACY: [RegExp, (m: RegExpMatchArray) => string][] = [
-  [/^\/akar/, () => '/perkataan'],
-  [/^\/faham/, () => '/perkataan?t=faham'],
+  [/^\/(akar|faham|perkataan)/, () => '/baca?t=faham'],
   [/^\/kemajuan\/(juz|surah)\/(\d+)/, (m) => `/baca/${m[1]}/${m[2]}`],
 ];
 
@@ -48,7 +46,6 @@ export function App() {
   let m;
   if ((m = r.match(/^\/kad\/(\w+)/))) { screen = <CardScreen id={m[1]} seq={r.includes('s=1')} key={m[1]} />; nav = false; }
   else if (r.startsWith('/sesi')) { screen = <SessionDone />; nav = false; }
-  else if (r.startsWith('/perkataan')) screen = <Words />;
   else if ((m = r.match(/^\/baca\/(juz|surah)\/(\d+)/))) screen = <Portion kind={m[1] as any} n={+m[2]} key={r} />;
   else if ((m = r.match(/^\/baca\/(\d+)/))) { screen = <Reader n={+m[1]} key={r} />; nav = false; }
   else if (r.startsWith('/baca')) screen = <ReadList />;

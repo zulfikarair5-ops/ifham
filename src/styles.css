@@ -364,4 +364,4 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .sh-frame .sh-dot { fill: var(--bg); stroke: none; }
 .sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
-.mline.basm .ar { font-size: .62em; line-height: 1.6; }
+.mline.basm .qbasm { font-family: qpc1, 'KFGQPC Hafs', serif; direction: rtl; font-size: 1.3em; line-height: 1; word-spacing: -.12em; }
