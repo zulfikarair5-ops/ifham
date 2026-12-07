@@ -217,8 +217,10 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .sarf .k { display: block; text-align: left; font-size: var(--t-min); font-weight: 700; color: var(--muted); width: auto; }
 .sarf .ar { font-size: calc(22px * var(--ar-scale)); line-height: 1.8; }
 
-.formchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 10px; border-radius: 99px; background: var(--surface-2); }
-.formchip .ar { font-size: calc(22px * var(--ar-scale)); line-height: 1.7; }
+.formchip { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; height: auto; padding: 6px 16px 6px 14px; border-radius: 22px; background: var(--surface-2); }
+.formchip .ar { font-size: calc(24px * var(--ar-scale)); line-height: 2.1; padding: 0 2px; white-space: nowrap; }
+.formchip .c { direction: ltr; }
+.forms { gap: 8px; margin-bottom: 4px; }
 .formchip .c { font-size: var(--t-cap); font-weight: 700; color: var(--muted); }
 .derivchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border-radius: 99px; background: var(--surface-2); }
 .derivchip .ar { font-size: calc(22px * var(--ar-scale)); line-height: 1.7; }
@@ -313,3 +315,4 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .wordrow a { color: inherit; text-decoration: none; }
 .wordrow .round { width: 56px; height: 44px; border-radius: 99px; }
 .groupitem a { color: inherit; text-decoration: none; }
+

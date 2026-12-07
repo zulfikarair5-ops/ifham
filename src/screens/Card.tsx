@@ -105,9 +105,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
             {g && <DerivsDisclosure g={g} self={id} root={c.root} />}
             <Disclosure k="nahu" title="Tatabahasa" sub={d.sarf?.bab ? `${d.posMs} · ${d.sarf.bab}` : d.posMs}><Facts d={d} root={c.root} /></Disclosure>
             {d.forms.length > 1 && (
-              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${d.nForms} bentuk`}>
-                <div class="chips" dir="rtl">{d.forms.map(([f, n]) => <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">×{n}</span></span>)}</div>
-              </Disclosure>
+              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${fmt(d.nForms)} bentuk berbeza`}><Forms d={d} /></Disclosure>
             )}
             <Disclosure k="ayat" title="Semua ayat" sub={`${fmt(d.occ.split(',').length)} ayat`}><Ayat d={d} /></Disclosure>
           </div>
@@ -130,6 +128,22 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
       </div>
       {report && <EditSheet id={id} lemma={c.lemma} meaning={c.meaning} orig={c.orig} onClose={() => setReport(false)} />}
     </div>
+  );
+}
+
+function Forms({ d }: { d: LemmaDetail }) {
+  const [all, setAll] = useState(false);
+  const list = all ? d.forms : d.forms.slice(0, 9);
+  return (
+    <>
+      <div class="chips forms">
+        {list.map(([f, n]) => (
+          <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">{fmt(n)}×</span></span>
+        ))}
+      </div>
+      {d.forms.length > 9 && <button class="linkbtn" onClick={() => setAll(!all)}>{all ? 'Tunjuk kurang' : `Tunjuk ${d.forms.length - 9} lagi`}</button>}
+      {d.nForms > d.forms.length && all && <div class="foot muted" style={{ marginTop: '4px' }}>Dipaparkan {d.forms.length} bentuk paling kerap daripada {fmt(d.nForms)}.</div>}
+    </>
   );
 }
 
