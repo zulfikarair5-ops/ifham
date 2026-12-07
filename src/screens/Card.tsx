@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { signal } from '@preact/signals';
+import type { ComponentChildren } from 'preact';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
 import { state, save, setKnown, isKnown, setEdit } from '../store';
-import { followingCard, precedingCard, focusLabel, fmt, impactPct } from '../logic';
-import { go, back, toast, IconArrow, IconBack, IconCheck, IconEdit, IconUndo } from '../ui';
+import { followingCard, precedingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
+import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron } from '../ui';
+
+// ---------- learning session (10 cards) ----------
+export const SESSION = 10;
+const session = signal<{ done: number; known: number; cov: number } | null>(null);
+export const startSession = () => { session.value = { done: 0, known: 0, cov: coveragePct.value }; };
+const open = signal<Record<string, boolean>>({});
 
 const CAT_MS: Record<string, string> = {};
 
@@ -26,12 +34,26 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const d = g?.lemmas.find((l) => l.id === id);
   const known = isKnown(id);
 
-  const goNext = () => { const n = followingCard(c); if (n) go(`/kad/${n.id}?s=1`, true); else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam kategori pilihan'); go('/'); } };
+  if (seq && !session.value) startSession();
+  const ses = session.value;
+  const step = (k: boolean) => { if (!ses) return; session.value = { ...ses, done: ses.done + 1, known: ses.known + (k ? 1 : 0) }; };
+  const goNext = () => {
+    if (session.value && session.value.done >= SESSION) return go('/sesi', true);
+    const n = followingCard(c);
+    if (n) go(`/kad/${n.id}?s=1`, true);
+    else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
+  };
   const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
-  const faham = () => { setKnown(id, true); if (seq) goNext(); else toast('Ditanda faham'); };
-  const belum = () => { if (seq) goNext(); else { setKnown(id, false); toast('Tanda faham dibuang'); } };
+  const undo = () => { setKnown(id, false); const s2 = session.value; if (s2) session.value = { ...s2, done: Math.max(0, s2.done - 1), known: Math.max(0, s2.known - 1) }; go(`/kad/${id}?s=1`, true); };
+  const faham = () => {
+    setKnown(id, true);
+    if (seq) { step(true); toast('Difahami ✓', { label: 'Undur', run: undo }); goNext(); }
+    else toast('Difahami ✓', { label: 'Undur', run: () => setKnown(id, false) });
+  };
+  const langkau = () => { step(false); goNext(); };
+  const unmark = () => { setKnown(id, false); toast('Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(id, true) }); };
 
-  // swipe (sequence mode only)
+  // swipe (sequence mode only): left = langkau, right = previous card
   const onStart = (e: TouchEvent) => { if (!seq) return; const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, dx: 0 }; };
   const onMove = (e: TouchEvent) => {
     const s = touch.current; if (!s) return; const t = e.touches[0]; const dx = t.clientX - s.x, dy = t.clientY - s.y;
@@ -41,66 +63,108 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const onEnd = () => {
     const s = touch.current; touch.current = null; const el = ref.current; if (!s || !el) return;
     el.style.transition = 'transform 200ms ease';
-    if (s.dx < -70) { el.style.transform = 'translateX(-120%)'; setTimeout(goNext, 160); }
+    if (s.dx < -70) { el.style.transform = 'translateX(-120%)'; setTimeout(langkau, 160); }
     else if (s.dx > 70 && precedingCard(c)) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
     else el.style.transform = '';
     setTimeout(() => { if (el) el.style.transition = ''; }, 220);
   };
+  const edited = state.value.edits[id];
+  const done = ses ? Math.min(SESSION, ses.done) : 0;
 
   return (
     <div>
       <div class="topbar">
-        <button class="round" onClick={() => (seq ? go('/') : back('/'))} aria-label="Kembali"><IconBack /></button>
-        <div class="grow center" style={{ fontWeight: 700, fontSize: '14px' }}>
-          {seq && state.value.focus ? <span class="tag known" style={{ marginRight: '6px' }}>{focusLabel(state.value.focus, (n) => surahName(n).ms)}</span> : null}Kad {fmt(c.order)} <span class="muted">· {fmt(c.freq)}×</span>
+        {seq ? <button class="round" onClick={() => go('/')} aria-label="Tamatkan sesi"><IconX /></button>
+             : <button class="round" onClick={() => back('/')} aria-label="Kembali"><IconBack /></button>}
+        <div class="grow center">
+          {seq ? (
+            <div class="sessbar" role="progressbar" aria-valuemin={0} aria-valuemax={SESSION} aria-valuenow={done} aria-label="Kemajuan sesi">
+              <div class="bar"><i style={{ width: `${(done / SESSION) * 100}%` }} /></div>
+              <div class="foot muted">{state.value.focus ? focusLabel(state.value.focus, (n) => surahName(n).ms) + ' · ' : ''}{done} / {SESSION} dalam sesi ini</div>
+            </div>
+          ) : null}
         </div>
         <button class="round" onClick={() => setReport(true)} aria-label="Betulkan makna"><IconEdit /></button>
       </div>
 
       <div class="wcard" ref={ref} onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}>
-        <div class="chips" style={{ justifyContent: 'center' }}>
-          <span class="tag">{CAT_MS[c.cat]}</span>
+        <div class="meta">
+          {CAT_MS[c.cat]} · muncul {fmt(c.freq)} kali
           {known && <span class="tag known">faham</span>}
-          {state.value.edits[id] && <span class="tag">{state.value.edits[id].ok ? 'disemak' : 'dibetulkan'}</span>}
+          {edited && <span class="tag">{edited.ok ? 'disemak' : 'dibetulkan'}</span>}
         </div>
         <div class="lemma ar" lang="ar">{c.lemma}</div>
         <div class={'meaning' + (c.meaning ? '' : ' empty')} lang="ms">{c.meaning || 'Makna belum disediakan'}</div>
-        <div class="impact">{known ? 'Sudah dikira' : 'Faham perkataan ini'} <b>+{impactPct(c.freq, idx().total)}%</b> Quran</div>
-        {d ? <Facts d={d} root={c.root} /> : <div class="muted" style={{ padding: '20px' }}>Memuat…</div>}
+        <div class="impact">{known ? <>Sudah dikira dalam liputan anda</> : <><b>+{impactPct(c.freq, idx().total)}%</b> Al-Quran bila anda faham</>}</div>
       </div>
 
-      {d && g && <Derivs g={g} self={id} />}
-      {d && d.forms.length > 1 && (
+      {!d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
         <>
-          <div class="h2">Bentuk dalam Quran <span class="muted" style={{ fontSize: '15px' }}>{d.nForms}</span></div>
-          <div class="chips" dir="rtl">
-            {d.forms.map(([f, n]) => <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">×{n}</span></span>)}
+          <Ayat d={d} example />
+          <div class="group" style={{ marginTop: '12px' }}>
+            {g && <DerivsDisclosure g={g} self={id} root={c.root} />}
+            <Disclosure k="nahu" title="Tatabahasa" sub={d.sarf?.bab ? `${d.posMs} · ${d.sarf.bab}` : d.posMs}><Facts d={d} root={c.root} /></Disclosure>
+            {d.forms.length > 1 && (
+              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${d.nForms} bentuk`}>
+                <div class="chips" dir="rtl">{d.forms.map(([f, n]) => <span class="formchip" key={f}><span class="ar" lang="ar">{f}</span><span class="c">×{n}</span></span>)}</div>
+              </Disclosure>
+            )}
+            <Disclosure k="ayat" title="Semua ayat" sub={`${fmt(d.occ.split(',').length)} ayat`}><Ayat d={d} /></Disclosure>
           </div>
         </>
       )}
-      {d && <Ayat d={d} />}
 
       <div class="actions">
-        <div class="inner">
+        <div class={'inner' + (seq ? '' : ' one')}>
           {seq ? (
             <>
-              <button class="btn btn-light" onClick={belum}>Belum</button>
-              <button class="btn btn-accent" onClick={faham}>Faham<span class="arrow"><IconArrow /></span></button>
+              <button class="btn btn-dark" onClick={langkau}>Langkau</button>
+              <button class="btn btn-accent center-btn" onClick={faham}>Faham <IconCheck size={22} /></button>
             </>
           ) : known ? (
-            <>
-              <button class="btn btn-light" onClick={belum} aria-label="Nyahtanda"><IconUndo size={22} /></button>
-              <button class="btn btn-dark" onClick={() => back('/')}>Sudah faham · Kembali</button>
-            </>
+            <button class="btn btn-dark center-btn" onClick={unmark} aria-label="Sudah faham. Ketik untuk buang tanda"><IconCheck size={22} /> Sudah faham</button>
           ) : (
-            <>
-              <button class="btn btn-light" onClick={() => back('/')}>Kembali</button>
-              <button class="btn btn-accent" onClick={faham}>Faham<span class="arrow"><IconCheck /></span></button>
-            </>
+            <button class="btn btn-accent center-btn" onClick={faham}>Tanda faham <IconCheck size={22} /></button>
           )}
         </div>
       </div>
       {report && <EditSheet id={id} lemma={c.lemma} meaning={c.meaning} orig={c.orig} onClose={() => setReport(false)} />}
+    </div>
+  );
+}
+
+function Disclosure({ k, title, sub, children }: { k: string; title: ComponentChildren; sub?: ComponentChildren; children: ComponentChildren }) {
+  const on = !!open.value[k];
+  return (
+    <div class="disc">
+      <button class="lrow" onClick={() => (open.value = { ...open.value, [k]: !on })} aria-expanded={on}>
+        <div class="grow"><div class="t">{title}</div>{sub && <div class="s">{sub}</div>}</div>
+        <span class={'chev' + (on ? ' up' : '')}><IconDown /></span>
+      </button>
+      {on && <div class="disc-body">{children}</div>}
+    </div>
+  );
+}
+
+export function SessionDone() {
+  const s = session.value;
+  const next = currentCard();
+  const gain = s ? coveragePct.value - s.cov : 0;
+  const more = () => { startSession(); if (next) go(`/kad/${next.id}?s=1`, true); };
+  return (
+    <div class="stack done">
+      <div class="done-badge"><IconCheck size={40} /></div>
+      <h1 class="center">Sesi selesai</h1>
+      <div class="center muted body">{s ? `${s.known} perkataan baharu difahami daripada ${s.done} kad.` : 'Bagus!'}</div>
+      <div class="panel center">
+        <div class="foot muted">Liputan Al-Quran kini</div>
+        <div class="big">{pct(coveragePct.value)}%</div>
+        {gain > 0.005 && <div class="foot accent-text">+{gain.toFixed(2)}% dalam sesi ini</div>}
+      </div>
+      <div class="actions"><div class="inner">
+        <button class="btn btn-dark" onClick={() => go('/', true)}>Selesai</button>
+        {next ? <button class="btn btn-accent center-btn" onClick={more}>{SESSION} lagi <IconArrow size={22} /></button> : <span />}
+      </div></div>
     </div>
   );
 }
@@ -128,31 +192,30 @@ function Facts({ d, root }: { d: LemmaDetail; root: string }) {
   );
 }
 
-function Derivs({ g, self }: { g: GroupDetail; self: string }) {
+function DerivsDisclosure({ g, self, root }: { g: GroupDetail; self: string; root: string }) {
   const others = groupCards(g.id).filter((x) => x.id !== self);
-  if (!others.length) return null;
+  if (!root && !others.length) return null;
   return (
-    <>
-      <div class="h2">Terbitan lain dari akar <span class="muted" style={{ fontSize: '15px' }}>{others.length}</span></div>
+    <Disclosure k="akar" title={<>Akar {root ? <bdi class="ar rootinline" lang="ar">{root}</bdi> : null}</>} sub={others.length ? `${others.length} perkataan lain dari akar ini` : 'Tiada terbitan lain'}>
       <div class="chips">
-        {others.slice(0, 24).map((o) => {
+        {others.slice(0, 30).map((o) => {
           const k = isKnown(o.id);
           return (
             <a class="derivchip" href={`#/kad/${o.id}`} key={o.id}>
               <span class="ar" lang="ar">{o.lemma}</span>
               <span class="m">{o.meaning}</span>
-              <span class={'st' + (k ? ' on' : '')}>{k ? <IconCheck /> : <span style={{ fontSize: '10px', fontWeight: 800 }} class="muted">{o.freq}</span>}</span>
+              <span class={'st' + (k ? ' on' : '')}>{k ? <IconCheck /> : <span class="cnt">{o.freq}</span>}</span>
             </a>
           );
         })}
       </div>
-    </>
+    </Disclosure>
   );
 }
 
-function Ayat({ d }: { d: LemmaDetail }) {
+function Ayat({ d, example }: { d: LemmaDetail; example?: boolean }) {
   const locs = d.occ.split(',');
-  const [n, setN] = useState(3);
+  const [n, setN] = useState(example ? 1 : 5);
   const [rows, setRows] = useState<{ loc: string; ayah: Ayah }[]>([]);
   useEffect(() => {
     let live = true;
@@ -160,26 +223,24 @@ function Ayat({ d }: { d: LemmaDetail }) {
     Promise.all(want.map(async (l) => { const [s, a] = l.split(':').map(Number); const ay = await loadSurah(s); return { loc: l, ayah: ay[a - 1] }; })).then((r) => live && setRows(r));
     return () => { live = false; };
   }, [d.id, n]);
+  if (!rows.length) return <div class="skel" style={{ height: '110px', marginTop: example ? '12px' : 0 }} />;
   return (
     <>
-      <div class="h2">Ayat dengan perkataan ini <span class="muted" style={{ fontSize: '15px' }}>{fmt(locs.length)}</span></div>
-      <div class="stack">
+      <div class="stack" style={{ gap: '10px', marginTop: example ? '12px' : 0 }}>
         {rows.map(({ loc, ayah }) => {
           const [s, a, w] = loc.split(':').map(Number);
           const S = surahName(s);
           return (
-            <div class="ayah" key={loc}>
-              <div class="ref"><span>{S.ms} {s}:{a}</span><span class="ar" lang="ar" style={{ fontSize: '15px', margin: 0 }}>{S.ar}</span></div>
+            <a class="ayah" key={loc} href={`#/baca/${s}?a=${a}`}>
+              <div class="ref"><span>{example ? 'Contoh ayat · ' : ''}{S.ms} {s}:{a}</span><span class="ar" lang="ar">{S.ar}</span></div>
               <p class="ar" lang="ar">{ayah[0].map((word, i) => <>{i === w ? <mark>{word}</mark> : word}{' '}</>)}</p>
               <div class="tr" lang="ms">{ayah[1]}</div>
-            </div>
+            </a>
           );
         })}
       </div>
-      {locs.length > n && (
-        <button class="btn btn-dark btn-sm" style={{ marginTop: '12px' }} onClick={() => setN(n === 3 ? Math.min(locs.length, 20) : n + 20)}>
-          {n === 3 ? `Lihat semua (${fmt(locs.length)})` : `Lagi (${fmt(locs.length - n)} berbaki)`}
-        </button>
+      {!example && locs.length > n && (
+        <button class="btn btn-dark btn-sm center-btn" style={{ marginTop: '12px' }} onClick={() => setN(n + 20)}>Lagi · {fmt(locs.length - n)} berbaki</button>
       )}
     </>
   );
@@ -196,18 +257,16 @@ function EditSheet({ id, lemma, meaning, orig, onClose }: { id: string; lemma: s
   };
   const reset = () => { setEdit(id, null); toast('Makna asal dikembalikan'); onClose(); };
   return (
-    <div class="sheet-bg" onClick={onClose}>
-      <div class="sheet stack" onClick={(e) => e.stopPropagation()}>
-        <div class="row"><b class="grow" style={{ fontSize: '19px' }}>Betulkan makna</b><span class="ar" lang="ar" style={{ fontSize: '28px' }}>{lemma}</span></div>
+    <Sheet onClose={onClose} label="Betulkan makna">
+        <div class="row"><b class="grow title3">Betulkan makna</b><span class="ar" lang="ar" style={{ fontSize: '28px' }}>{lemma}</span></div>
         <textarea class="short" value={m} onInput={(e) => setM((e.target as HTMLTextAreaElement).value)} autoFocus />
         <label class="checkrow"><input type="checkbox" checked={ok} onChange={(e) => setOk((e.target as HTMLInputElement).checked)} /> Tandakan sebagai disemak</label>
-        {cur && <div class="muted" style={{ fontSize: '13px' }}>Draf asal: {orig}</div>}
-        <div class="muted" style={{ fontSize: '13px' }}>Disimpan dalam peranti dan ikut dieksport bersama sandaran.</div>
+        {cur && <div class="foot muted">Draf asal: {orig}</div>}
+        <div class="foot muted">Disimpan dalam peranti dan ikut dieksport bersama sandaran.</div>
         <div class="row">
-          {cur && <button class="btn btn-dark btn-sm grow" onClick={reset} style={{ justifyContent: 'center' }}>Kembalikan asal</button>}
-          <button class="btn btn-accent btn-sm grow" onClick={submit} style={{ justifyContent: 'center' }}>Simpan</button>
+          {cur && <button class="btn btn-dark btn-sm grow center-btn" onClick={reset}>Kembalikan asal</button>}
+          <button class="btn btn-accent btn-sm grow center-btn" onClick={submit}>Simpan</button>
         </div>
-      </div>
-    </div>
+    </Sheet>
   );
 }
