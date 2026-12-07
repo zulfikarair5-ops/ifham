@@ -349,7 +349,19 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .mline.t .w { display: inline-block; padding: 0 .04em; color: var(--text); }
 .mline.t .w.k { color: var(--accent-text); }
 .mline.t .w.p { color: var(--text); }
-.mline.surah-head { justify-content: center; margin: 0; padding: 0; background: var(--surface-2); border-radius: 10px; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
-.mline.surah-head .ar { font-size: .62em; line-height: 1.6; }
+@font-face { font-family: 'Surah Names'; src: url('./fonts/sura_names.woff2') format('woff2'); font-display: block; }
+.mline.surah-head { display: block; height: 1.5em; margin: .02em 0; padding: 0; background: none; border-radius: 0; text-align: initial; }
+.sh-frame { position: relative; display: flex; height: 100%; color: var(--muted); }
+.sh-frame svg { display: block; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke; overflow: visible; }
+.sh-frame .sh-mid { flex: 1; min-width: 0; width: 100%; margin: 0 -1px; }
+.sh-frame .sh-mid path, .sh-frame .sh-cap path { vector-effect: non-scaling-stroke; }
+.sh-end { flex: none; height: 100%; aspect-ratio: 64 / 40; }
+.sh-end svg { width: 100%; }
+.sh-end.l svg { transform: scaleX(-1); }
+.sh-frame .sh-fill { fill: var(--surface-2); stroke: none; }
+.sh-frame .sh-star { fill: var(--accent-text); stroke: none; }
+.sh-frame .sh-in { opacity: .55; }
+.sh-frame .sh-dot { fill: var(--bg); stroke: none; }
+.sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: rtl; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
 .mline.basm .ar { font-size: .62em; line-height: 1.6; }
