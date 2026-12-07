@@ -4,6 +4,8 @@ import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
 import { back, route, toast, Bar, LargeTitle, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
+/** 1:1 word glyphs (without the ayah-end marker) in the QPC V1 page 1 font */
+const QPC_BASMALA = '\uFB51 \uFB52 \uFB53 \uFB54';
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const wordCards = (code: string | undefined): Card[] => (code ? code.split('.').filter(Boolean).map((o) => byOrder(+o)).filter(Boolean) : []);
@@ -114,7 +116,8 @@ function pageAyat(p: number): [number, number][] {
 function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; known: Record<string, number> }) {
   const [lines, setLines] = useState<MLine[] | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { let live = true; loadMushafPage(p).then((l) => live && setLines(l)); return () => { live = false; }; }, [p]);
+  // the basmala line uses page 1's QPC glyphs so it matches the size of the mushaf text
+  useEffect(() => { let live = true; loadMushafPage(p).then((l) => (l.some((x) => x[0] === 'b') ? loadMushafPage(1).then(() => l) : l)).then((l) => live && setLines(l)); return () => { live = false; }; }, [p]);
   // size the page like print: widest line fills the width, 15 lines fill the height
   useLayoutEffect(() => {
     const el = ref.current; if (!el || !lines) return;
@@ -139,7 +142,7 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
       {lines.map((l, i) => l[0] === 'h' ? (
         <SurahHead s={l[1]} key={i} />
       ) : l[0] === 'b' ? (
-        <div class="mline basm" key={i}><span class="ar" lang="ar">{BASMALA}</span></div>
+        <div class="mline basm" key={i} aria-label={BASMALA}><span class="qbasm" lang="ar">{QPC_BASMALA}</span></div>
       ) : (
         <div class="mline t" key={i} dir="rtl">
           {l[1].map(([s, a, w, g]) => <span class={'w' + stat(s, a, w)} data-s={s} data-a={a - 1} data-w={w - 1} key={s + ':' + a + ':' + w}>{g}</span>)}
