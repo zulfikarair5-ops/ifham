@@ -26,7 +26,7 @@ export function Home() {
         <div class="hh-brand"><img src={import.meta.env.BASE_URL + 'icons/v3/icon.svg'} alt="" width="34" height="34" /><span>Ifham</span></div>
         <div class="hh-in">
           <div class="hh-date">{today()}</div>
-          <h1 class="hh-title">Fahami<br /><span>Quran</span><br />hari ke hari</h1>
+          <h1 class="hh-title">Kenali<br />bahasa<br /><span>al-Quran</span></h1>
           {next ? (
             <>
               <div class="hh-next">
