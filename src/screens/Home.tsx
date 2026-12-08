@@ -1,7 +1,8 @@
 import { idx, surahName } from '../data';
 import { state, knownCount, save } from '../store';
-import { coveragePct, currentCard, focusLabel, fmt, impactPct, pct, todayCount } from '../logic';
-import { go, LargeTitle, Row, Ring, IconArrow, IconX, IconChevron } from '../ui';
+import { coveragePct, currentCard, focusLabel, fmt, pct, todayCount } from '../logic';
+import { go, Row, IconArrow, IconX, IconChevron, IconCheck, IconCards, IconBook } from '../ui';
+import menara from '../img/menara.webp';
 import { startSession } from './Card';
 
 const DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
@@ -18,21 +19,26 @@ export function Home() {
   const td = todayCount(state.value.known);
   const needExport = kc - state.value.lastExportKnown >= 100;
   const begin = () => { if (next) { startSession(); go(`/kad/${next.id}?s=1`); } };
+  const pc = Math.max(0, Math.min(1, cov / 100));
   return (
     <div class="stack">
-      <LargeTitle title="Hari ini" sub={today()} />
-
-      {next ? (
-        <button class="hero hero-xl" onClick={begin}>
-          <div class="hero-k">{focus ? `Belajar ${fl}` : kc ? 'Perkataan seterusnya' : 'Perkataan pertama'}</div>
-          <span class="ar hero-w" lang="ar">{next.lemma}</span>
-          <div class="hero-m">{next.meaning || '…'}</div>
-          <div class="hero-g">+{impactPct(next.freq, ix.total)}% Al-Quran bila anda faham</div>
-          <span class="hero-btn">{kc ? 'Sambung belajar' : 'Mula belajar'} <IconArrow /></span>
-        </button>
-      ) : (
-        <div class="panel"><b>Alhamdulillah!</b> {focus ? `Semua perkataan dalam ${fl} sudah difahami.` : 'Semua perkataan dalam jenis pilihan anda sudah difahami.'}</div>
-      )}
+      <section class="home-hero" style={{ backgroundImage: `url(${menara})` }}>
+        <div class="hh-in">
+          <div class="hh-date">{today()}</div>
+          <h1 class="hh-title">Fahami<br /><span>Quran</span><br />hari ke hari</h1>
+          {next ? (
+            <>
+              <div class="hh-next">
+                <span class="ar" lang="ar">{next.lemma}</span>
+                <span class="hh-nm"><span class="hh-k">{focus ? `Seterusnya · ${fl}` : 'Perkataan seterusnya'}</span><span class="hh-m">{next.meaning || '…'}</span></span>
+              </div>
+              <button class="hh-cta" onClick={begin}>{kc ? 'Sambung belajar' : 'Mula belajar'}<IconArrow /></button>
+            </>
+          ) : (
+            <div class="hh-sub">Alhamdulillah! {focus ? `Semua perkataan dalam ${fl} sudah difahami.` : 'Semua perkataan dalam jenis pilihan anda sudah difahami.'}</div>
+          )}
+        </div>
+      </section>
       {focus && (
         <div class="focusbar">
           <span class="grow">Mod fokus: <b>{fl}</b></span>
@@ -40,12 +46,20 @@ export function Home() {
         </div>
       )}
 
-      <a class="panel row mini-stats" href="#/kemajuan" aria-label={`Kemajuan: ${pct(cov)} peratus`}>
-        <div class="ringwrap"><Ring value={cov / 100} size={40} /></div>
-        <div class="ms"><b>{pct(cov)}%</b><span>Al-Quran</span></div>
-        <div class="ms"><b>{fmt(td)}</b><span>hari ini</span></div>
-        <div class="ms grow"><b>{fmt(kc)}</b><span>perkataan difahami</span></div>
-        <span class="chev"><IconChevron /></span>
+      <a class="panel gauge-card" href="#/kemajuan" aria-label={`Kemajuan: ${pct(cov)} peratus`}>
+        <div class="row"><span class="grow headline">Kemajuan anda</span><span class="chev"><IconChevron /></span></div>
+        <div class="gauge">
+          <svg viewBox="0 0 200 112" aria-hidden="true">
+            <path d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--surface-3)" stroke-width="16" stroke-linecap="round" />
+            <path d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray={`${pc * 100} 100`} />
+          </svg>
+          <div class="gauge-v"><b>{pct(cov)}<small>%</small></b><span>Al-Quran difahami</span></div>
+        </div>
+        <div class="gstats">
+          <div><IconCheck /><span>Hari ini</span><b>{fmt(td)}</b><small>perkataan</small></div>
+          <div><IconCards /><span>Difahami</span><b>{fmt(kc)}</b><small>perkataan</small></div>
+          <div><IconBook /><span>Berbaki</span><b>{fmt(ix.cards.length - kc)}</b><small>perkataan</small></div>
+        </div>
       </a>
 
       <div class="section">Belajar ikut</div>
