@@ -5,9 +5,8 @@ import { loadTafsir } from './data';
 import { IconDown } from './ui';
 
 function Body({ text }: { text: string }) {
-  // Quran words quoted by the commentators are wrapped in ﴿ ﴾: show them in the accent colour instead
-  const parts = text.split(/﴿([^﴾]*)﴾/);
-  return <>{parts.map((p, i) => (i % 2 ? <q key={i}>{p}</q> : p))}</>;
+  // Quran words quoted by the commentators are wrapped in ﴿ ﴾: show them in plain round brackets
+  return <>{text.replace(/﴿\s*([^﴾]*?)\s*﴾/g, '($1)')}</>;
 }
 
 export function Jalalain({ s, a }: { s: number; a: number /* 1-based */ }) {
