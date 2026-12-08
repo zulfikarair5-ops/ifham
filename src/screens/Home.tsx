@@ -2,7 +2,7 @@ import { idx, surahName } from '../data';
 import { state, knownCount, save } from '../store';
 import { coveragePct, currentCard, focusLabel, fmt, pct, todayCount } from '../logic';
 import { go, Row, IconArrow, IconX, IconChevron, IconCheck, IconCards, IconBook } from '../ui';
-import menara from '../img/menara.webp';
+import masjid from '../img/masjid.webp';
 import { startSession } from './Card';
 
 const DAYS = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
@@ -22,7 +22,7 @@ export function Home() {
   const pc = Math.max(0, Math.min(1, cov / 100));
   return (
     <div class="stack">
-      <section class="home-hero" style={{ backgroundImage: `url(${menara})` }}>
+      <section class="home-hero" style={{ backgroundImage: `url(${masjid})` }}>
         <div class="hh-in">
           <div class="hh-date">{today()}</div>
           <h1 class="hh-title">Fahami<br /><span>Quran</span><br />hari ke hari</h1>
