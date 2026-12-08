@@ -1,6 +1,6 @@
 import { idx, surahName } from '../data';
 import { state, knownCount, save } from '../store';
-import { coveragePct, currentCard, focusLabel, fmt, pct, todayCount } from '../logic';
+import { coveragePct, currentCard, focusLabel, fmt, impactPct, pct, todayCount } from '../logic';
 import { go, LargeTitle, Row, Ring, IconArrow, IconX, IconChevron } from '../ui';
 import { startSession } from './Card';
 
@@ -23,13 +23,12 @@ export function Home() {
       <LargeTitle title="Hari ini" sub={today()} />
 
       {next ? (
-        <button class="hero" onClick={begin}>
-          <div class="grow">
-            <div class="hero-t">{focus ? `Belajar ${fl}` : kc ? 'Sambung belajar' : 'Mula belajar'}</div>
-            <div class="hero-s">Seterusnya · {next.meaning || '…'}</div>
-          </div>
-          <span class="ar" lang="ar">{next.lemma}</span>
-          <span class="go"><IconArrow /></span>
+        <button class="hero hero-xl" onClick={begin}>
+          <div class="hero-k">{focus ? `Belajar ${fl}` : kc ? 'Perkataan seterusnya' : 'Perkataan pertama'}</div>
+          <span class="ar hero-w" lang="ar">{next.lemma}</span>
+          <div class="hero-m">{next.meaning || '…'}</div>
+          <div class="hero-g">+{impactPct(next.freq, ix.total)}% Al-Quran bila anda faham</div>
+          <span class="hero-btn">{kc ? 'Sambung belajar' : 'Mula belajar'} <IconArrow /></span>
         </button>
       ) : (
         <div class="panel"><b>Alhamdulillah!</b> {focus ? `Semua perkataan dalam ${fl} sudah difahami.` : 'Semua perkataan dalam jenis pilihan anda sudah difahami.'}</div>
@@ -41,19 +40,13 @@ export function Home() {
         </div>
       )}
 
-      <a class="panel row" href="#/kemajuan" aria-label={`Kemajuan: ${pct(cov)} peratus`}>
-        <div class="ringwrap"><Ring value={cov / 100} size={64} /></div>
-        <div class="grow">
-          <div class="big">{pct(cov)}%</div>
-          <div class="foot muted">perkataan Al-Quran anda fahami</div>
-        </div>
+      <a class="panel row mini-stats" href="#/kemajuan" aria-label={`Kemajuan: ${pct(cov)} peratus`}>
+        <div class="ringwrap"><Ring value={cov / 100} size={40} /></div>
+        <div class="ms"><b>{pct(cov)}%</b><span>Al-Quran</span></div>
+        <div class="ms"><b>{fmt(td)}</b><span>hari ini</span></div>
+        <div class="ms grow"><b>{fmt(kc)}</b><span>perkataan difahami</span></div>
         <span class="chev"><IconChevron /></span>
       </a>
-
-      <div class="stat-grid">
-        <div class="panel stat"><div class="foot muted">Hari ini</div><div class="n">{fmt(td)}</div><div class="foot muted">perkataan baharu</div></div>
-        <a class="panel stat" href="#/kemajuan?t=faham"><div class="foot muted">Jumlah difahami</div><div class="n">{fmt(kc)}</div><div class="foot muted">daripada {fmt(ix.cards.length)}</div></a>
-      </div>
 
       <div class="section">Belajar ikut</div>
       <div class="group">
