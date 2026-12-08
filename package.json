@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
     "@fontsource/amiri-quran": "^5.3.1",
-    "@fontsource/noto-naskh-arabic": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@preact/signals": "^2.11.4",
     "preact": "^11.3.0"

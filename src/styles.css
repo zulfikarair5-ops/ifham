@@ -3,7 +3,7 @@
 @import '@fontsource/plus-jakarta-sans/700.css';
 @import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/amiri-quran/arabic-400.css';
-@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+@import '@fontsource/amiri/arabic-400.css';
 @font-face { font-family: 'KFGQPC Hafs'; src: url('./fonts/UthmanicHafs1Ver18.woff2') format('woff2'); font-display: swap; }
 
 /* =========================================================
@@ -392,7 +392,7 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .tafsir-btn .chev { color: inherit; }
 .tafsir-btn .chev svg { width: 16px; height: 16px; }
 .tafsir-body { margin-top: 10px; }
-.tafsir-ar { font-family: 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: calc(19px * var(--ar-scale)); line-height: 2; margin: 0; text-align: right; white-space: pre-line; }
+.tafsir-ar { font-family: 'Amiri', 'Geeza Pro', serif; font-size: calc(20px * var(--ar-scale)); line-height: 2.1; margin: 0; text-align: right; white-space: pre-line; }
 .tafsir-src { margin-top: 6px; font-size: var(--t-min); font-weight: 700; color: var(--muted); }
 .ayah-link { display: block; color: inherit; text-decoration: none; }
 
