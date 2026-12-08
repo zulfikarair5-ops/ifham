@@ -29,7 +29,7 @@
 <g clip-path="url(#spc)" stroke-linecap="butt"><g class="sp-a"><g class="sp-board" stroke-width="44"><line x1="743.3" y1="518.0" x2="393.7" y2="753.8"/></g></g><g class="sp-b"><g class="sp-notch" stroke-width="72"><line x1="280.7" y1="518.0" x2="630.3" y2="753.8"/></g><g class="sp-board" stroke-width="44"><line x1="280.7" y1="518.0" x2="630.3" y2="753.8"/></g></g></g></svg></div>
 <script>
 (function(){var t='dark';try{t=(JSON.parse(localStorage.getItem('ifham:v1')||'{}')||{}).theme||'dark'}catch(e){}
-document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F2F4':'#0B0B0C');
+if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F2F4':'#0B0B0C');
 var s=document.getElementById('splash');if(!s)return;var done=function(){if(s&&s.parentNode)s.parentNode.removeChild(s);s=null};
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
 s.addEventListener('click',done);setTimeout(done,1900);})();

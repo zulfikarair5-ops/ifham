@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
-import { effect } from '@preact/signals';
+import { effect, signal } from '@preact/signals';
 import { loadCore, loadCoverage, applyEdits } from './data';
 import { state } from './store';
 import { route, go, Nav, Toast, Dialog, Skeleton, applyScroll } from './ui';
@@ -11,12 +11,18 @@ import { Settings, Sources } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
 import { Reader } from './screens/Read';
 
+// 'system' follows the phone's appearance and updates live when it changes
+const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+const sysDark = signal(darkMq.matches);
+darkMq.addEventListener('change', (e) => (sysDark.value = e.matches));
+
 effect(() => {
   const s = state.value;
   applyEdits(s.edits);
-  document.documentElement.dataset.theme = s.theme;
+  const t = s.theme === 'system' ? (sysDark.value ? 'dark' : 'light') : s.theme;
+  document.documentElement.dataset.theme = t;
   document.documentElement.style.setProperty('--ar-scale', String(s.arabicScale));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.theme === 'light' ? '#F2F2F4' : '#0B0B0C');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#F2F2F4' : '#0B0B0C');
 });
 
 // old links → new structure
