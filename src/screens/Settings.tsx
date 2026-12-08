@@ -40,7 +40,7 @@ export function Settings() {
       </div>
       <div class="panel row">
         <span class="grow headline">Tema</span>
-        <Seg label="Tema" value={s.theme} onChange={(v) => save({ theme: v })} options={[['dark', 'Gelap'], ['light', 'Cerah']]} />
+        <Seg label="Tema" value={s.theme} onChange={(v) => save({ theme: v })} options={[['system', 'Ikut sistem'], ['dark', 'Gelap'], ['light', 'Cerah']]} />
       </div>
 
       <div class="section">Pembelajaran</div>

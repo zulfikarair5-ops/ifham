@@ -84,6 +84,13 @@ export function loadSurah(n: number) {
   if (!p) { p = fetch(`${D}/ayat/${n}.json?v=${index?.version}`).then((r) => r.json()); ayatCache.set(n, p); p.catch(() => ayatCache.delete(n)); }
   return p;
 }
+const tafsirCache = new Map<number, Promise<string[]>>();
+/** Tafsir al-Jalalayn (Arabic) for a surah: one string per ayah ('' = no comment) */
+export function loadTafsir(n: number) {
+  let p = tafsirCache.get(n);
+  if (!p) { p = fetch(`${D}/tafsir/${n}.json?v=${index?.version}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); tafsirCache.set(n, p); p.catch(() => tafsirCache.delete(n)); }
+  return p;
+}
 
 /** Fetch every data file so the whole app works offline (service worker caches them). */
 export async function downloadAll(onProgress: (done: number, total: number) => void) {

@@ -41,7 +41,7 @@ export default defineConfig({
             options: { cacheName: 'ifham-mushaf', expiration: { maxEntries: 1300 } },
           },
           {
-            urlPattern: ({ url }) => url.pathname.startsWith(base + 'data/roots/') || url.pathname.startsWith(base + 'data/ayat/'),
+            urlPattern: ({ url }) => url.pathname.startsWith(base + 'data/roots/') || url.pathname.startsWith(base + 'data/ayat/') || url.pathname.startsWith(base + 'data/tafsir/'),
             handler: 'CacheFirst',
             options: { cacheName: 'ifham-data', expiration: { maxEntries: 3000 } },
           },

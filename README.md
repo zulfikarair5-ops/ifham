@@ -18,6 +18,7 @@ npm run build        # binaan produksi ke dist/
 | `quran-uthmani.txt` | Tanzil Quran Text (Uthmani 1.1), tanzil.net | CC BY 3.0, teks tidak boleh diubah |
 | `quran-morphology.txt` | Quranic Arabic Corpus 0.4 (fork mustafa0x/quran-morphology) | GNU GPL |
 | `basmeih-ms.txt` | Tafsir Pimpinan Ar-Rahman (Abdullah Muhammad Basmeih, JAKIM), melalui Tanzil | Hak cipta JAKIM; jangan ubah teks |
+| `jalalain-ar.json` | Tafsir al-Jalalayn (al-Mahalli & al-Suyuti), teks Arab, QUL/Tarteel sumber 523 melalui spa5k/tafsir_api (`node scripts/fetch-jalalain.mjs`) | Karya klasik (domain awam) |
 | `makna-lemma.csv` | Makna Melayu per lemma, draf berpandukan terjemahan JAKIM | Milik projek |
 | `categories.json`, `tags.json`, `surah.json` | Konfigurasi kategori, nama jenis kata dan surah | Milik projek |
 

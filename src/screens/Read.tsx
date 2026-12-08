@@ -1,3 +1,4 @@
+import { Jalalain } from '../Tafsir';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
@@ -197,7 +198,7 @@ function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; w
             <button class={'round' + (k ? ' accent' : '')} onClick={() => toggle(c)} aria-label={k ? 'Nyahtanda faham' : 'Tanda faham'}>{k ? <IconCheck /> : <span class="foot b">Faham</span>}</button>
           </div>
         ); })}
-        {tr && <div class="foot muted" style={{ lineHeight: 1.5 }}>{tr}</div>}
+        {tr && <div><div class="foot muted" style={{ lineHeight: 1.5 }}>{tr}</div><Jalalain s={s} a={a + 1} /></div>}
         {cards.some((c) => known[c.id]) && cards.some((c) => !known[c.id]) ? <div class="foot muted">Perkataan ini separuh difahami: sebahagian unsurnya belum difahami.</div> : null}
     </Sheet>
   );

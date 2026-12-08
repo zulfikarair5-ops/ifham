@@ -1,3 +1,4 @@
+import { Jalalain } from '../Tafsir';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
@@ -273,11 +274,14 @@ function Ayat({ d, example }: { d: LemmaDetail; example?: boolean }) {
           const [s, a, w] = loc.split(':').map(Number);
           const S = surahName(s);
           return (
-            <a class="ayah" key={loc} href={`#/baca/${s}?a=${a}`}>
-              <div class="ref"><span>{example ? 'Contoh ayat · ' : ''}{S.ms} {s}:{a}</span><span class="ar" lang="ar">{S.ar}</span></div>
-              <p class="ar" lang="ar">{ayah[0].map((word, i) => <>{i === w ? <mark>{word}</mark> : word}{' '}</>)}</p>
-              <div class="tr" lang="ms"><Tr ayah={ayah} w={w} /></div>
-            </a>
+            <div class="ayah" key={loc}>
+              <a class="ayah-link" href={`#/baca/${s}?a=${a}`}>
+                <div class="ref"><span>{example ? 'Contoh ayat · ' : ''}{S.ms} {s}:{a}</span><span class="ar" lang="ar">{S.ar}</span></div>
+                <p class="ar" lang="ar">{ayah[0].map((word, i) => <>{i === w ? <mark>{word}</mark> : word}{' '}</>)}</p>
+                <div class="tr" lang="ms"><Tr ayah={ayah} w={w} /></div>
+              </a>
+              <Jalalain s={s} a={a} />
+            </div>
           );
         })}
       </div>

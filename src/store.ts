@@ -9,7 +9,7 @@ export interface State {
   cursor: number; // order (1-based) of the next card in the main sequence
   cats: CatId[];
   arabicScale: number; // 0.8 – 1.6
-  theme: 'dark' | 'light';
+  theme: 'dark' | 'light' | 'system';
   onboarded: boolean;
   reports: Report[];
   lastExportKnown: number;
