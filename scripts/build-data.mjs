@@ -273,6 +273,11 @@ fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ
   fs.mkdirSync(path.join(OUT, 'mushaf'), { recursive: true });
   M.forEach((pg, i) => fs.writeFileSync(path.join(OUT, 'mushaf', 'p' + (i + 1) + '.json'), JSON.stringify(pg)));
 }
+{ // Tafsir al-Jalalayn (Arabic), one file per surah, loaded only when the user opens it
+  const T = JSON.parse(read('jalalain-ar.json'));
+  fs.mkdirSync(path.join(OUT, 'tafsir'), { recursive: true });
+  T.forEach((ay, i) => fs.writeFileSync(path.join(OUT, 'tafsir', (i + 1) + '.json'), JSON.stringify(ay)));
+}
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 
 // worksheet for drafting meanings

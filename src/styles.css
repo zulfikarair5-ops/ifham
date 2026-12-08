@@ -3,6 +3,8 @@
 @import '@fontsource/plus-jakarta-sans/700.css';
 @import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/amiri-quran/arabic-400.css';
+@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+@import '@fontsource/noto-naskh-arabic/arabic-500.css';
 @font-face { font-family: 'KFGQPC Hafs'; src: url('./fonts/UthmanicHafs1Ver18.woff2') format('woff2'); font-display: swap; }
 
 /* =========================================================
@@ -382,3 +384,16 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .famrow .st svg { width: 14px; height: 14px; }
 .famrow.self { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent-text); }
 .famrow .here { color: var(--accent-text); font-weight: 600; font-size: var(--t-foot); }
+
+/* ---------- Tafsir Jalalain ---------- */
+.tafsir { margin-top: 10px; }
+.tafsir-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px 0 14px; border-radius: 99px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--t-foot); font-weight: 700; border: 0; cursor: pointer; }
+.disc-body .ayah .tafsir-btn, .sheet .tafsir-btn { background: var(--surface-3); }
+.tafsir-btn.on { background: var(--accent); color: var(--on-accent); }
+.tafsir-btn .chev { color: inherit; }
+.tafsir-btn .chev svg { width: 16px; height: 16px; }
+.tafsir-body { margin-top: 10px; }
+.tafsir-ar { font-family: 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: calc(19px * var(--ar-scale)); line-height: 2; margin: 0; text-align: right; white-space: pre-line; }
+.tafsir-ar q { quotes: none; color: var(--accent-text); font-weight: 500; }
+.tafsir-src { margin-top: 6px; font-size: var(--t-min); font-weight: 700; color: var(--muted); }
+.ayah-link { display: block; color: inherit; text-decoration: none; }
