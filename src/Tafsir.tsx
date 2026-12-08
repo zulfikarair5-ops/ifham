@@ -1,7 +1,7 @@
 // "Tafsir Jalalain" toggle shown under an ayah's Malay translation: reveals the Arabic
 // commentary of al-Jalalayn for that ayah (loaded per surah, only when opened).
 import { useEffect, useState } from 'preact/hooks';
-import { loadTafsir } from './data';
+import { loadTafsir, loadTafsirMs } from './data';
 import { IconDown } from './ui';
 
 function Body({ text }: { text: string }) {
@@ -18,7 +18,16 @@ export function Jalalain({ s, a }: { s: number; a: number /* 1-based */ }) {
     loadTafsir(s).then((t) => live && setText(t[a - 1] ?? ''), () => live && setText(null));
     return () => { live = false; };
   }, [on, s, a]);
-  useEffect(() => { setOn(false); setText(undefined); }, [s, a]);
+  const [ms, setMs] = useState<string>(''); // Malay draft for this ayah ('' = none)
+  const [showMs, setShowMs] = useState(false);
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    loadTafsirMs(s).then((t) => live && setMs((t && t[a - 1]) || ''), () => {});
+    return () => { live = false; };
+  }, [on, s, a]);
+  useEffect(() => { setOn(false); setText(undefined); setMs(''); setShowMs(false); }, [s, a]);
+  const toggleMs = (e: Event) => { e.preventDefault(); e.stopPropagation(); setShowMs(!showMs); };
   const toggle = (e: Event) => { e.preventDefault(); e.stopPropagation(); setOn(!on); if (!on && text === null) setText(undefined); };
   return (
     <div class="tafsir">
@@ -32,6 +41,19 @@ export function Jalalain({ s, a }: { s: number; a: number /* 1-based */ }) {
           {text === '' && <div class="foot muted">Tafsir Jalalain tiada huraian khusus untuk ayat ini.</div>}
           {text && <p class="tafsir-ar" lang="ar" dir="rtl"><Body text={text} /></p>}
           {text && <div class="tafsir-src">Tafsir al-Jalalayn · al-Mahalli &amp; al-Suyuti</div>}
+          {text && ms && (
+            <>
+              <button class={'tafsir-btn tafsir-ms-btn' + (showMs ? ' on' : '')} onClick={toggleMs} aria-expanded={showMs}>
+                <span>Terjemah ke Bahasa Melayu</span><span class={'chev' + (showMs ? ' up' : '')}><IconDown /></span>
+              </button>
+              {showMs && (
+                <div class="tafsir-ms">
+                  <p lang="ms">{ms}</p>
+                  <div class="tafsir-src">Terjemahan tidak rasmi (draf Claude). Semak dengan guru atau terjemahan bercetak.</div>
+                </div>
+              )}
+            </>
+          )}
         </div>
       )}
     </div>
