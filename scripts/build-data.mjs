@@ -277,6 +277,13 @@ fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ
   const T = JSON.parse(read('jalalain-ar.json'));
   fs.mkdirSync(path.join(OUT, 'tafsir'), { recursive: true });
   T.forEach((ay, i) => fs.writeFileSync(path.join(OUT, 'tafsir', (i + 1) + '.json'), JSON.stringify(ay)));
+  // Malay translation of the Jalalayn excerpts (unofficial draft by Claude), only for surahs drafted so far
+  const MS = JSON.parse(read('jalalain-ms.json'));
+  const bySurah = {};
+  for (const [k, v] of Object.entries(MS)) { const [s, a] = k.split(':').map(Number); (bySurah[s] ||= Array(surahs[s - 1].ayat).fill(''))[a - 1] = v; }
+  fs.mkdirSync(path.join(OUT, 'tafsir-ms'), { recursive: true });
+  for (const [s, arr] of Object.entries(bySurah)) fs.writeFileSync(path.join(OUT, 'tafsir-ms', s + '.json'), JSON.stringify(arr));
+  fs.writeFileSync(path.join(OUT, 'tafsir-ms', 'index.json'), JSON.stringify(Object.keys(bySurah).map(Number)));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 

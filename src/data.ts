@@ -91,6 +91,18 @@ export function loadTafsir(n: number) {
   if (!p) { p = fetch(`${D}/tafsir/${n}.json?v=${index?.version}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); tafsirCache.set(n, p); p.catch(() => tafsirCache.delete(n)); }
   return p;
 }
+const tafsirMsCache = new Map<number, Promise<string[] | null>>();
+let tafsirMsIndex: Promise<number[]> | null = null;
+/** Malay (unofficial draft) translation of the Jalalayn excerpts for a surah, or null if not drafted yet */
+export function loadTafsirMs(n: number) {
+  let p = tafsirMsCache.get(n);
+  if (!p) {
+    tafsirMsIndex ||= fetch(`${D}/tafsir-ms/index.json?v=${index?.version}`).then((r) => r.json()).catch(() => { tafsirMsIndex = null; return []; });
+    p = tafsirMsIndex.then((ix: number[]) => (ix.includes(n) ? fetch(`${D}/tafsir-ms/${n}.json?v=${index?.version}`).then((r) => r.json()) : null));
+    tafsirMsCache.set(n, p); p.catch(() => tafsirMsCache.delete(n));
+  }
+  return p;
+}
 
 /** Fetch every data file so the whole app works offline (service worker caches them). */
 export async function downloadAll(onProgress: (done: number, total: number) => void) {
