@@ -54,6 +54,10 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { font-size: 17px; font: -apple-system-body; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
+/* dark page behind the status bar (see syncTop in app.tsx); content keeps its theme */
+:root.top-dark { background: #0b0b0c; color-scheme: dark; }
+:root.top-dark body { background: transparent; }
+:root.top-dark .app { background: var(--bg); box-shadow: 0 0 0 100vw var(--bg); }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: var(--t-body); line-height: 1.4;
