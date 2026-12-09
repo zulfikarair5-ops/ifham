@@ -199,7 +199,7 @@ function Facts({ d, root }: { d: LemmaDetail; root: string }) {
     <div class="facts">
       {root && <div class="fact"><span class="k">Akar</span><span class="v"><span class="ar rootletters" lang="ar">{root}</span></span></div>}
       <div class="fact"><span class="k">Jenis kata</span><span class="v">{d.posMs} <span class="ar muted" lang="ar" style={{ fontSize: '18px' }}>{d.posAr}</span></span></div>
-      <div class="fact"><span class="k">Bentuk asal</span><span class="v"><span class="ar block" lang="ar">{d.lemma}</span><div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{d.base}</div></span></div>
+      <div class="fact"><span class="k">Kata dasar</span><span class="v"><span class="ar block" lang="ar">{d.lemma}</span><div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{d.base}</div></span></div>
       {s?.bab && (
         <div class="fact"><span class="k">Wazan</span><span class="v">{s.bab}{s.wazan && <> · <span class="ar" lang="ar">{s.wazan}</span></>}{s.deriv && <div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{s.deriv}{s.verb && <> daripada <span class="ar" lang="ar">{s.verb}</span></>}</div>}</span></div>
       )}
