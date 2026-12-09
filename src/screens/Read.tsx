@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { back, go, route, toast, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
+import { back, go, route, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
 /** 1:1 word glyphs (without the ayah-end marker) in the QPC V1 page 1 font */
 const QPC_BASMALA = '\uFB51 \uFB52 \uFB53 \uFB54';
@@ -181,7 +181,7 @@ function SurahHead({ s }: { s: number }) {
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
   const known = state.value.known;
-  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Difahami ✓' : 'Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(c.id, !on) }); };
+  const toggle = (c: Card) => setKnown(c.id, !known[c.id]);
   return (
     <Sheet onClose={onClose} label="Makna perkataan">
         <div class="row">

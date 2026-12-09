@@ -46,10 +46,9 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
   };
   const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
-  const undo = () => { setKnown(id, false); const s2 = session.value; if (s2) session.value = { ...s2, done: Math.max(0, s2.done - 1), known: Math.max(0, s2.known - 1) }; go(`/kad/${id}?s=1`, true); };
   const faham = () => {
     setKnown(id, true);
-    if (seq) { step(true); toast('Difahami ✓', { label: 'Undur', run: undo }); goNext(); }
+    if (seq) { step(true); goNext(); }
     // outside a session the button itself flips to "Sudah faham" (tap again to undo), so no toast
   };
   const langkau = () => { step(false); goNext(); };
