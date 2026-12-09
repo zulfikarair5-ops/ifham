@@ -356,19 +356,12 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .mline.t .w.k { color: var(--accent-text); }
 .mline.t .w.p { color: var(--text); }
 @font-face { font-family: 'Surah Names'; src: url('./fonts/sura_names.woff2') format('woff2'); font-display: block; }
-.mline.surah-head { display: block; height: 1.5em; margin: .02em 0; padding: 0; background: none; border-radius: 0; text-align: initial; }
-.sh-frame { position: relative; display: flex; height: 100%; color: var(--muted); }
-.sh-frame svg { display: block; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke; overflow: visible; }
-.sh-frame .sh-mid { flex: 1; min-width: 0; width: 100%; margin: 0 -1px; }
-.sh-frame .sh-mid path, .sh-frame .sh-cap path { vector-effect: non-scaling-stroke; }
-.sh-end { flex: none; height: 100%; aspect-ratio: 64 / 40; }
-.sh-end svg { width: 100%; }
-.sh-end.l svg { transform: scaleX(-1); }
-.sh-frame .sh-fill { fill: var(--surface-2); stroke: none; }
-.sh-frame .sh-star { fill: var(--accent-text); stroke: none; }
-.sh-frame .sh-in { opacity: .55; }
-.sh-frame .sh-dot { fill: var(--bg); stroke: none; }
-.sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
+.mline.surah-head { display: block; height: 1.5em; margin: .02em .3em; padding: 0; background: none; border-radius: 0; text-align: initial; }
+.sh-frame { display: flex; align-items: center; gap: .3em; height: 100%; padding: 0 .45em; border: 1px solid var(--muted); border-radius: 99px; background: var(--surface-2); box-shadow: inset 0 0 0 .1em var(--surface-2), inset 0 0 0 calc(.1em + 1px) color-mix(in srgb, var(--muted) 55%, transparent); }
+.sh-star { flex: none; width: .62em; height: .62em; display: block; }
+.sh-star path { fill: var(--accent-text); }
+.sh-star circle { fill: var(--surface-2); }
+.sh-name { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.08em; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
 .mline.basm .qbasm { font-family: qpc1, 'KFGQPC Hafs', serif; direction: rtl; font-size: 1.3em; line-height: 1; word-spacing: -.12em; }
 

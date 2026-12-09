@@ -17,5 +17,8 @@ for (let p = 1; p <= 604; p += 8) {
   }));
   process.stdout.write('.');
 }
+// the source labels a header at the foot of a page with the surah before it: take the surah of the next text line
+const flat = pages.flat();
+flat.forEach((l, i) => { if (l[0] !== 'h') return; const n = flat.slice(i + 1).find((x) => x[0] === 't'); if (n) l[1] = n[1][0][0]; });
 fs.writeFileSync('data-src/mushaf-v1.json', JSON.stringify(pages));
 console.log('\nsiap', pages.length);
