@@ -16,13 +16,25 @@ const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 const sysDark = signal(darkMq.matches);
 darkMq.addEventListener('change', (e) => (sysDark.value = e.matches));
 
+// iOS 26 home-screen apps tint the status bar from the page background, not
+// from what is drawn under it. Screens whose top is dark (splash, Home hero)
+// switch the page background to dark so the status bar has no light haze.
+const topDark = signal(false);
+function syncTop(t = document.documentElement.dataset.theme) {
+  const dark = topDark.value || !!document.getElementById('splash');
+  document.documentElement.classList.toggle('top-dark', dark);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark || t !== 'light' ? '#0B0B0C' : '#F2F2F4');
+}
+window.addEventListener('ifham:splashdone', () => syncTop());
+
 effect(() => {
   const s = state.value;
   applyEdits(s.edits);
   const t = s.theme === 'system' ? (sysDark.value ? 'dark' : 'light') : s.theme;
   document.documentElement.dataset.theme = t;
   document.documentElement.style.setProperty('--ar-scale', String(s.arabicScale));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#F2F2F4' : '#0B0B0C');
+  topDark.value; // re-run when the top of the screen changes between dark and light
+  syncTop(t);
 });
 
 // old links → new structure
@@ -59,6 +71,7 @@ export function App() {
   else if (r.startsWith('/tetapan/sumber')) screen = <Sources />;
   else if (r.startsWith('/tetapan')) screen = <Settings />;
   else screen = <Home />;
+  topDark.value = screen.type === Home;
   return (
     <>
       <main class={'app' + (nav ? '' : ' no-nav') + (r.match(/^\/baca\/\d/) ? ' fullscreen' : '')}>{screen}</main>
