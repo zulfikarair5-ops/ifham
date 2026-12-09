@@ -46,14 +46,13 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
   };
   const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
-  const undo = () => { setKnown(id, false); const s2 = session.value; if (s2) session.value = { ...s2, done: Math.max(0, s2.done - 1), known: Math.max(0, s2.known - 1) }; go(`/kad/${id}?s=1`, true); };
   const faham = () => {
     setKnown(id, true);
-    if (seq) { step(true); toast('Difahami ✓', { label: 'Undur', run: undo }); goNext(); }
-    else toast('Difahami ✓', { label: 'Undur', run: () => setKnown(id, false) });
+    if (seq) { step(true); goNext(); }
+    // outside a session the button itself flips to "Sudah faham" (tap again to undo), so no toast
   };
   const langkau = () => { step(false); goNext(); };
-  const unmark = () => { setKnown(id, false); toast('Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(id, true) }); };
+  const unmark = () => setKnown(id, false);
 
   // swipe (sequence mode only): left = langkau, right = previous card
   const onStart = (e: TouchEvent) => { if (!seq) return; const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, dx: 0 }; };
@@ -199,7 +198,7 @@ function Facts({ d, root }: { d: LemmaDetail; root: string }) {
     <div class="facts">
       {root && <div class="fact"><span class="k">Akar</span><span class="v"><span class="ar rootletters" lang="ar">{root}</span></span></div>}
       <div class="fact"><span class="k">Jenis kata</span><span class="v">{d.posMs} <span class="ar muted" lang="ar" style={{ fontSize: '18px' }}>{d.posAr}</span></span></div>
-      <div class="fact"><span class="k">Bentuk asal</span><span class="v"><span class="ar block" lang="ar">{d.lemma}</span><div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{d.base}</div></span></div>
+      <div class="fact"><span class="k">Kata dasar</span><span class="v"><span class="ar block" lang="ar">{d.lemma}</span><div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{d.base}</div></span></div>
       {s?.bab && (
         <div class="fact"><span class="k">Wazan</span><span class="v">{s.bab}{s.wazan && <> · <span class="ar" lang="ar">{s.wazan}</span></>}{s.deriv && <div class="muted" style={{ fontSize: '13px', fontWeight: 500 }}>{s.deriv}{s.verb && <> daripada <span class="ar" lang="ar">{s.verb}</span></>}</div>}</span></div>
       )}

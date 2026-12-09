@@ -54,7 +54,7 @@ export function Home() {
             <path d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--surface-3)" stroke-width="16" stroke-linecap="round" />
             <path d="M16 100a84 84 0 0 1 168 0" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray={`${pc * 100} 100`} />
           </svg>
-          <div class="gauge-v"><b>{pct(cov)}<small>%</small></b><span>Al-Quran difahami</span></div>
+          <div class="gauge-v"><b>{pct(cov)}<small>%</small></b><span>Perkataan difahami</span></div>
         </div>
         <div class="gstats">
           <div><IconCheck /><span>Hari ini</span><b>{fmt(td)}</b><small>perkataan</small></div>

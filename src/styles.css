@@ -283,9 +283,9 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .as-group button { width: 100%; min-height: 56px; font-size: var(--t-body); font-weight: 700; color: var(--accent-text); }
 .as-group button.danger { color: var(--danger); }
 .as-group button.cancel { color: var(--text); font-weight: 800; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 92px); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 14px; background: var(--text); color: var(--bg); padding: 0 8px 0 18px; min-height: 48px; border-radius: 99px; font-weight: 700; font-size: var(--t-sub); z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.3); animation: up .2s; }
-.toast:not(:has(button)) { padding-right: 18px; }
-.toast button { min-height: 40px; padding: 0 14px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 96px); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--surface-3) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--text); padding: 0 4px 0 14px; min-height: 36px; border-radius: 99px; font-weight: 600; font-size: var(--t-foot); z-index: 50; animation: up .2s; }
+.toast:not(:has(button)) { padding-right: 14px; }
+.toast button { min-height: 36px; padding: 0 12px; background: none; color: var(--accent-text); font-weight: 700; font-size: var(--t-foot); }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 .toast { animation-name: toastin; } @keyframes toastin { from { transform: translate(-50%, 16px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
@@ -356,19 +356,12 @@ input[type='range'] { width: 100%; accent-color: var(--accent); height: 44px; }
 .mline.t .w.k { color: var(--accent-text); }
 .mline.t .w.p { color: var(--text); }
 @font-face { font-family: 'Surah Names'; src: url('./fonts/sura_names.woff2') format('woff2'); font-display: block; }
-.mline.surah-head { display: block; height: 1.5em; margin: .02em 0; padding: 0; background: none; border-radius: 0; text-align: initial; }
-.sh-frame { position: relative; display: flex; height: 100%; color: var(--muted); }
-.sh-frame svg { display: block; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke; overflow: visible; }
-.sh-frame .sh-mid { flex: 1; min-width: 0; width: 100%; margin: 0 -1px; }
-.sh-frame .sh-mid path, .sh-frame .sh-cap path { vector-effect: non-scaling-stroke; }
-.sh-end { flex: none; height: 100%; aspect-ratio: 64 / 40; }
-.sh-end svg { width: 100%; }
-.sh-end.l svg { transform: scaleX(-1); }
-.sh-frame .sh-fill { fill: var(--surface-2); stroke: none; }
-.sh-frame .sh-star { fill: var(--accent-text); stroke: none; }
-.sh-frame .sh-in { opacity: .55; }
-.sh-frame .sh-dot { fill: var(--bg); stroke: none; }
-.sh-name { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.32em; line-height: 1; color: var(--text); white-space: nowrap; }
+.mline.surah-head { display: block; height: 1.5em; margin: .02em .3em; padding: 0; background: none; border-radius: 0; text-align: initial; }
+.sh-frame { display: flex; align-items: center; gap: .3em; height: 100%; padding: 0 .45em; border: 1px solid var(--muted); border-radius: 99px; background: var(--surface-2); box-shadow: inset 0 0 0 .1em var(--surface-2), inset 0 0 0 calc(.1em + 1px) color-mix(in srgb, var(--muted) 55%, transparent); }
+.sh-star { flex: none; width: .62em; height: .62em; display: block; }
+.sh-star path { fill: var(--accent-text); }
+.sh-star circle { fill: var(--surface-2); }
+.sh-name { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; direction: ltr; font-family: 'Surah Names', 'KFGQPC Hafs', serif; font-size: 1.08em; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; }
 .mline.basm { justify-content: center; font-family: 'KFGQPC Hafs', 'Amiri Quran', serif; }
 .mline.basm .qbasm { font-family: qpc1, 'KFGQPC Hafs', serif; direction: rtl; font-size: 1.3em; line-height: 1; word-spacing: -.12em; }
 
@@ -431,7 +424,7 @@ a.panel.gauge-card { display: block; }
 .gstats span { font-size: var(--t-min); color: var(--muted); font-weight: 700; }
 .gstats b { font-size: var(--t-title3); font-weight: 800; letter-spacing: -0.02em; }
 .gstats small { font-size: var(--t-min); color: var(--muted); }
-.hh-brand { position: absolute; z-index: 1; top: calc(var(--safe-t) + 14px); left: 20px; display: flex; align-items: center; gap: 10px; font-size: var(--t-title3); font-weight: 800; letter-spacing: -0.02em; }
+.hh-brand { position: absolute; z-index: 1; top: calc(var(--safe-t) + 34px); left: 20px; display: flex; align-items: center; gap: 10px; font-size: var(--t-title3); font-weight: 800; letter-spacing: -0.02em; }
 .hh-brand img { border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
 .tafsir-ms-btn { margin-top: 12px; }
 .tafsir-ms { margin-top: 10px; }

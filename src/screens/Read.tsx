@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadSurah, surahList, surahName, byOrder, pageList, pageOf, juzOf, loadMushafPage, type Ayah, type Card, type MLine } from '../data';
 import { state, save, setKnown } from '../store';
 import { portionCoverage, fmt, pct } from '../logic';
-import { back, go, route, toast, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
+import { back, go, route, Bar, LargeTitle, Seg, Sheet, Skeleton, IconCheck, IconChevron, IconBack, IconArrow } from '../ui';
 
 /** 1:1 word glyphs (without the ayah-end marker) in the QPC V1 page 1 font */
 const QPC_BASMALA = '\uFB51 \uFB52 \uFB53 \uFB54';
@@ -127,10 +127,14 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
       const rows = [...el.querySelectorAll<HTMLElement>('.mline.t')];
       for (const r of rows) r.style.justifyContent = 'flex-start';
       const nats = rows.map((r) => r.scrollWidth); const wide = Math.max(1, ...nats);
-      const W = el.clientWidth - 4, H = el.clientHeight;
+      const cs = getComputedStyle(el);
+      const W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2, H = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const byW = (W / wide) * 100, byH = H / (lines.length * 1.62);
-      const fs = Math.min(byW, byH);
+      let fs = Math.min(byW, byH);
       el.style.fontSize = fs.toFixed(2) + 'px';
+      // glyph widths don't scale exactly linearly in every browser (iOS Safari): re-measure at the real size and shrink to fit
+      const over = Math.max(...rows.map((r) => r.scrollWidth / W));
+      if (over > 1) { fs = fs / over; el.style.fontSize = fs.toFixed(2) + 'px'; }
       rows.forEach((r, k) => { r.style.justifyContent = p <= 2 || nats[k] < wide * 0.75 ? 'center' : 'space-between'; });
     };
     fit();
@@ -153,27 +157,20 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
   );
 }
 
-/** Surah title band like the printed Madinah mushaf: ornamental frame + calligraphic name (sura_names font). */
-const CAP = (
-  <svg class="sh-cap" viewBox="0 0 64 40" aria-hidden="true">
-    <path class="sh-fill" d="M0 5H32C40 5 42 11 48 11C56 11 62 15 62 20C62 25 56 29 48 29C42 29 40 35 32 35H0Z" />
-    <path d="M0 5H32C40 5 42 11 48 11C56 11 62 15 62 20C62 25 56 29 48 29C42 29 40 35 32 35H0" />
-    <path class="sh-in" d="M0 9H31C37 9 39 15 47 15C51 15 53 17 53 20C53 23 51 25 47 25C39 25 37 31 31 31H0" />
-    <path class="sh-star" d="M26 11L28.6 16.2L34.4 15.6L30.8 20L34.4 24.4L28.6 23.8L26 29L23.4 23.8L17.6 24.4L21.2 20L17.6 15.6L23.4 16.2Z" />
-    <circle class="sh-dot" cx="26" cy="20" r="2.2" />
+/** Surah title band like the printed Madinah mushaf: double-ruled frame with an 8-point star at each end + calligraphic name (sura_names font). */
+const STAR = (
+  <svg class="sh-star" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M10 1.5L12.4 5.2L16.6 4.4L15.8 8.6L18.5 10L15.8 11.4L16.6 15.6L12.4 14.8L10 18.5L7.6 14.8L3.4 15.6L4.2 11.4L1.5 10L4.2 8.6L3.4 4.4L7.6 5.2Z" />
+    <circle cx="10" cy="10" r="2.4" />
   </svg>
 );
 function SurahHead({ s }: { s: number }) {
   return (
     <div class="mline surah-head" aria-label={'Surah ' + surahName(s).ms}>
       <div class="sh-frame">
-        <span class="sh-end r">{CAP}</span>
-        <svg class="sh-mid" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-          <rect class="sh-fill" x="0" y="5" width="100" height="30" />
-          <path d="M0 5H100M0 35H100" /><path class="sh-in" d="M0 9H100M0 31H100" />
-        </svg>
-        <span class="sh-end l">{CAP}</span>
+        {STAR}
         <span class="sh-name" lang="ar" translate={false}>{String(s).padStart(3, '0') + ' surah'}</span>
+        {STAR}
       </div>
     </div>
   );
@@ -181,7 +178,7 @@ function SurahHead({ s }: { s: number }) {
 
 function WordSheet({ s, a, word, cards, tr, onClose }: { s: number; a: number; word: string; cards: Card[]; tr: string; onClose: () => void }) {
   const known = state.value.known;
-  const toggle = (c: Card) => { const on = !known[c.id]; setKnown(c.id, on); toast(on ? 'Difahami ✓' : 'Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(c.id, !on) }); };
+  const toggle = (c: Card) => setKnown(c.id, !known[c.id]);
   return (
     <Sheet onClose={onClose} label="Makna perkataan">
         <div class="row">
