@@ -50,10 +50,10 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const faham = () => {
     setKnown(id, true);
     if (seq) { step(true); toast('Difahami ✓', { label: 'Undur', run: undo }); goNext(); }
-    else toast('Difahami ✓', { label: 'Undur', run: () => setKnown(id, false) });
+    // outside a session the button itself flips to "Sudah faham" (tap again to undo), so no toast
   };
   const langkau = () => { step(false); goNext(); };
-  const unmark = () => { setKnown(id, false); toast('Dibuang dari senarai faham', { label: 'Undur', run: () => setKnown(id, true) }); };
+  const unmark = () => setKnown(id, false);
 
   // swipe (sequence mode only): left = langkau, right = previous card
   const onStart = (e: TouchEvent) => { if (!seq) return; const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, dx: 0 }; };
