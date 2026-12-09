@@ -5,13 +5,21 @@ import type { ComponentChildren } from 'preact';
 import { alignWord } from '../align';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, byOrder, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
 import { state, save, setKnown, isKnown, setEdit } from '../store';
-import { followingCard, precedingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
+import { followingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
 import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron, IconHome } from '../ui';
 
 // ---------- learning session (10 cards) ----------
 export const SESSION = 10;
-const session = signal<{ done: number; known: number; cov: number } | null>(null);
-export const startSession = () => { session.value = { done: 0, known: 0, cov: coveragePct.value }; };
+// hist = cards shown in this session, in order (swipe right walks back through it);
+// res = what was answered per card, so going back and answering again never counts twice
+type Ses = { done: number; known: number; cov: number; hist: string[]; res: Record<string, 'k' | 's'> };
+const session = signal<Ses | null>(null);
+export const startSession = () => { session.value = { done: 0, known: 0, cov: coveragePct.value, hist: [], res: {} }; };
+const answer = (id: string, r: 'k' | 's') => {
+  const s = session.value; if (!s) return;
+  const res = { ...s.res, [id]: r }; const v = Object.values(res);
+  session.value = { ...s, res, done: v.length, known: v.filter((x) => x === 'k').length };
+};
 const open = signal<Record<string, boolean>>({});
 
 const CAT_MS: Record<string, string> = {};
@@ -25,6 +33,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
 
   useEffect(() => {
     if (!c) return;
+    if (seq && session.value && !session.value.hist.includes(id)) session.value = { ...session.value, hist: [...session.value.hist, id] };
     loadGroup(c.group).then(setG);
     if (seq) { const f = state.value.focus; if (f) { if (f.cur !== c.order) save({ focus: { ...f, cur: c.order } }); } else if (state.value.cursor !== c.order) save({ cursor: c.order }); }
     // preload the next 3 cards' groups
@@ -38,23 +47,27 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
 
   if (seq && !session.value) startSession();
   const ses = session.value;
-  const step = (k: boolean) => { if (!ses) return; session.value = { ...ses, done: ses.done + 1, known: ses.known + (k ? 1 : 0) }; };
+  const hist = ses?.hist || [];
+  const at = hist.indexOf(id);
+  const prevId = at > 0 ? hist[at - 1] : undefined;
   const goNext = () => {
+    // came back to an earlier card: forward returns along the same path
+    if (at >= 0 && at < hist.length - 1) return go(`/kad/${hist[at + 1]}?s=1`, true);
     if (session.value && session.value.done >= SESSION) return go('/sesi', true);
     const n = followingCard(c);
     if (n) go(`/kad/${n.id}?s=1`, true);
     else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
   };
-  const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
+  const goPrev = () => { if (prevId) go(`/kad/${prevId}?s=1`, true); };
   const faham = () => {
     setKnown(id, true);
-    if (seq) { step(true); goNext(); }
+    if (seq) { answer(id, 'k'); goNext(); }
     // outside a session the button itself flips to "Sudah faham" (tap again to undo), so no toast
   };
-  const langkau = () => { step(false); goNext(); };
-  const unmark = () => setKnown(id, false);
+  const langkau = () => { if (!known) answer(id, 's'); goNext(); };
+  const unmark = () => { setKnown(id, false); if (seq && ses?.res[id] === 'k') { const res = { ...ses.res }; delete res[id]; const v = Object.values(res); session.value = { ...ses, res, done: v.length, known: v.filter((x) => x === 'k').length }; } };
 
-  // swipe (sequence mode only): left = langkau, right = previous card
+  // swipe (sequence mode only): left = langkau, right = previous card in this session
   const onStart = (e: TouchEvent) => { if (!seq) return; const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, dx: 0 }; };
   const onMove = (e: TouchEvent) => {
     const s = touch.current; if (!s) return; const t = e.touches[0]; const dx = t.clientX - s.x, dy = t.clientY - s.y;
@@ -65,10 +78,11 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     const s = touch.current; touch.current = null; const el = ref.current; if (!s || !el) return;
     el.style.transition = 'transform 200ms ease';
     if (s.dx < -70) { el.style.transform = 'translateX(-120%)'; setTimeout(langkau, 160); }
-    else if (s.dx > 70 && precedingCard(c)) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
+    else if (s.dx > 70 && prevId) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
     else el.style.transform = '';
     setTimeout(() => { if (el) el.style.transition = ''; }, 220);
   };
+  const onCancel = () => { touch.current = null; if (ref.current) ref.current.style.transform = ''; };
   const edited = state.value.edits[id];
   const done = ses ? Math.min(SESSION, ses.done) : 0;
 
@@ -87,7 +101,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
         <button class="round" onClick={() => setReport(true)} aria-label="Betulkan makna"><IconEdit /></button>
       </div>
 
-      <div class="wcard" ref={ref} onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}>
+      <div class="wcard" ref={ref} onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onCancel}>
         <div class="meta">
           {CAT_MS[c.cat]} · muncul {fmt(c.freq)} kali
           {known && <span class="tag known">faham</span>}
@@ -118,7 +132,9 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
             <>
               <button class="btn btn-dark btn-icon" onClick={() => go('/')} aria-label="Ke menu utama"><IconHome /></button>
               <button class="btn btn-dark" onClick={langkau}>Langkau</button>
-              <button class="btn btn-accent center-btn" onClick={faham}>Faham <IconCheck size={22} /></button>
+              {known
+                ? <button class="btn btn-dark center-btn" onClick={unmark} aria-label="Sudah faham. Ketik untuk buang tanda"><IconCheck size={22} /> Sudah faham</button>
+                : <button class="btn btn-accent center-btn" onClick={faham}>Faham <IconCheck size={22} /></button>}
             </>
           ) : known ? (
             <button class="btn btn-dark center-btn" onClick={unmark} aria-label="Sudah faham. Ketik untuk buang tanda"><IconCheck size={22} /> Sudah faham</button>
