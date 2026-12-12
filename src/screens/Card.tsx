@@ -5,13 +5,17 @@ import type { ComponentChildren } from 'preact';
 import { alignWord } from '../align';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, byOrder, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
 import { state, save, setKnown, isKnown, setEdit } from '../store';
-import { followingCard, precedingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
+import { followingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
 import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron, IconHome } from '../ui';
 
 // ---------- learning session (10 cards) ----------
 export const SESSION = 10;
-const session = signal<{ done: number; known: number; cov: number } | null>(null);
-export const startSession = () => { session.value = { done: 0, known: 0, cov: coveragePct.value }; };
+// ids = cards met in this session, in order; res = what was decided on each (f = Faham, l = Langkau).
+// Position comes from the current card's place in ids, so going back and forward never counts a card twice.
+type Session = { ids: string[]; res: Record<string, 'f' | 'l'>; cov: number };
+const session = signal<Session | null>(null);
+export const startSession = () => { session.value = { ids: [], res: {}, cov: coveragePct.value }; };
+const tally = (s: Session) => { const v = Object.values(s.res); return { done: v.length, known: v.filter((x) => x === 'f').length }; };
 const open = signal<Record<string, boolean>>({});
 
 const CAT_MS: Record<string, string> = {};
@@ -37,15 +41,25 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const known = isKnown(id);
 
   if (seq && !session.value) startSession();
-  const ses = session.value;
-  const step = (k: boolean) => { if (!ses) return; session.value = { ...ses, done: ses.done + 1, known: ses.known + (k ? 1 : 0) }; };
+  if (seq && session.value && !session.value.ids.includes(id) && session.value.ids.length < SESSION) session.value = { ...session.value, ids: [...session.value.ids, id] };
+  const ses = seq ? session.value : null;
+  const pos = ses ? ses.ids.indexOf(id) : -1;
+  const step = (k: boolean) => {
+    const s = session.value; if (!s) return;
+    const r = k ? 'f' : s.res[id] === 'f' ? 'f' : 'l'; // Langkau on a card already understood keeps it as Faham
+    session.value = { ...s, res: { ...s.res, [id]: r } };
+  };
   const goNext = () => {
-    if (session.value && session.value.done >= SESSION) return go('/sesi', true);
-    const n = followingCard(c);
+    const s = session.value;
+    if (s && pos >= 0 && pos < s.ids.length - 1) return go(`/kad/${s.ids[pos + 1]}?s=1`, true); // revisiting: step forward through cards already met
+    if (s && s.ids.length >= SESSION) return go('/sesi', true);
+    let n = followingCard(c);
+    while (n && s && s.ids.includes(n.id)) n = followingCard(n);
     if (n) go(`/kad/${n.id}?s=1`, true);
     else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
   };
-  const goPrev = () => { const p = precedingCard(c); if (p) go(`/kad/${p.id}?s=1`, true); };
+  const prevId = ses && pos > 0 ? ses.ids[pos - 1] : null;
+  const goPrev = () => { if (prevId) go(`/kad/${prevId}?s=1`, true); };
   const faham = () => {
     setKnown(id, true);
     if (seq) { step(true); goNext(); }
@@ -65,12 +79,12 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     const s = touch.current; touch.current = null; const el = ref.current; if (!s || !el) return;
     el.style.transition = 'transform 200ms ease';
     if (s.dx < -70) { el.style.transform = 'translateX(-120%)'; setTimeout(langkau, 160); }
-    else if (s.dx > 70 && precedingCard(c)) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
+    else if (s.dx > 70 && prevId) { el.style.transform = 'translateX(120%)'; setTimeout(goPrev, 160); }
     else el.style.transform = '';
     setTimeout(() => { if (el) el.style.transition = ''; }, 220);
   };
   const edited = state.value.edits[id];
-  const done = ses ? Math.min(SESSION, ses.done) : 0;
+  const t = ses ? tally(ses) : { done: 0, known: 0 };
 
   return (
     <div>
@@ -78,9 +92,15 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
         {seq ? <span style={{ width: '44px', flex: 'none' }} /> : <button class="round" onClick={() => back('/')} aria-label="Kembali"><IconBack /></button>}
         <div class="grow center">
           {seq ? (
-            <div class="sessbar" role="progressbar" aria-valuemin={0} aria-valuemax={SESSION} aria-valuenow={done} aria-label="Kemajuan sesi">
-              <div class="bar"><i style={{ width: `${(done / SESSION) * 100}%` }} /></div>
-              <div class="foot muted">{state.value.focus ? focusLabel(state.value.focus, (n) => surahName(n).ms) + ' · ' : ''}{done} / {SESSION} dalam sesi ini</div>
+            <div class="sessbar" role="progressbar" aria-valuemin={1} aria-valuemax={SESSION} aria-valuenow={pos + 1} aria-valuetext={`Kad ${pos + 1} daripada ${SESSION}, ${t.known} faham`} aria-label="Kemajuan sesi">
+              <div class="segs">
+                {Array.from({ length: SESSION }, (_, i) => {
+                  const sid = ses?.ids[i];
+                  const cls = i === pos ? 'cur' : sid && ses?.res[sid] === 'f' ? 'f' : sid && ses?.res[sid] === 'l' ? 'l' : '';
+                  return <i key={i} class={cls} />;
+                })}
+              </div>
+              <div class="foot muted">{state.value.focus ? focusLabel(state.value.focus, (n) => surahName(n).ms) + ' · ' : ''}Kad {pos + 1} / {SESSION}{t.known ? ` · ${t.known} faham` : ''}</div>
             </div>
           ) : null}
         </div>
@@ -171,6 +191,7 @@ function Disclosure({ k, title, sub, children }: { k: string; title: ComponentCh
 
 export function SessionDone() {
   const s = session.value;
+  const t = s ? tally(s) : null;
   const next = currentCard();
   const gain = s ? coveragePct.value - s.cov : 0;
   const more = () => { startSession(); if (next) go(`/kad/${next.id}?s=1`, true); };
@@ -178,7 +199,7 @@ export function SessionDone() {
     <div class="stack done">
       <div class="done-badge"><IconCheck size={40} /></div>
       <h1 class="center">Sesi selesai</h1>
-      <div class="center muted body">{s ? `${s.known} perkataan baharu difahami daripada ${s.done} kad.` : 'Bagus!'}</div>
+      <div class="center muted body">{t ? `${t.known} perkataan baharu difahami daripada ${t.done} kad.` : 'Bagus!'}</div>
       <div class="panel center">
         <div class="foot muted">Liputan Al-Quran kini</div>
         <div class="big">{pct(coveragePct.value)}%</div>
