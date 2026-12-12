@@ -118,6 +118,12 @@ a.panel.stat { display: block; }
 .round svg { width: 22px; height: 22px; }
 .sessbar { padding: 0 6px; }
 .sessbar .foot { margin-top: 6px; font-weight: 600; }
+.segs { display: flex; gap: 4px; height: 8px; align-items: center; }
+.segs > i { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-3); transition: background 0.25s, box-shadow 0.25s; }
+.segs > i.f { background: var(--accent); }
+.segs > i.l { background: var(--muted); }
+.segs > i.cur { background: var(--text); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+:root[data-theme='light'] .segs > i.f { background: #8dbb00; }
 
 /* ---------- grouped list (iOS inset grouped) ---------- */
 .group { background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
