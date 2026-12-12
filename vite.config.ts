@@ -30,7 +30,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webp}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
         globIgnores: ['fonts/qpc-v1/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: base + 'index.html',
