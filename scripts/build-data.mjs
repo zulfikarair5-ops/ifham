@@ -141,6 +141,26 @@ for (const sg of segs) {
   { const wl = (wordLem[k] ??= []); const arr = (wl[wi] ??= []); if (!arr.includes(L)) arr.push(L); }
   const j = juzOf(sg.s, sg.a); L.juz[j] = (L.juz[j] || 0) + 1; L.surah[sg.s] = (L.surah[sg.s] || 0) + 1;
 }
+// ---------- Merge surface forms that differ only in tajwid marks ----------
+// Uthmani text marks how a word joins the NEXT/PREVIOUS word: iqlab mim (ۢ ۭ),
+// idgham shadda on the first letter, missing final sukun (ikhfa'/idgham),
+// madd munfasil maddah on the last letter. Same word, same i'rab -> one form.
+const tajwidKey = (f) => {
+  let x = f.replace(/[ۭۢ]/g, ''); // iqlab mim
+  x = x.replace(/^(.)ّ/u, '$1'); // idgham shadda on first letter
+  x = x.replace(/ْ$/u, ''); // final sukun (absent before ikhfa/idgham)
+  x = x.replace(/ٓ(?=[ا۟۠]*$)/u, ''); // madd munfasil
+  return x;
+};
+const mergeForms = (forms) => {
+  const g = new Map();
+  for (const [f, n] of Object.entries(forms)) { const k = tajwidKey(f); const e = g.get(k) || { n: 0, v: [] }; e.n += n; e.v.push([f, n]); g.set(k, e); }
+  return [...g.values()].map((e) => {
+    // representative: most frequent spelling, without the joining marks (idgham shadda, iqlab mim)
+    e.v.sort((a, b) => b[1] - a[1]);
+    return [e.v[0][0].replace(/[ۭۢ]/g, '').replace(/^(.)ّ/u, '$1'), e.n];
+  }).sort((a, b) => b[1] - a[1]);
+};
 const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
 for (const L of lemmas.values()) { L.cat = top(L.cats); L.mainPos = top(L.pos); }
 
@@ -250,8 +270,8 @@ for (const G of gList) {
     lemmas: G.lemmas.map((L) => ({
       id: L.id, lemma: L.lemma, cat: L.cat, pos: L.mainPos, posMs: L.cat === 'verb' ? "Kata kerja (fi'l)" : (tags[L.mainPos] || ['Kata'])[0], posAr: L.cat === 'verb' ? 'فِعْل' : (tags[L.mainPos] || ['', ''])[1], freq: L.freq,
       base: baseOf(L), sarf: sarfOf(L, G),
-      forms: Object.entries(L.forms).sort((a, b) => b[1] - a[1]).slice(0, 16),
-      nForms: Object.keys(L.forms).length,
+      forms: mergeForms(L.forms).slice(0, 16),
+      nForms: mergeForms(L.forms).length,
       occ: L.occ.join(','),
     })),
   };
