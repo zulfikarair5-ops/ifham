@@ -1109,6 +1109,441 @@
 "ar": "الباء والواو والباء أصل واحد، وهو قولك تبوبت بوابا، أي اتخذت بوابا والباب أصل ألفه واو",
 "pg": "1/314",
 "ms": "Akar ini ada satu makna asal, iaitu tabawwabtu bawwaban, aku mengambil penjaga pintu. Huruf alif dalam bab asalnya wau."
+},
+"غفل": {
+"ar": "الغين والفاء واللام أصل صحيح يدل على ترك الشيء سهوا، وربما كان عن عمد.",
+"pg": "4/386",
+"ms": "Akar ini menunjukkan meninggalkan sesuatu kerana terlupa, dan kadang-kadang dengan sengaja."
+},
+"قدم": {
+"ar": "القاف والدال والميم أصل صحيح يدل على سبق ورعف ثم يفرع منه ما يقاربه: يقولون: القدم: خلاف الحدوث.",
+"pg": "5/65",
+"ms": "Akar ini menunjukkan mendahului, kemudian bercabang kepada makna yang hampir dengannya. Qidam (lama) ialah lawan baharu."
+},
+"فلح": {
+"ar": "الفاء واللام والحاء أصلان صحيحان، أحدهما يدل على شق، والآخر على فوز وبقاء.",
+"pg": "4/450",
+"ms": "Akar ini ada dua makna asal: membelah, dan berjaya serta kekal."
+},
+"جهد": {
+"ar": "الجيم والهاء والدال أصله المشقة، ثم يحمل عليه ما يقاربه. يقال جهدت نفسي وأجهدت والجهد الطاقة.",
+"pg": "1/486",
+"ms": "Asal akar ini ialah kesusahan, kemudian makna yang hampir dengannya dikaitkan kepadanya. Juhd ialah kemampuan."
+},
+"قمر": {
+"ar": "القاف والميم والراء أصل صحيح يدل على بياض في شيء، ثم يفرع منه. من ذلك القمر: قمر السماء، سمي قمرا لبياضه.",
+"pg": "5/25",
+"ms": "Akar ini menunjukkan warna putih pada sesuatu. Antaranya qamar (bulan) di langit, dinamakan begitu kerana putihnya."
+},
+"بطل": {
+"ar": "الباء والطاء واللام أصل واحد، وهو ذهاب الشيء وقلة مكثه ولبثه. يقال: بطل الشيء يبطل بطلا وبطولا.",
+"pg": "1/258",
+"ms": "Akar ini ada satu makna asal, iaitu hilangnya sesuatu dan singkat masa ia bertahan."
+},
+"جحم": {
+"ar": "الجيم والحاء والميم عظمها به الحرارة وشدتها. فالجاحم المكان الشديد الحر.",
+"pg": "1/429",
+"ms": "Akar ini menunjukkan panas yang hebat. Jahim ialah tempat yang sangat panas, dan neraka Jahim dinamakan begitu kerananya."
+},
+"قرب": {
+"ar": "القاف والراء والباء أصل صحيح يدل على خلاف البعد. يقال قرب يقرب قربا.",
+"pg": "5/80",
+"ms": "Akar ini menunjukkan lawan jauh, iaitu dekat. Qaruba bermaksud menjadi dekat."
+},
+"زين": {
+"ar": "الزاء والياء والنون أصل صحيح يدل على حسن الشيء وتحسينه. فالزين نقيض الشين.",
+"pg": "3/41",
+"ms": "Akar ini menunjukkan elok sesuatu dan mengelokkannya. Zain (hiasan) ialah lawan syain (keaiban)."
+},
+"مرأ": {
+"ar": "يقال امرؤ وامرآن، وقوم امرئ. وامرأة تأنيث امرئ.",
+"pg": "5/315",
+"ms": "Disebut imru' (seorang lelaki), dua imru', dan kaum imri'. Imra'ah (perempuan) ialah bentuk perempuan bagi imru'."
+},
+"كيد": {
+"ar": "الكاف والياء والدال أصل صحيح يدل على معالجة لشيء بشدة، ثم يتسع الباب، وكله راجع إلى هذا الأصل.",
+"pg": "5/149",
+"ms": "Akar ini menunjukkan berusaha keras menangani sesuatu, kemudian maknanya meluas, dan semuanya kembali kepada makna asal ini."
+},
+"شعر": {
+"ar": "الشين والعين والراء أصلان معروفان، يدل أحدهما على ثبات، والآخر على علم وعلم.",
+"pg": "3/193",
+"ms": "Akar ini ada dua makna asal: yang pertama ialah rambut atau bulu, dan yang kedua ialah tahu dan tanda."
+},
+"خلو": {
+"ar": "الخاء واللام والحرف المعتل أصل واحد يدل على تعري الشيء من الشيء. يقال هو خلو من كذا، إذا كان عروا منه.",
+"pg": "2/204",
+"ms": "Akar ini ada satu makna asal, iaitu sesuatu kosong daripada sesuatu yang lain. Disebut dia khilw daripada itu, jika dia bebas daripadanya."
+},
+"وثق": {
+"ar": "الواو والثاء والقاف كلمة تدل على عقد وإحكام. ووثقت الشيء: أحكمته. وناقة موثقة الخلق.",
+"pg": "6/85",
+"ms": "Akar ini menunjukkan ikatan dan pengukuhan. Wathaqtu asy-syai' bermaksud aku mengukuhkannya."
+},
+"أدم": {
+"ar": "الهمزة والدال والميم أصل واحد، وهو الموافقة والملاءمة",
+"pg": "1/71",
+"ms": "Akar ini ada satu makna asal, iaitu serasi dan sepadan."
+},
+"جنح": {
+"ar": "الجيم والنون والحاء أصل واحد يدل على الميل والعدوان. ويقال جنح إلى كذا، أي مال إليه.",
+"pg": "1/484",
+"ms": "Akar ini ada satu makna asal, iaitu condong dan melampaui. Janaha ila kadza bermaksud dia condong kepadanya."
+},
+"لسن": {
+"ar": "اللام والسين والنون أصل صحيح واحد، يدل على طول لطيف غير بائن، في عضو أو غيره.",
+"pg": "5/246",
+"ms": "Akar ini ada satu makna asal, iaitu panjang yang halus dan tidak terpisah, pada anggota badan atau benda lain."
+},
+"جدل": {
+"ar": "الجيم والدال واللام أصل واحد، وهو من باب استحكام الشيء في استرسال يكون فيه، وامتداد الخصومة ومراجعة الكلام.",
+"pg": "1/433",
+"ms": "Akar ini ada satu makna asal, iaitu sesuatu yang kukuh tetapi lentur dan memanjang. Daripadanya pertikaian yang panjang dan berbalas kata."
+},
+"كود": {
+"ar": "الكاف والواو والدال كلمة كأنها تدل على التماس شيء ببعض العناء. يقولون: كاد يكود كودا ومكادا.",
+"pg": "5/145",
+"ms": "Akar ini seolah-olah menunjukkan cubaan mendapatkan sesuatu dengan sedikit susah payah. Disebut kada yakudu."
+},
+"طعم": {
+"ar": "الطاء والعين والميم أصل مطرد منقاس في تذوق الشيء. يقال: طعمت الشيء طعما.",
+"pg": "3/410",
+"ms": "Akar ini ialah makna asal yang tetap dan boleh dikiaskan, iaitu merasa sesuatu. Ta'imtu asy-syai' bermaksud aku merasainya."
+},
+"أنث": {
+"ar": "وأما الهمزة والنون والثاء فقال الخليل وغيره: الأنثى خلاف الذكر.",
+"pg": "1/144",
+"ms": "Al-Khalil dan lain-lain berkata: untha (perempuan) ialah lawan zakar (lelaki)."
+},
+"وفي": {
+"ar": "الواو والفاء والحرف المعتل: كلمة تدل على إكمال وإتمام. منه الوفاء: إتمام العهد وإكمال الشرط.",
+"pg": "6/129",
+"ms": "Akar ini menunjukkan melengkapkan dan menyempurnakan. Antaranya wafa', iaitu menyempurnakan janji dan memenuhi syarat."
+},
+"طوف": {
+"ar": "الطاء والواو والفاء أصل واحد صحيح يدل على دوران الشيء على الشيء، وأن يحف به.",
+"pg": "3/432",
+"ms": "Akar ini ada satu makna asal, iaitu sesuatu berputar mengelilingi sesuatu yang lain."
+},
+"سبع": {
+"ar": "السين والباء والعين أصلان مطردان صحيحان: أحدهما في العدد، والآخر شيء من الوحوش.",
+"pg": "3/128",
+"ms": "Akar ini ada dua makna asal: yang pertama berkaitan bilangan (tujuh), dan yang kedua ialah binatang buas."
+},
+"بدل": {
+"ar": "الباء والدال واللام أصل واحد، وهو قيام الشيء مقام الشيء الذاهب.",
+"pg": "1/210",
+"ms": "Akar ini ada satu makna asal, iaitu sesuatu mengambil tempat sesuatu yang telah pergi."
+},
+"يتم": {
+"ar": "الياء والتاء والميم. يقال: اليتم في الناس من قبل الأب، وفي سائر الحيوان من جهة الأم.",
+"pg": "6/154",
+"ms": "Yatim pada manusia ialah kehilangan bapa, dan pada haiwan lain kehilangan ibu."
+},
+"سكن": {
+"ar": "السين والكاف والنون أصل واحد مطرد، يدل على خلاف الاضطراب والحركة.",
+"pg": "3/88",
+"ms": "Akar ini ada satu makna asal yang tetap, iaitu lawan bergoncang dan bergerak (tenang, diam)."
+},
+"لعن": {
+"ar": "اللام والعين والنون أصل صحيح يدل على إبعاد وإطراد. ولعن الله الشيطان: أبعده عن الخير والجنة.",
+"pg": "5/252",
+"ms": "Akar ini menunjukkan menjauhkan dan mengusir. La'anallahu asy-syaitan bermaksud Allah menjauhkannya daripada kebaikan dan syurga."
+},
+"فلك": {
+"ar": "الفاء واللام والكاف أصل صحيح يدل على استدارة في شيء. من ذلك فلكة المغزل بفتح الفاء، سميت لاستدارتها ;",
+"pg": "4/452",
+"ms": "Akar ini menunjukkan bentuk bulat pada sesuatu. Antaranya falkah al-mighzal (roda pemintal), dinamakan begitu kerana bulatnya."
+},
+"قرن": {
+"ar": "القاف والراء والنون أصلان صحيحان، أحدهما يدل على جمع شيء إلى شيء، والآخر شيء ينتأ بقوة وشدة.",
+"pg": "5/76",
+"ms": "Akar ini ada dua makna asal: yang pertama menghimpunkan sesuatu dengan sesuatu, dan yang kedua sesuatu yang menonjol dengan kuat (tanduk)."
+},
+"رفع": {
+"ar": "الراء والفاء والعين أصل واحد، يدل على خلاف الوضع. تقول: رفعت الشيء رفعا;",
+"pg": "2/423",
+"ms": "Akar ini ada satu makna asal, iaitu lawan meletakkan (mengangkat)."
+},
+"رجو": {
+"ar": "الراء والجيم والحرف المعتل أصلان متباينان، يدل أحدهما على الأمل، والآخر على ناحية الشيء.",
+"pg": "2/494",
+"ms": "Akar ini ada dua makna asal yang berbeza: yang pertama harapan, dan yang kedua sisi sesuatu."
+},
+"وهب": {
+"ar": "الواو والهاء والباء: كلمات لا ينقاس بعضها على بعض. تقول: وهبت الشيء أهبه هبة وموهبا.",
+"pg": "6/147",
+"ms": "Perkataan dalam akar ini tidak boleh dikiaskan antara satu sama lain. Wahabtu asy-syai' bermaksud aku memberikan sesuatu sebagai hibah (pemberian)."
+},
+"مكر": {
+"ar": "الميم والكاف والراء كلمتان متباينتان: إحداهما المكر: الاحتيال والخداع.",
+"pg": "5/345",
+"ms": "Akar ini ada dua perkataan yang berbeza. Salah satunya makr, iaitu helah dan tipu daya."
+},
+"أوي": {
+"ar": "الهمزة والواو والياء أصلان: أحدهما التجمع، والثاني الإشفاق.",
+"pg": "1/151",
+"ms": "Akar ini ada dua makna asal: yang pertama berhimpun, dan yang kedua belas kasihan."
+},
+"برر": {
+"ar": "الباء والراء في المضاعف أربعة أصول: الصدق، وحكاية صوت، وخلاف البحر، ونبت.",
+"pg": "1/177",
+"ms": "Akar ini (berganda) ada empat makna asal: benar, bunyi tiruan, lawan laut (darat), dan sejenis tumbuhan."
+},
+"سخر": {
+"ar": "السين والخاء والراء أصل مطرد مستقيم يدل على احتقار واستذلال. من ذلك قولنا سخر الله عز وجل الشيء، وذلك إذا ذلله لأمره وإرادته.",
+"pg": "3/144",
+"ms": "Akar ini menunjukkan memandang rendah dan menundukkan. Sakhkharallahu asy-syai' bermaksud Allah menundukkannya kepada perintah dan kehendak-Nya."
+},
+"فسد": {
+"ar": "الفاء والسين والدال كلمة واحدة، فسد الشيء يفسد فسادا وفسودا، وهو فاسد وفسيد.",
+"pg": "4/503",
+"ms": "Akar ini satu perkataan sahaja. Fasada asy-syai' bermaksud sesuatu itu rosak."
+},
+"هزأ": {
+"ar": "الهاء والزاء والهمزة كلمة واحدة. يقال: هزئ واستهزأ، إذا سخر.",
+"pg": "6/52",
+"ms": "Akar ini satu perkataan sahaja. Hazi'a dan istahza'a bermaksud mengejek."
+},
+"شري": {
+"ar": "الشين والراء والحرف المعتل أصول ثلاثة: أحدها يدل على تعارض من الاثنين في أمرين أخذا وإعطاء مماثلة، والآخر نبت، والثالث هيج في الشيء وعلو.",
+"pg": "3/266",
+"ms": "Akar ini ada tiga makna asal: dua pihak saling memberi dan mengambil dengan nilai yang sepadan (jual beli), sejenis tumbuhan, dan gelojak serta naik."
+},
+"عمي": {
+"ar": "العين والميم والحرف المعتل أصل واحد يدل على ستر وتغطية. من ذلك العمى: ذهاب البصر من العينين كلتيهما.",
+"pg": "4/133",
+"ms": "Akar ini ada satu makna asal, iaitu menutup dan menyelubungi. Antaranya 'ama, iaitu hilang penglihatan kedua-dua mata."
+},
+"مشي": {
+"ar": "الميم والشين والحرف المعتل أصلان صحيحان، أحدهما يدل على حركة الإنسان وغيره، والآخر النماء والزيادة.",
+"pg": "5/325",
+"ms": "Akar ini ada dua makna asal: yang pertama pergerakan manusia dan selainnya, dan yang kedua tumbuh dan bertambah."
+},
+"كتم": {
+"ar": "الكاف والتاء والميم أصل صحيح يدل على إخفاء وستر. من ذلك كتمت الحديث كتما وكتمانا.",
+"pg": "5/157",
+"ms": "Akar ini menunjukkan menyembunyikan dan menutup. Antaranya katamtu al-hadith, iaitu aku menyembunyikan percakapan itu."
+},
+"شهر": {
+"ar": "الشين والهاء والراء أصل صحيح يدل على وضوح في الأمر وإضاءة. من ذلك الشهر، وهو في كلام العرب الهلال، ثم سمي كل ثلاثين يوما باسم الهلال، فقيل شهر.",
+"pg": "3/222",
+"ms": "Akar ini menunjukkan jelas dan terang. Antaranya syahr, yang asalnya bermaksud anak bulan, kemudian setiap tiga puluh hari dinamakan dengan nama anak bulan itu, lalu disebut syahr (bulan)."
+},
+"نصب": {
+"ar": "النون والصاد والباء أصل صحيح يدل على إقامة شيء وإهداف في استواء. يقال: نصبت الرمح وغيره أنصبه نصبا.",
+"pg": "5/434",
+"ms": "Akar ini menunjukkan mendirikan sesuatu dan menegakkannya dengan lurus. Nasabtu ar-rumh bermaksud aku memacakkan tombak."
+},
+"وضع": {
+"ar": "الواو والضاد والعين: أصل واحد يدل على الخفض [للشيء] وحطه. ووضعته بالأرض وضعا، ووضعت المرأة ولدها.",
+"pg": "6/117",
+"ms": "Akar ini ada satu makna asal, iaitu merendahkan dan menurunkan sesuatu. Wada'tuhu bil-ard bermaksud aku meletakkannya di tanah. Wada'at al-mar'ah waladaha bermaksud perempuan itu melahirkan anaknya."
+},
+"عدد": {
+"ar": "العين والدال أصل صحيح واحد لا يخلو من العد الذي هو الإحصاء. ومن الإعداد الذي هو تهيئة الشيء.",
+"pg": "4/29",
+"ms": "Akar ini ada satu makna asal yang berkaitan 'add (membilang). Daripadanya i'dad, iaitu menyediakan sesuatu."
+},
+"بلو": {
+"ar": "الباء واللام والواو والياء، أصلان: أحدهما إخلاق الشيء، والثاني نوع من الاختبار",
+"pg": "1/292",
+"ms": "Akar ini ada dua makna asal: yang pertama menjadikan sesuatu usang, dan yang kedua sejenis ujian."
+},
+"حلل": {
+"ar": "الحاء واللام له فروع كثيرة ومسائل، وأصلها كلها عندي فتح الشيء، لا يشذ عنه شيء.",
+"pg": "2/20",
+"ms": "Akar ini banyak cabang dan persoalannya. Menurut Ibn Faris, semuanya kembali kepada satu makna asal, iaitu membuka sesuatu."
+},
+"مرر": {
+"ar": "الميم والراء أصلان صحيحان، يدل أحدهما على مضي شيء، والآخر على خلاف الحلاوة والطيب.",
+"pg": "5/270",
+"ms": "Akar ini ada dua makna asal: yang pertama berlalunya sesuatu, dan yang kedua lawan manis dan sedap (pahit)."
+},
+"قصص": {
+"ar": "القاف والصاد أصل صحيح يدل على تتبع الشيء. من ذلك قولهم: اقتصصت الأثر، إذا تتبعته.",
+"pg": "5/11",
+"ms": "Akar ini menunjukkan mengikuti jejak sesuatu. Antaranya iqtasastu al-athar, iaitu aku mengikuti jejak itu."
+},
+"قسم": {
+"ar": "القاف والسين والميم أصلان صحيحان، يدل أحدهما على جمال وحسن والآخر على تجزئة شيء.",
+"pg": "5/86",
+"ms": "Akar ini ada dua makna asal: yang pertama cantik dan elok, dan yang kedua membahagikan sesuatu."
+},
+"حزب": {
+"ar": "الحاء والزاء والباء أصل واحد، وهو تجمع الشيء. فمن ذلك الحزب الجماعة من الناس.",
+"pg": "2/55",
+"ms": "Akar ini ada satu makna asal, iaitu berhimpunnya sesuatu. Antaranya hizb, iaitu sekumpulan manusia."
+},
+"نشأ": {
+"ar": "النون والشين والهمزة أصل صحيح يدل على ارتفاع في شيء وسمو. ونشأ السحاب: ارتفع.",
+"pg": "5/428",
+"ms": "Akar ini menunjukkan naik dan tinggi pada sesuatu. Nasya'a as-sahab bermaksud awan itu naik."
+},
+"حمم": {
+"ar": "الحاء والميم فيه تفاوت ; لأنه متشعب الأبواب جدا. فأحد أصوله اسوداد، والآخر الحرارة، والثالث الدنو والحضور، والرابع جنس من الصوت، والخامس القصد.",
+"pg": "2/23",
+"ms": "Akar ini sangat banyak cabangnya. Antara makna asalnya ialah hitam, panas, dekat dan hadir, sejenis bunyi, dan menuju."
+},
+"سبق": {
+"ar": "السين والباء والقاف أصل واحد صحيح يدل على التقديم. يقال سبق يسبق سبقا.",
+"pg": "3/129",
+"ms": "Akar ini ada satu makna asal, iaitu mendahulukan. Sabaqa yasbiqu bermaksud mendahului."
+},
+"شجر": {
+"ar": "الشين والجيم والراء أصلان متداخلان، يقرب بعضهما من بعض، ولا يخلو معناهما من تداخل الشيء بعضه في بعض، ومن علو في شيء وارتفاع.",
+"pg": "3/246",
+"ms": "Akar ini ada dua makna asal yang saling berkait. Kedua-duanya tidak lepas daripada makna sesuatu yang bercampur antara satu sama lain, dan sesuatu yang tinggi."
+},
+"ضرر": {
+"ar": "الضاد والراء ثلاثة أصول: الأول خلاف النفع، والثاني: اجتماع الشيء، والثالث القوة.",
+"pg": "3/360",
+"ms": "Akar ini ada tiga makna asal: lawan manfaat (mudarat), berhimpunnya sesuatu, dan kekuatan."
+},
+"طير": {
+"ar": "الطاء والياء والراء أصل واحد يدل على خفة الشيء في الهواء. ثم يستعار ذلك في غيره وفي كل سرعة.",
+"pg": "3/435",
+"ms": "Akar ini ada satu makna asal, iaitu ringannya sesuatu di udara. Kemudian ia dipinjam untuk perkara lain dan untuk setiap yang laju."
+},
+"نفخ": {
+"ar": "النون والفاء والخاء: أصل صحيح يدل على انتفاخ وعلو. منه انتفخ الشيء انتفاخا.",
+"pg": "5/458",
+"ms": "Akar ini menunjukkan mengembung dan meninggi. Antaranya intafakha asy-syai', iaitu sesuatu itu mengembung."
+},
+"فوز": {
+"ar": "الفاء والواو والزاء كلمتان متضادتان. فالأولى النجاة والأخرى الهلكة. فالأولى قولهم: فاز يفوز، إذا نجا، وهو فائز.",
+"pg": "4/459",
+"ms": "Akar ini ada dua perkataan yang berlawanan: selamat dan binasa. Yang pertama ialah faza yafuzu, iaitu dia selamat, maka dia fa'iz."
+},
+"فقه": {
+"ar": "الفاء والقاف والهاء أصل واحد صحيح، يدل على إدراك الشيء والعلم به. تقول: فقهت الحديث أفقهه.",
+"pg": "4/442",
+"ms": "Akar ini ada satu makna asal, iaitu mencapai sesuatu dan mengetahuinya. Faqihtu al-hadith bermaksud aku memahami percakapan itu."
+},
+"عجل": {
+"ar": "العين والجيم واللام أصلان صحيحان، يدل أحدهما على الإسراع، والآخر على بعض الحيوان.",
+"pg": "4/237",
+"ms": "Akar ini ada dua makna asal: yang pertama bersegera, dan yang kedua sejenis haiwan (anak lembu)."
+},
+"ريب": {
+"ar": "الراء والياء والباء أصيل يدل على شك، أو شك وخوف، فالريب: الشك.",
+"pg": "2/463",
+"ms": "Akar ini menunjukkan ragu, atau ragu bercampur takut. Raib ialah keraguan."
+},
+"سرر": {
+"ar": "السين والراء يجمع فروعه إخفاء الشيء. وما كان من خالصه ومستقره. لا يخرج شيء منه عن هذا.",
+"pg": "3/67",
+"ms": "Semua cabang akar ini dihimpunkan oleh makna menyembunyikan sesuatu, dan juga bahagian sesuatu yang paling murni dan tempat tetapnya. Tiada yang terkeluar daripada makna ini."
+},
+"دبب": {
+"ar": "الدال والباء أصل واحد صحيح منقاس، وهو حركة على الأرض أخف من المشي. تقول: دب دبيبا.",
+"pg": "2/263",
+"ms": "Akar ini ada satu makna asal yang tetap, iaitu bergerak di atas bumi dengan lebih perlahan daripada berjalan. Dabba dabiban bermaksud merangkak atau melata."
+},
+"رأس": {
+"ar": "الراء والهمزة والسين أصل يدل على تجمع وارتفاع. فالرأس رأس الإنسان وغيره.",
+"pg": "2/471",
+"ms": "Akar ini menunjukkan berhimpun dan tinggi. Ra's ialah kepala manusia dan selainnya."
+},
+"درج": {
+"ar": "الدال والراء والجيم أصل واحد يدل على مضي الشيء والمضي في الشيء. من ذلك قولهم درج الشيء، إذا مضى لسبيله.",
+"pg": "2/275",
+"ms": "Akar ini ada satu makna asal, iaitu berlalunya sesuatu dan berjalan di dalam sesuatu. Daraja asy-syai' bermaksud sesuatu itu berlalu mengikut jalannya."
+},
+"مسك": {
+"ar": "الميم والسين والكاف أصل واحد صحيح يدل على حبس الشيء أو تحبسه. والبخيل ممسك.",
+"pg": "5/320",
+"ms": "Akar ini ada satu makna asal, iaitu menahan sesuatu. Orang bakhil disebut mumsik (yang menahan)."
+},
+"خفي": {
+"ar": "الخاء والفاء والياء أصلان متباينان متضادان. فالأول الستر، والثاني الإظهار.",
+"pg": "2/202",
+"ms": "Akar ini ada dua makna asal yang berlawanan: yang pertama menutup, dan yang kedua menzahirkan."
+},
+"لدن": {
+"ar": "اللام والدال والنون كلمة واحدة. يقال للين من القضبان لدن. ولدن بمعنى لدى، أي عند.",
+"pg": "5/243",
+"ms": "Akar ini satu perkataan sahaja. Ranting yang lembut disebut ladn. Ladun bermaksud sama dengan lada, iaitu di sisi."
+},
+"نكر": {
+"ar": "النون والكاف والراء أصل صحيح يدل على خلاف المعرفة التي يسكن إليها القلب.",
+"pg": "5/476",
+"ms": "Akar ini menunjukkan lawan pengetahuan yang menenangkan hati (sesuatu yang asing dan tidak dikenali)."
+},
+"دبر": {
+"ar": "الدال والباء والراء. أصل هذا الباب أن جله في قياس واحد، وهو آخر الشيء وخلفه خلاف قبله.",
+"pg": "2/324",
+"ms": "Kebanyakan cabang akar ini kembali kepada satu makna, iaitu hujung sesuatu dan belakangnya, lawan bahagian hadapannya."
+},
+"حول": {
+"ar": "الحاء والواو واللام أصل واحد، وهو تحرك في دور.",
+"pg": "2/121",
+"ms": "Akar ini ada satu makna asal, iaitu bergerak dalam pusingan."
+},
+"ثمر": {
+"ar": "الثاء والميم والراء أصل واحد، وهو شيء يتولد عن شيء متجمعا، ثم يحمل عليه غيره استعارة.",
+"pg": "1/388",
+"ms": "Akar ini ada satu makna asal, iaitu sesuatu yang lahir daripada sesuatu dalam keadaan berhimpun. Kemudian makna lain dikiaskan kepadanya."
+},
+"غرق": {
+"ar": "الغين والراء والقاف أصل واحد صحيح يدل على انتهاء في شيء يبلغ أقصاه. من ذلك الغرق في الماء.",
+"pg": "4/418",
+"ms": "Akar ini menunjukkan sampai ke hujung sesuatu sehingga ke tahap paling jauh. Antaranya gharaq (tenggelam) di dalam air."
+},
+"حوط": {
+"ar": "الحاء والواو والطاء كلمة واحدة، وهو الشيء يطيف بالشيء. فالحوط من حاطه حوطا.",
+"pg": "2/120",
+"ms": "Akar ini satu perkataan sahaja, iaitu sesuatu yang mengelilingi sesuatu yang lain."
+},
+"ودد": {
+"ar": "الواو والدال: كلمة تدل على محبة. وددته: أحببته. ووددت أن ذاك كان، إذا تمنيته",
+"pg": "6/75",
+"ms": "Akar ini menunjukkan cinta. Wadidtuhu bermaksud aku mencintainya. Wadidtu anna dzaka kana bermaksud aku berharap perkara itu berlaku."
+},
+"هوي": {
+"ar": "الهاء والواو والياء: أصل صحيح يدل على خلو وسقوط. أصله الهواء بين الأرض والسماء، سمي لخلوه.",
+"pg": "6/15",
+"ms": "Akar ini menunjukkan kosong dan jatuh. Asalnya hawa', iaitu udara antara bumi dan langit, dinamakan begitu kerana kosongnya."
+},
+"بطن": {
+"ar": "الباء والطاء والنون أصل واحد لا يكاد يخلف، وهو إنسي الشيء والمقبل منه.",
+"pg": "1/259",
+"ms": "Akar ini ada satu makna asal yang hampir tidak berubah, iaitu bahagian dalam sesuatu dan sisi hadapannya."
+},
+"كره": {
+"ar": "الكاف والراء والهاء أصل صحيح واحد، يدل على خلاف الرضا والمحبة. يقال: كرهت الشيء أكرهه كرها.",
+"pg": "5/172",
+"ms": "Akar ini ada satu makna asal, iaitu lawan reda dan suka. Karihtu asy-syai' bermaksud aku membenci sesuatu."
+},
+"فكر": {
+"ar": "الفاء والكاف والراء تردد القلب في الشيء. يقال تفكر إذا ردد قلبه معتبرا.",
+"pg": "4/446",
+"ms": "Akar ini bermaksud hati berulang-alik memikirkan sesuatu. Tafakkara bermaksud dia mengulang-ulang fikirannya untuk mengambil iktibar."
+},
+"ترب": {
+"ar": "التاء والراء والباء أصلان: أحدهما التراب وما يشتق منه، والآخر تساوي الشيئين.",
+"pg": "1/346",
+"ms": "Akar ini ada dua makna asal: yang pertama tanah dan perkataan yang diterbitkan daripadanya, dan yang kedua dua benda yang sama."
+},
+"فحش": {
+"ar": "الفاء والحاء والشين كلمة تدل على قبح في شيء وشناعة. من ذلك الفحش والفحشاء والفاحشة.",
+"pg": "4/478",
+"ms": "Akar ini menunjukkan sesuatu yang buruk dan keji. Antaranya fuhsy, fahsya' dan fahisyah."
+},
+"فصل": {
+"ar": "الفاء والصاد واللام كلمة صحيحة تدل على تمييز الشيء من الشيء وإبانته عنه.",
+"pg": "4/505",
+"ms": "Akar ini menunjukkan memisahkan sesuatu daripada sesuatu dan menjelaskannya."
+},
+"دري": {
+"ar": "يقال: دريت الشيء، والله تعالى أدرانيه.",
+"pg": "2/272",
+"ms": "Disebut daraitu asy-syai' (aku mengetahuinya), dan Allah Ta'ala adranihi (memberitahukannya kepadaku)."
+},
+"نبت": {
+"ar": "النون والباء والتاء أصل واحد يدل على نماء في مزروع، ثم يستعار. فالنبت معروف، يقال نبت.",
+"pg": "5/378",
+"ms": "Akar ini ada satu makna asal, iaitu tumbuhnya tanaman. Kemudian ia dipinjam untuk makna lain. Nabt (tumbuhan) sudah diketahui umum."
 }
 },
 "lemmas": {
@@ -3529,6 +3964,576 @@
 "pg": "150",
 "r": "بوب",
 "ms": "Bab digunakan untuk pintu masuk sesuatu. Asalnya pintu masuk tempat, seperti pintu kota, rumah dan bilik."
+},
+"L150e490": {
+"ar": "الغفلة: سهو يعتري الإنسان من قلة التحفظ والتيقظ، يقال: غفل فهو غافل",
+"pg": "609",
+"r": "غفل",
+"ms": "Ghaflah ialah kelalaian yang menimpa manusia kerana kurang berjaga-jaga dan kurang sedar. Disebut ghafala, maka dia ghafil (orang yang lalai)."
+},
+"Lfd53e6d": {
+"ar": "لا تقدموا بين يدي الله ورسوله [الحجرات/ 1] ، قيل: معناه لا تتقدموه. وتحقيقه: لا تسبقوه بالقول والحكم بل افعلوا ما يرسمه لكم",
+"pg": "661",
+"r": "قدم",
+"ms": "\"Janganlah kamu mendahului Allah dan Rasul-Nya\" bermaksud jangan mendahului-Nya. Hakikatnya: jangan mendahului-Nya dengan kata-kata dan keputusan, tetapi lakukanlah apa yang ditetapkan untuk kamu."
+},
+"L7554e73": {
+"ar": "والفلاح: الظفر وإدراك بغية، وذلك ضربان: دنيوي وأخروي … وفلاح أخروي، وذلك أربعة أشياء: بقاء بلا فناء، وغنى بلا فقر، وعز بلا ذل، وعلم بلا جهل.",
+"pg": "644",
+"r": "فلح",
+"ms": "Falah ialah berjaya dan mencapai apa yang dihajati. Ia dua jenis: di dunia dan di akhirat. Kejayaan akhirat ada empat: kekal tanpa binasa, kaya tanpa miskin, mulia tanpa hina, dan berilmu tanpa jahil."
+},
+"L9e109fe": {
+"ar": "والجهاد والمجاهدة: استفراغ الوسع في مدافعة العدو، والجهاد ثلاثة أضرب: - مجاهدة العدو الظاهر. - ومجاهدة الشيطان. - ومجاهدة النفس.",
+"pg": "208",
+"r": "جهد",
+"ms": "Jihad dan mujahadah ialah mengerahkan seluruh kemampuan untuk menolak musuh. Jihad ada tiga jenis: melawan musuh yang nyata, melawan syaitan, dan melawan nafsu."
+},
+"Lb26cab9": {
+"ar": "القمر: قمر السماء. يقال عند الامتلاء وذلك بعد الثالثة، قيل: وسمي بذلك لأنه يقمر ضوء الكواكب ويفوز به.",
+"pg": "684",
+"r": "قمر",
+"ms": "Qamar ialah bulan di langit. Ia disebut begitu apabila sudah penuh, iaitu selepas malam ketiga. Ada pendapat ia dinamakan begitu kerana cahayanya mengatasi cahaya bintang-bintang."
+},
+"L306e41f": {
+"ar": "الباطل: نقيض الحق، وهو ما لا ثبات له عند الفحص عنه",
+"pg": "129",
+"r": "بطل",
+"ms": "Batil ialah lawan haq (kebenaran), iaitu sesuatu yang tidak kukuh apabila diperiksa."
+},
+"L5be4e91": {
+"ar": "الجحمة: شدة تأجج النار، ومنه: الجحيم",
+"pg": "187",
+"r": "جحم",
+"ms": "Jahmah ialah nyalaan api yang sangat marak. Daripadanya datang perkataan Jahim (neraka)."
+},
+"Led0f4ee": {
+"ar": "القرب والبعد يتقابلان. … ويستعمل ذلك في المكان، وفي الزمان، وفي النسبة، وفي الحظوة، والرعاية، والقدرة.",
+"pg": "663",
+"r": "قرب",
+"ms": "Dekat dan jauh adalah berlawanan. Dekat digunakan untuk tempat, masa, hubungan keluarga, kedudukan di sisi seseorang, penjagaan dan kuasa."
+},
+"Lbd8f800": {
+"ar": "القرب والبعد يتقابلان. … ويستعمل ذلك في المكان، وفي الزمان، وفي النسبة، وفي الحظوة، والرعاية، والقدرة.",
+"pg": "663",
+"r": "قرب",
+"ms": "Dekat dan jauh adalah berlawanan. Dekat digunakan untuk tempat, masa, hubungan keluarga, kedudukan di sisi seseorang, penjagaan dan kuasa."
+},
+"Lc63dad5": {
+"ar": "الزينة الحقيقية: ما لا يشين الإنسان في شيء من أحواله لا في الدنيا، ولا في الآخرة … والزينة بالقول المجمل ثلاث: زينة نفسية كالعلم، والاعتقادات الحسنة، وزينة بدنية، كالقوة وطول القامة، وزينة خارجية كالمال والجاه.",
+"pg": "388",
+"r": "زين",
+"ms": "Perhiasan yang sebenar ialah apa yang tidak mengaibkan manusia dalam apa jua keadaannya, di dunia mahupun di akhirat. Secara ringkas perhiasan ada tiga: perhiasan jiwa seperti ilmu dan akidah yang baik, perhiasan tubuh seperti kekuatan dan tinggi badan, dan perhiasan luaran seperti harta dan pangkat."
+},
+"L0e88387": {
+"ar": "الزينة الحقيقية: ما لا يشين الإنسان في شيء من أحواله لا في الدنيا، ولا في الآخرة … والزينة بالقول المجمل ثلاث: زينة نفسية كالعلم، والاعتقادات الحسنة، وزينة بدنية، كالقوة وطول القامة، وزينة خارجية كالمال والجاه.",
+"pg": "388",
+"r": "زين",
+"ms": "Perhiasan yang sebenar ialah apa yang tidak mengaibkan manusia dalam apa jua keadaannya, di dunia mahupun di akhirat. Secara ringkas perhiasan ada tiga: perhiasan jiwa seperti ilmu dan akidah yang baik, perhiasan tubuh seperti kekuatan dan tinggi badan, dan perhiasan luaran seperti harta dan pangkat."
+},
+"L1d725b2": {
+"ar": "يقال: مرء، ومرأة، وامرؤ، وامرأة.",
+"pg": "766",
+"r": "مرأ",
+"ms": "Disebut mar', mar'ah, imru' dan imra'ah (seorang lelaki, seorang perempuan)."
+},
+"L9bd5f78": {
+"ar": "الكيد: ضرب من الاحتيال، وقد يكون مذموما وممدوحا، وإن كان يستعمل في المذموم أكثر",
+"pg": "728",
+"r": "كيد",
+"ms": "Kaid ialah sejenis helah. Ia boleh jadi tercela dan boleh jadi terpuji, walaupun lebih banyak digunakan untuk yang tercela."
+},
+"Lc1767e2": {
+"ar": "وشعرت: أصبت الشعر، ومنه استعير: شعرت كذا، أي علمت علما في الدقة كإصابة الشعر",
+"pg": "456",
+"r": "شعر",
+"ms": "Sya'artu asalnya bermaksud aku terkena rambut. Daripadanya dipinjam makna sya'artu bi kadza, iaitu aku mengetahuinya dengan pengetahuan yang halus, sehalus mengenai sehelai rambut."
+},
+"L7d592bf": {
+"ar": "الخلاء: المكان الذي لا ساتر فيه من بناء ومساكن وغيرهما، والخلو يستعمل في الزمان والمكان، لكن لما تصور في الزمان المضي فسر أهل اللغة: خلا الزمان، بقولهم: مضى الزمان وذهب",
+"pg": "297",
+"r": "خلو",
+"ms": "Khala' ialah tempat yang tiada penutup, seperti bangunan, rumah dan sebagainya. Khuluw digunakan untuk masa dan tempat. Kerana masa difahami sebagai berlalu, ahli bahasa mentafsirkan \"khala az-zaman\" sebagai masa telah berlalu dan pergi."
+},
+"La8511e9": {
+"ar": "والميثاق: عقد مؤكد بيمين وعهد",
+"pg": "853",
+"r": "وثق",
+"ms": "Mithaq ialah ikatan yang dikuatkan dengan sumpah dan janji."
+},
+"La6de9c1": {
+"ar": "آدم أبو البشر، قيل: سمي بذلك لكون جسده من أديم الأرض، وقيل: لسمرة في لونه.",
+"pg": "70",
+"r": "أدم",
+"ms": "Adam ialah bapa manusia. Ada pendapat dia dinamakan begitu kerana jasadnya daripada permukaan bumi (adim al-ard). Ada pula yang berkata kerana warna kulitnya sawo matang."
+},
+"L16f0528": {
+"ar": "وسمي الإثم المائل بالإنسان عن الحق جناحا ثم سمي كل إثم جناحا",
+"pg": "207",
+"r": "جنح",
+"ms": "Dosa yang menyebabkan manusia condong daripada kebenaran dinamakan junah. Kemudian setiap dosa dinamakan junah."
+},
+"L5ad7fd2": {
+"ar": "اللسان: الجارحة وقوتها … ويقال: لكل قوم لسان ولسن بكسر اللام، أي: لغة.",
+"pg": "740",
+"r": "لسن",
+"ms": "Lisan ialah anggota lidah dan kemampuannya (bertutur). Disebut juga bahawa setiap kaum ada lisan dan lisn (dengan baris bawah pada lam), iaitu bahasa."
+},
+"Lbd788ea": {
+"ar": "الجدال: المفاوضة على سبيل المنازعة والمغالبة، وأصله من: جدلت الحبل، أي: أحكمت فتله",
+"pg": "189",
+"r": "جدل",
+"ms": "Jidal ialah berbincang untuk bertikai dan mahu mengalahkan pihak lain. Asalnya daripada jadaltu al-habl, iaitu aku memintal tali dengan kukuh."
+},
+"L4c3547b": {
+"ar": "ووضع «كاد» لمقاربة الفعل",
+"pg": "729",
+"r": "كود",
+"ms": "Kada digunakan untuk menunjukkan perbuatan itu hampir berlaku."
+},
+"L8667216": {
+"ar": "الطعم: تناول الغذاء، ويسمى ما يتناول منه طعم وطعام.",
+"pg": "519",
+"r": "طعم",
+"ms": "Ta'm ialah mengambil makanan. Apa yang diambil daripadanya dinamakan ta'm dan ta'am (makanan)."
+},
+"Lc97694d": {
+"ar": "(وراء) إذا قيل: وراء زيد كذا، فإنه يقال لمن خلفه. … ويقال لما كان قدامه نحو: وكان وراءهم ملك [الكهف/ 79]",
+"pg": "866",
+"r": "وري",
+"ms": "Wara' digunakan untuk sesuatu yang berada di belakang seseorang. Ia juga digunakan untuk sesuatu yang berada di hadapannya, seperti \"dan di hadapan mereka ada seorang raja\"."
+},
+"L96b78b2": {
+"ar": "الأنثى: خلاف الذكر، ويقالان في الأصل اعتبارا بالفرجين",
+"pg": "93",
+"r": "أنث",
+"ms": "Untha ialah lawan zakar (lelaki). Asalnya kedua-dua perkataan ini digunakan berdasarkan jenis kemaluan."
+},
+"L25aeb4c": {
+"ar": "وفى بعهده يفي وفاء، وأوفى: إذا تمم العهد ولم ينقض حفظه … وتوفية الشيء: بذله وافيا، واستيفاؤه: تناوله وافيا. … وقد عبر عن الموت والنوم بالتوفي",
+"pg": "878",
+"r": "وفي",
+"ms": "Wafa bi 'ahdihi dan aufa bermaksud menyempurnakan janji dan tidak merosakkannya. Tawfiyah ialah memberi sesuatu dengan sempurna, dan istifa' ialah mengambilnya dengan sempurna. Kematian dan tidur juga diungkapkan dengan tawaffi."
+},
+"L2a2f3e8": {
+"ar": "وفى بعهده يفي وفاء، وأوفى: إذا تمم العهد ولم ينقض حفظه … وتوفية الشيء: بذله وافيا، واستيفاؤه: تناوله وافيا. … وقد عبر عن الموت والنوم بالتوفي",
+"pg": "878",
+"r": "وفي",
+"ms": "Wafa bi 'ahdihi dan aufa bermaksud menyempurnakan janji dan tidak merosakkannya. Tawfiyah ialah memberi sesuatu dengan sempurna, dan istifa' ialah mengambilnya dengan sempurna. Kematian dan tidur juga diungkapkan dengan tawaffi."
+},
+"L6a76d39": {
+"ar": "وفى بعهده يفي وفاء، وأوفى: إذا تمم العهد ولم ينقض حفظه … وتوفية الشيء: بذله وافيا، واستيفاؤه: تناوله وافيا. … وقد عبر عن الموت والنوم بالتوفي",
+"pg": "878",
+"r": "وفي",
+"ms": "Wafa bi 'ahdihi dan aufa bermaksud menyempurnakan janji dan tidak merosakkannya. Tawfiyah ialah memberi sesuatu dengan sempurna, dan istifa' ialah mengambilnya dengan sempurna. Kematian dan tidur juga diungkapkan dengan tawaffi."
+},
+"L0102422": {
+"ar": "والطائفة من الناس: جماعة منهم، ومن الشيء: القطعة منه",
+"pg": "531",
+"r": "طوف",
+"ms": "Ta'ifah daripada manusia ialah sekumpulan daripada mereka. Ta'ifah daripada sesuatu ialah sebahagian daripadanya."
+},
+"L2a20fdc": {
+"ar": "أصل السبع العدد",
+"pg": "394",
+"r": "سبع",
+"ms": "Asal sab' ialah bilangan (tujuh)."
+},
+"Lc2ecc85": {
+"ar": "الإبدال والتبديل والتبدل والاستبدال: جعل شيء مكان آخر … والتبديل قد يقال للتغيير مطلقا وإن لم يأت ببدله",
+"pg": "111",
+"r": "بدل",
+"ms": "Ibdal, tabdil, tabaddul dan istibdal bermaksud meletakkan sesuatu di tempat sesuatu yang lain. Tabdil juga digunakan untuk perubahan secara umum, walaupun tidak didatangkan gantinya."
+},
+"L80e6eb0": {
+"ar": "اليتم: انقطاع الصبي عن أبيه قبل بلوغه، وفي سائر الحيوانات من قبل أمه.",
+"pg": "889",
+"r": "يتم",
+"ms": "Yutm ialah anak kecil terputus daripada bapanya sebelum dia baligh. Pada haiwan lain, ia kerana kehilangan ibunya."
+},
+"Lbb5f01c": {
+"ar": "والمسكين قيل: هو الذي لا شيء له، وهو أبلغ من الفقير",
+"pg": "417",
+"r": "سكن",
+"ms": "Ada pendapat bahawa miskin ialah orang yang tidak memiliki apa-apa, dan keadaannya lebih teruk daripada faqir."
+},
+"L9b9dd5f": {
+"ar": "اللعن: الطرد والإبعاد على سبيل السخط، وذلك من الله تعالى في الآخرة عقوبة، وفي الدنيا انقطاع من قبول رحمته وتوفيقه، ومن الإنسان دعاء على غيره.",
+"pg": "741",
+"r": "لعن",
+"ms": "La'n ialah mengusir dan menjauhkan kerana murka. Daripada Allah, di akhirat ia ialah hukuman, dan di dunia ia ialah terputus daripada menerima rahmat dan taufiq-Nya. Daripada manusia, ia ialah doa keburukan ke atas orang lain."
+},
+"Ldebd229": {
+"ar": "الفلك: السفينة، ويستعمل ذلك للواحد والجمع",
+"pg": "645",
+"r": "فلك",
+"ms": "Fulk ialah kapal. Perkataan ini digunakan untuk sebuah kapal dan juga untuk banyak kapal."
+},
+"L7ab8468": {
+"ar": "والقرن: القوم المقترنون في زمن واحد، وجمعه قرون.",
+"pg": "667",
+"r": "قرن",
+"ms": "Qarn ialah kaum yang hidup bersama dalam satu zaman (generasi). Jamaknya qurun."
+},
+"Ld6af109": {
+"ar": "الرفع يقال تارة في الأجسام الموضوعة إذا أعليتها عن مقرها … وتارة في البناء إذا طولته",
+"pg": "360",
+"r": "رفع",
+"ms": "Raf' kadang-kadang digunakan untuk benda yang terletak apabila engkau meninggikannya daripada tempatnya, dan kadang-kadang untuk bangunan apabila engkau meninggikannya."
+},
+"L721e10d": {
+"ar": "والرجاء ظن يقتضي حصول ما فيه مسرة",
+"pg": "346",
+"r": "رجو",
+"ms": "Raja' ialah sangkaan yang membawa kepada berlakunya sesuatu yang menggembirakan (harapan)."
+},
+"L376b02c": {
+"ar": "الهبة: أن تجعل ملكك لغيرك بغير عوض.",
+"pg": "884",
+"r": "وهب",
+"ms": "Hibah ialah menjadikan milikmu milik orang lain tanpa sebarang balasan."
+},
+"L557a7a5": {
+"ar": "المكر: صرف الغير عما يقصده بحيلة، وذلك ضربان: مكر محمود، وذلك أن يتحرى بذلك فعل جميل … ومذموم، وهو أن يتحرى به فعل قبيح",
+"pg": "772",
+"r": "مكر",
+"ms": "Makr ialah memalingkan orang lain daripada tujuannya dengan helah. Ia dua jenis: yang terpuji, iaitu apabila tujuannya perbuatan yang baik, dan yang tercela, iaitu apabila tujuannya perbuatan yang buruk."
+},
+"Le027583": {
+"ar": "المكر: صرف الغير عما يقصده بحيلة، وذلك ضربان: مكر محمود، وذلك أن يتحرى بذلك فعل جميل … ومذموم، وهو أن يتحرى به فعل قبيح",
+"pg": "772",
+"r": "مكر",
+"ms": "Makr ialah memalingkan orang lain daripada tujuannya dengan helah. Ia dua jenis: yang terpuji, iaitu apabila tujuannya perbuatan yang baik, dan yang tercela, iaitu apabila tujuannya perbuatan yang buruk."
+},
+"L0130169": {
+"ar": "المأوى مصدر أوى يأوي أويا ومأوى، تقول: أوى إلى كذا: انضم إليه",
+"pg": "103",
+"r": "أوي",
+"ms": "Ma'wa ialah kata terbitan daripada awa ya'wi. Awa ila kadza bermaksud dia bergabung dan berlindung kepadanya (tempat kembali)."
+},
+"Lb350762": {
+"ar": "البر خلاف البحر، وتصور منه التوسع فاشتق منه البر، أي: التوسع في فعل الخير",
+"pg": "114",
+"r": "برر",
+"ms": "Barr ialah lawan laut (darat). Daripadanya digambarkan makna luas, lalu diterbitkan birr, iaitu berluas-luas dalam berbuat kebaikan."
+},
+"L48ab034": {
+"ar": "التسخير: سياقة إلى الغرض المختص قهرا",
+"pg": "402",
+"r": "سخر",
+"ms": "Taskhir ialah menggerakkan sesuatu secara paksa ke arah tujuan yang khusus baginya."
+},
+"L7d951f4": {
+"ar": "الفساد: خروج الشيء عن الاعتدال، قليلا كان الخروج عنه أو كثيرا، ويضاده الصلاح",
+"pg": "636",
+"r": "فسد",
+"ms": "Fasad ialah terkeluarnya sesuatu daripada keadaan seimbang, sama ada sedikit atau banyak. Lawannya salah (baik)."
+},
+"L6e1f61b": {
+"ar": "الهزء: مزح في خفية … والاستهزاء: ارتياد الهزؤ",
+"pg": "841",
+"r": "هزأ",
+"ms": "Huz' ialah bergurau secara sembunyi. Istihza' ialah sengaja mencari bahan ejekan."
+},
+"Lc864686": {
+"ar": "الشراء والبيع يتلازمان، فالمشتري دافع الثمن، وآخذ المثمن، والبائع دافع المثمن، وآخذ الثمن.",
+"pg": "453",
+"r": "شري",
+"ms": "Membeli dan menjual sentiasa berpasangan. Pembeli membayar harga dan mengambil barang. Penjual menyerahkan barang dan mengambil harga."
+},
+"L71d900b": {
+"ar": "العمى يقال في افتقاد البصر والبصيرة",
+"pg": "588",
+"r": "عمي",
+"ms": "'Ama (buta) digunakan untuk hilang penglihatan mata dan hilang pandangan hati."
+},
+"L4ea6f72": {
+"ar": "المشي: الانتقال من مكان إلى مكان بإرادة.",
+"pg": "769",
+"r": "مشي",
+"ms": "Masyi ialah berpindah dari satu tempat ke tempat lain dengan kehendak sendiri."
+},
+"Lde0d694": {
+"ar": "الكتمان: ستر الحديث، يقال: كتمته كتما وكتمانا.",
+"pg": "702",
+"r": "كتم",
+"ms": "Kitman ialah menyembunyikan percakapan."
+},
+"Ld0d4ff1": {
+"ar": "الشهر: مدة مشهورة بإهلال الهلال",
+"pg": "468",
+"r": "شهر",
+"ms": "Syahr ialah tempoh yang diketahui umum dengan munculnya anak bulan."
+},
+"L1be5899": {
+"ar": "والنصيب: الحظ المنصوب. أي: المعين.",
+"pg": "808",
+"r": "نصب",
+"ms": "Nasib ialah bahagian yang ditetapkan, iaitu yang ditentukan."
+},
+"L1b8e03d": {
+"ar": "الوضع أعم من الحط، ومنه: الموضع.",
+"pg": "874",
+"r": "وضع",
+"ms": "Wad' (meletakkan) lebih umum daripada hatt (menurunkan). Daripadanya datang perkataan maudi' (tempat)."
+},
+"L6ea9ec9": {
+"ar": "والإعداد من العد كالإسقاء من السقي، فإذا قيل: أعددت هذا لك، أي: جعلته بحيث تعده وتتناوله بحسب حاجتك إليه.",
+"pg": "550",
+"r": "عدد",
+"ms": "I'dad datang daripada 'add (membilang). Jika disebut \"a'dadtu hadza laka\", maksudnya aku menjadikannya sesuatu yang boleh engkau kira dan ambil mengikut keperluanmu (aku sediakan untukmu)."
+},
+"Lae720ed": {
+"ar": "السعي: المشي السريع، وهو دون العدو، ويستعمل للجد في الأمر، خيرا كان أو شرا",
+"pg": "411",
+"r": "سعي",
+"ms": "Sa'y ialah berjalan dengan cepat, tetapi kurang daripada berlari. Ia juga digunakan untuk bersungguh-sungguh dalam sesuatu urusan, sama ada baik atau buruk."
+},
+"Ld896dd4": {
+"ar": "بلوته: اختبرته كأني أخلقته من كثرة اختباري له",
+"pg": "145",
+"r": "بلو",
+"ms": "Balautuhu bermaksud aku mengujinya, seolah-olah aku menjadikannya usang kerana banyaknya aku mengujinya."
+},
+"L48bc774": {
+"ar": "أصل الحل: حل العقدة … وأحل الله كذا",
+"pg": "251",
+"r": "حلل",
+"ms": "Asal hall ialah membuka ikatan. Daripadanya disebut ahallallahu kadza, iaitu Allah menghalalkan sesuatu."
+},
+"L59ec89e": {
+"ar": "وقولهم: مرة ومرتين، كفعلة وفعلتين، وذلك لجزء من الزمان.",
+"pg": "764",
+"r": "مرر",
+"ms": "Disebut marrah dan marratain (sekali dan dua kali), sama seperti fa'lah dan fa'latain, iaitu untuk satu bahagian daripada masa."
+},
+"L30f067d": {
+"ar": "القص: تتبع الأثر، يقال: قصصت أثره … والقصص: الأخبار المتتبعة",
+"pg": "671",
+"r": "قصص",
+"ms": "Qass ialah mengikuti jejak. Disebut qasastu atharahu (aku mengikuti jejaknya). Qasas ialah berita yang diikuti satu demi satu (kisah)."
+},
+"L623aa98": {
+"ar": "وأقسم: حلف، وأصله من القسامة، وهي أيمان تقسم على أولياء المقتول، ثم صار اسما لكل حلف.",
+"pg": "670",
+"r": "قسم",
+"ms": "Aqsama bermaksud bersumpah. Asalnya daripada qasamah, iaitu sumpah yang dibahagikan kepada wali orang yang dibunuh. Kemudian ia menjadi nama bagi setiap sumpah."
+},
+"L4319ff4": {
+"ar": "الحزب: جماعة فيها غلظ",
+"pg": "231",
+"r": "حزب",
+"ms": "Hizb ialah kumpulan yang ada sifat keras di dalamnya."
+},
+"L413e1c5": {
+"ar": "النشء والنشأة: إحداث الشيء وتربيته.",
+"pg": "807",
+"r": "نشأ",
+"ms": "Nasy' dan nasy'ah ialah mengadakan sesuatu dan memeliharanya sehingga membesar."
+},
+"L4da34b5": {
+"ar": "الحميم: الماء الشديد الحرارة … ولا يسئل حميم حميما [المعارج/ 10] ، فهو القريب المشفق",
+"pg": "254",
+"r": "حمم",
+"ms": "Hamim ialah air yang sangat panas. Dalam ayat \"dan seorang hamim tidak bertanya kepada hamim yang lain\", maksudnya kerabat yang sangat mengambil berat (teman karib)."
+},
+"L695169a": {
+"ar": "أصل السبق: التقدم في السير … ثم يتجوز به في غيره من التقدم",
+"pg": "395",
+"r": "سبق",
+"ms": "Asal sabq ialah mendahului dalam perjalanan. Kemudian ia digunakan secara kiasan untuk bentuk mendahului yang lain."
+},
+"L86feec9": {
+"ar": "الشجر من النبات: ما له ساق",
+"pg": "446",
+"r": "شجر",
+"ms": "Syajar ialah tumbuhan yang mempunyai batang (pokok)."
+},
+"Lce452c8": {
+"ar": "الضر: سوء الحال، إما في نفسه لقلة العلم والفضل والعفة، وإما في بدنه لعدم جارحة ونقص، وإما في حالة ظاهرة من قلة مال وجاه",
+"pg": "503",
+"r": "ضرر",
+"ms": "Durr ialah keadaan yang buruk. Ia boleh berlaku pada jiwa kerana kurang ilmu, kelebihan dan kesucian diri. Ia boleh berlaku pada badan kerana hilang atau cacat anggota. Ia juga boleh berlaku pada keadaan luaran kerana kurang harta dan pangkat."
+},
+"Lce991f1": {
+"ar": "الضر: سوء الحال، إما في نفسه لقلة العلم والفضل والعفة، وإما في بدنه لعدم جارحة ونقص، وإما في حالة ظاهرة من قلة مال وجاه",
+"pg": "503",
+"r": "ضرر",
+"ms": "Durr ialah keadaan yang buruk. Ia boleh berlaku pada jiwa kerana kurang ilmu, kelebihan dan kesucian diri. Ia boleh berlaku pada badan kerana hilang atau cacat anggota. Ia juga boleh berlaku pada keadaan luaran kerana kurang harta dan pangkat."
+},
+"L463d232": {
+"ar": "الطائر: كل ذي جناح يسبح في الهواء، يقال: طار يطير طيرانا، وجمع الطائر: طير",
+"pg": "528",
+"r": "طير",
+"ms": "Ta'ir ialah setiap yang bersayap yang berenang di udara. Disebut tara yatiru tayaranan (terbang). Jamak ta'ir ialah tair (burung-burung)."
+},
+"L58010e3": {
+"ar": "النفخ: نفخ الريح في الشيء.",
+"pg": "816",
+"r": "نفخ",
+"ms": "Nafkh ialah meniupkan angin ke dalam sesuatu."
+},
+"L8349ae9": {
+"ar": "الفوز: الظفر بالخير مع حصول السلامة.",
+"pg": "647",
+"r": "فوز",
+"ms": "Fauz ialah berjaya mendapat kebaikan di samping selamat."
+},
+"Ld48811a": {
+"ar": "الفقه: هو التوصل إلى علم غائب بعلم شاهد، فهو أخص من العلم.",
+"pg": "642",
+"r": "فقه",
+"ms": "Fiqh ialah sampai kepada pengetahuan tentang sesuatu yang tersembunyi melalui pengetahuan tentang sesuatu yang nyata. Oleh itu ia lebih khusus daripada 'ilm."
+},
+"L20ec513": {
+"ar": "العجلة: طلب الشيء وتحريه قبل أوانه، وهو من مقتضى الشهوة، فلذلك صارت مذمومة في عامة القرآن",
+"pg": "548",
+"r": "عجل",
+"ms": "'Ajalah ialah menuntut dan mengejar sesuatu sebelum tiba masanya. Ia lahir daripada dorongan nafsu, sebab itu ia dicela dalam kebanyakan ayat al-Quran."
+},
+"Lac6c2a6": {
+"ar": "فالريب: أن تتوهم بالشيء أمرا ما، فينكشف عما تتوهمه",
+"pg": "368",
+"r": "ريب",
+"ms": "Raib ialah engkau menyangka sesuatu pada sesuatu perkara, kemudian ternyata ia tidak seperti yang engkau sangka."
+},
+"L275bd89": {
+"ar": "الإسرار: خلاف الإعلان … وأسررت إلى فلان حديثا: أفضيت إليه في خفية",
+"pg": "404",
+"r": "سرر",
+"ms": "Israr ialah lawan i'lan (menzahirkan). Asrartu ila fulan hadithan bermaksud aku menyampaikan percakapan kepadanya secara sembunyi."
+},
+"Lae1fc37": {
+"ar": "الدب والدبيب: مشي خفيف، ويستعمل ذلك في الحيوان، وفي الحشرات أكثر",
+"pg": "306",
+"r": "دبب",
+"ms": "Dabb dan dabib ialah berjalan dengan perlahan. Ia digunakan untuk haiwan, dan lebih banyak untuk serangga."
+},
+"L71381af": {
+"ar": "الرأس معروف، وجمعه رؤوس … ويعبر بالرأس عن الرئيس",
+"pg": "372",
+"r": "رأس",
+"ms": "Ra's (kepala) sudah diketahui umum. Jamaknya ru'us. Ra's juga digunakan untuk ketua."
+},
+"L960ada9": {
+"ar": "الدرجة نحو المنزلة، لكن يقال للمنزلة: درجة إذا اعتبرت بالصعود دون الامتداد على البسيطة، كدرجة السطح والسلم، ويعبر بها عن المنزلة الرفيعة",
+"pg": "310",
+"r": "درج",
+"ms": "Darajah hampir sama dengan manzilah (kedudukan), tetapi kedudukan disebut darajah apabila dilihat dari sudut naik ke atas, bukan memanjang di permukaan, seperti anak tangga ke bumbung. Ia digunakan untuk kedudukan yang tinggi."
+},
+"L1962d6e": {
+"ar": "إمساك الشيء: التعلق به وحفظه.",
+"pg": "768",
+"r": "مسك",
+"ms": "Imsak sesuatu ialah berpegang kepadanya dan memeliharanya."
+},
+"Ld41099e": {
+"ar": "والخفاء: ما يستر به كالغطاء، وخفيته: أزلت خفاه، وذلك إذا أظهرته ، وأخفيته: أوليته خفاء، وذلك إذا سترته",
+"pg": "289",
+"r": "خفي",
+"ms": "Khafa' ialah sesuatu yang digunakan untuk menutup, seperti tudung. Khafaituhu bermaksud aku membuang tutupnya, iaitu aku menzahirkannya. Akhfaituhu bermaksud aku memberinya tutup, iaitu aku menyembunyikannya."
+},
+"Lf50adea": {
+"ar": "لدن أخص من «عند» ، لأنه يدل على ابتداء نهاية … قال بعضهم: لدن أبلغ من عند وأخص",
+"pg": "739",
+"r": "لدن",
+"ms": "Ladun lebih khusus daripada 'inda (di sisi), kerana ia menunjukkan permulaan sesuatu tempoh. Sebahagian ulama berkata ladun lebih kuat dan lebih khusus daripada 'inda."
+},
+"L6d81001": {
+"ar": "الإنكار: ضد العرفان. يقال: أنكرت كذا، ونكرت، وأصله أن يرد على القلب ما لا يتصوره",
+"pg": "823",
+"r": "نكر",
+"ms": "Inkar ialah lawan 'irfan (mengenali). Disebut ankartu kadza dan nakirtu. Asalnya ialah datang kepada hati sesuatu yang tidak dapat dibayangkannya."
+},
+"L276275e": {
+"ar": "دبر الشيء: خلاف القبل",
+"pg": "306",
+"r": "دبر",
+"ms": "Dubur sesuatu ialah lawan qubul (bahagian hadapan), iaitu bahagian belakangnya."
+},
+"L4c0afec": {
+"ar": "أصل الحول تغير الشيء وانفصاله عن غيره",
+"pg": "266",
+"r": "حول",
+"ms": "Asal haul ialah berubahnya sesuatu dan terpisahnya ia daripada yang lain."
+},
+"L81f016a": {
+"ar": "الثمر اسم لكل ما يتطعم من أحمال الشجر، الواحدة ثمرة",
+"pg": "176",
+"r": "ثمر",
+"ms": "Thamar ialah nama bagi setiap hasil pokok yang boleh dimakan. Satu biji disebut thamarah."
+},
+"L3213377": {
+"ar": "الغرق: الرسوب في الماء وفي البلاء",
+"pg": "605",
+"r": "غرق",
+"ms": "Gharaq ialah tenggelam di dalam air, dan juga tenggelam dalam bencana."
+},
+"L3291333": {
+"ar": "والإحاطة تقال على وجهين: أحدهما: في الأجسام نحو: أحطت بمكان كذا، أو تستعمل في الحفظ",
+"pg": "265",
+"r": "حوط",
+"ms": "Ihatah digunakan dalam dua cara. Yang pertama untuk benda, seperti \"aku mengelilingi sesuatu tempat\". Ia juga digunakan untuk makna memelihara."
+},
+"L40bec49": {
+"ar": "الود: محبة الشيء، وتمني كونه، ويستعمل في كل واحد من المعنيين",
+"pg": "860",
+"r": "ودد",
+"ms": "Wudd ialah mencintai sesuatu dan berharap ia berlaku. Ia digunakan untuk setiap satu daripada dua makna ini."
+},
+"L84178b7": {
+"ar": "الهوى: ميل النفس إلى الشهوة. … وقيل: سمي بذلك لأنه يهوي بصاحبه في الدنيا إلى كل داهية، وفي الآخرة إلى الهاوية",
+"pg": "849",
+"r": "هوي",
+"ms": "Hawa ialah kecenderungan jiwa kepada syahwat. Ada pendapat ia dinamakan begitu kerana ia menjatuhkan pemiliknya ke dalam setiap bencana di dunia, dan ke dalam Hawiyah (neraka) di akhirat."
+},
+"L541dcf1": {
+"ar": "أصل البطن الجارحة، وجمعه بطون … والبطن: خلاف الظهر في كل شيء",
+"pg": "130",
+"r": "بطن",
+"ms": "Asal batn ialah anggota perut. Jamaknya butun. Batn juga ialah lawan zahr (belakang atau bahagian luar) pada setiap benda."
+},
+"L3a8279e": {
+"ar": "قيل: الكره والكره واحد، نحو: الضعف والضعف، وقيل: الكره: المشقة التي تنال الإنسان من خارج فيما يحمل عليه بإكراه، والكره: ما يناله من ذاته وهو يعافه",
+"pg": "707",
+"r": "كره",
+"ms": "Ada pendapat bahawa kurh dan karh sama maknanya. Ada pula pendapat bahawa karh ialah kesusahan yang menimpa manusia dari luar kerana dipaksa, manakala kurh ialah kesusahan yang datang dari dalam dirinya sendiri, iaitu sesuatu yang dia tidak suka."
+},
+"Lacbafba": {
+"ar": "الفكرة: قوة مطرقة للعلم إلى المعلوم، والتفكر: جولان تلك القوة بحسب نظر العقل، وذلك للإنسان دون الحيوان",
+"pg": "643",
+"r": "فكر",
+"ms": "Fikrah ialah kekuatan yang membuka jalan kepada ilmu tentang sesuatu yang hendak diketahui. Tafakkur ialah kekuatan itu bergerak mengikut pandangan akal. Ia hanya ada pada manusia, tidak pada haiwan."
+},
+"L9b32a9e": {
+"ar": "التراب معروف … وترب: افتقر، كأنه لصق بالتراب",
+"pg": "165",
+"r": "ترب",
+"ms": "Turab (tanah) sudah diketahui umum. Tariba bermaksud dia menjadi fakir, seolah-olah dia melekat pada tanah."
+},
+"L61cf09e": {
+"ar": "الفحش والفحشاء والفاحشة: ما عظم قبحه من الأفعال والأقوال",
+"pg": "626",
+"r": "فحش",
+"ms": "Fuhsy, fahsya' dan fahisyah ialah perbuatan dan perkataan yang sangat buruk."
+},
+"L5954d10": {
+"ar": "الفصل: إبانة أحد الشيئين من الآخر: حتى يكون بينهما فرجة",
+"pg": "638",
+"r": "فصل",
+"ms": "Fasl ialah memisahkan satu daripada dua benda daripada yang lain sehingga ada ruang antara keduanya."
+},
+"Ld52f532": {
+"ar": "الدراية: المعرفة المدركة بضرب من الحيل",
+"pg": "312",
+"r": "دري",
+"ms": "Dirayah ialah pengetahuan yang dicapai dengan sejenis usaha dan helah."
+},
+"L8866b89": {
+"ar": "النبت والنبات: ما يخرج من الأرض من الناميات، سواء كان له ساق كالشجر، أو لم يكن له ساق كالنجم",
+"pg": "787",
+"r": "نبت",
+"ms": "Nabt dan nabat ialah apa yang keluar dari bumi dan tumbuh, sama ada ia ada batang seperti pokok, atau tiada batang seperti tumbuhan menjalar."
 }
 }
 }

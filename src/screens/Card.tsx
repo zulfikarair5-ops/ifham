@@ -352,7 +352,7 @@ function shamelaUrl(muf: boolean, pg: string): string {
     const p = parseInt(pg, 10)
     return p ? `https://shamela.ws/book/23636/${p - 18}` : 'https://shamela.ws/book/23636'
   }
-  const [v, p] = pg.split('/').map(n => parseInt(n, 10))
+  const [v, p] = (pg || '').split('/').map(n => parseInt(n, 10))
   const a = MAQ_ANCHORS[v]
   if (!a || !p) return 'https://shamela.ws/book/21710'
   let lo = a[0], hi = a[a.length - 1]
