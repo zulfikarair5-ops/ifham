@@ -254,6 +254,9 @@ const totalOcc = segs.length;
 const juzTotal = Array(31).fill(0), surahTotal = Array(115).fill(0);
 for (const sg of segs) { juzTotal[juzOf(sg.s, sg.a)]++; surahTotal[sg.s]++; }
 
+// Kamus (al-Mufradat + Maqayis excerpts, Malay = unofficial Claude draft): data-src/kamus.json
+const kamusPath = path.join(SRC, 'kamus.json');
+const kamus = fs.existsSync(kamusPath) ? JSON.parse(fs.readFileSync(kamusPath, 'utf8')) : { roots: {}, lemmas: {} };
 const cards = [];
 const cov = {}; // id -> "j:c,j:c;s:c,s:c"
 let order = 0, missing = 0;
@@ -265,14 +268,17 @@ for (const G of gList) {
     cards.push([L.id, L.lemma, G.id, G.root ? [...G.root].join(' ') : '', L.cat, L.freq, mm ? mm.m : '', mm ? (mm.d ? 1 : 0) : 1]);
     cov[L.id] = Object.entries(L.juz).map(([k, v]) => k + ':' + v).join(',') + ';' + Object.entries(L.surah).map(([k, v]) => k + ':' + v).join(',');
   }
+  const km = G.root && kamus.roots[G.root];
   const detail = {
     id: G.id, root: G.root ? [...G.root].join(' ') : null, freq: G.freq,
+    ...(km ? { maq: km } : {}),
     lemmas: G.lemmas.map((L) => ({
       id: L.id, lemma: L.lemma, cat: L.cat, pos: L.mainPos, posMs: L.cat === 'verb' ? "Kata kerja (fi'l)" : (tags[L.mainPos] || ['Kata'])[0], posAr: L.cat === 'verb' ? 'فِعْل' : (tags[L.mainPos] || ['', ''])[1], freq: L.freq,
       base: baseOf(L), sarf: sarfOf(L, G),
       forms: mergeForms(L.forms).slice(0, 16),
       nForms: mergeForms(L.forms).length,
       occ: L.occ.join(','),
+      ...(kamus.lemmas[L.id] ? { muf: (({ ar, ms, pg }) => ({ ar, ms, pg }))(kamus.lemmas[L.id]) } : {}),
     })),
   };
   fs.writeFileSync(path.join(OUT, 'roots', G.id + '.json'), J(detail));

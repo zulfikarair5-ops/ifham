@@ -120,15 +120,14 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
 
       {!d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
         <>
+          {(d.muf || g?.maq) && <Kamus muf={d.muf} maq={g?.maq} root={c.root} />}
           <Ayat d={d} example />
           {g && <RootFamily g={g} self={id} root={c.root} lemma={c.lemma} meaning={c.meaning} own={d.forms} />}
-          <div class="group" style={{ marginTop: '12px' }}>
-            <Disclosure k="nahu" title="Tatabahasa" sub={d.sarf?.bab ? `${d.posMs} · ${d.sarf.bab}` : d.posMs}><Facts d={d} root={c.root} /></Disclosure>
-            {d.forms.length > 1 && (
-              <Disclosure k="forms" title="Bentuk dalam Al-Quran" sub={`${fmt(d.nForms)} bentuk berbeza`}><Forms d={d} /></Disclosure>
-            )}
-            <Disclosure k="ayat" title="Semua ayat" sub={`${fmt(d.occ.split(',').length)} ayat`}><Ayat d={d} /></Disclosure>
-          </div>
+          <TabCard items={[
+            { k: 'nahu', label: 'Tatabahasa', body: <Facts d={d} root={c.root} /> },
+            ...(d.forms.length > 1 ? [{ k: 'forms', label: 'Bentuk', sub: `${fmt(d.nForms)} bentuk berbeza dalam Al-Quran`, body: <Forms d={d} /> }] : []),
+            { k: 'ayat', label: 'Semua ayat', sub: `${fmt(d.occ.split(',').length)} ayat`, body: <Ayat d={d} /> },
+          ]} />
         </>
       )}
 
@@ -336,3 +335,94 @@ function EditSheet({ id, lemma, meaning, orig, onClose }: { id: string; lemma: s
     </Sheet>
   );
 }
+
+type KEntry = { ar: string; ms: string; pg: string };
+/* Pautan ke shamela.ws. Mufradat (kitab 23636): id = halaman cetakan − 18.
+   Maqayis (kitab 21710): jarak berbeza ikut jilid; titik rujukan disemak pada shamela.ws. */
+const MAQ_ANCHORS: Record<number, [number, number][]> = {
+  1: [[21, 65], [133, 177], [407, 450]],
+  2: [[15, 575], [200, 760], [381, 941], [440, 1000]],
+  3: [[15, 1085], [232, 1300], [471, 1536]],
+  4: [[9, 1550], [259, 1800], [460, 2000], [513, 2053]],
+  5: [[5, 2058], [199, 2250], [450, 2500]],
+  6: [[41, 2575], [159, 2692]],
+}
+function shamelaUrl(muf: boolean, pg: string): string {
+  if (muf) {
+    const p = parseInt(pg, 10)
+    return p ? `https://shamela.ws/book/23636/${p - 18}` : 'https://shamela.ws/book/23636'
+  }
+  const [v, p] = (pg || '').split('/').map(n => parseInt(n, 10))
+  const a = MAQ_ANCHORS[v]
+  if (!a || !p) return 'https://shamela.ws/book/21710'
+  let lo = a[0], hi = a[a.length - 1]
+  for (const x of a) { if (x[0] <= p) lo = x; if (x[0] >= p) { hi = x; break } }
+  const off = lo === hi || hi[0] === lo[0] ? lo[1] - lo[0]
+    : Math.round(lo[1] - lo[0] + ((p - lo[0]) * ((hi[1] - hi[0]) - (lo[1] - lo[0]))) / (hi[0] - lo[0]))
+  return `https://shamela.ws/book/21710/${p + off}`
+}
+
+function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string }) {
+  const tabs = [...(muf ? ['q' as const] : []), ...(maq ? ['a' as const] : [])];
+  const [pick, setTab] = useState<'q' | 'a'>(tabs[0]);
+  const tab = tabs.includes(pick) ? pick : tabs[0];
+  const other = tabs.find((x) => x !== tab);
+  const label = { q: 'Makna perkataan', a: 'Makna akar kata' };
+  const e = (tab === 'q' ? muf : maq)!;
+  return (
+    <section class="kamus2" aria-label="Kamus">
+      <div class="ktabs">
+        <div class="ktab" role="tab" aria-selected="true">{label[tab]}</div>
+        {other && (
+          <button class="kback" role="tab" aria-selected="false" onClick={() => setTab(other)}>
+            <BackTabShape />
+            <span>{label[other]}</span>
+          </button>
+        )}
+      </div>
+      <div class={'kbody k-' + tab} key={tab}>
+        {tab === 'a' && root && <div class="kroot ar" lang="ar">{root}</div>}
+        <p class="kms" lang="ms">{e.ms}</p>
+        <p class="kar ar" lang="ar">{e.ar}</p>
+        <div class="kfoot"><span /><a class="src" href={shamelaUrl(tab === 'q', e.pg)} target="_blank" rel="noopener">{tab === 'q' ? `al-Mufradat, al-Raghib · h. ${e.pg}` : `Maqayis al-Lughah, Ibn Faris · ${e.pg}`} ↗</a></div>
+      </div>
+      <div class="knote">Terjemahan Melayu petikan kitab: draf tidak rasmi</div>
+    </section>
+  );
+}
+
+type TabItem = { k: string; label: string; sub?: ComponentChildren; body: ComponentChildren };
+function BackTabShape() {
+  return (
+    <svg class="kback-bg" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="kshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" class="ks0" /><stop offset="0.68" class="ks1" /></linearGradient><linearGradient id="krim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="kr0" /><stop offset="0.25" class="kr1" /></linearGradient></defs>
+      <path class="kb-fill" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" />
+      <path class="kb-shade" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" />
+      <path class="kb-rim" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" vector-effect="non-scaling-stroke" stroke-width="1.2" />
+    </svg>
+  );
+}
+function TabCard({ items }: { items: TabItem[] }) {
+  const [cur, setCur] = useState(items[0].k);
+  const a = items.find((i) => i.k === cur) || items[0];
+  const back = items.filter((i) => i.k !== a.k);
+  const W = back.length > 1 ? 36 : 56;
+  return (
+    <section class="kamus2 tabcard">
+      <div class="ktabs">
+        <div class="ktab" role="tab" aria-selected="true">{a.label}</div>
+        {back.map((b, i) => (
+          <button key={b.k} class="kback" role="tab" aria-selected="false" onClick={() => setCur(b.k)}
+            style={{ width: W + '%', right: (back.length - 1 - i) * (W - 13) + '%', zIndex: back.length - i, paddingLeft: (i > 0 ? 15 : W * 0.28) + '%' }}>
+            <BackTabShape /><span>{b.label}</span>
+          </button>
+        ))}
+      </div>
+      <div class="kbody" key={a.k}>
+        {a.sub && <div class="ksub">{a.sub}</div>}
+        <div class="tc-body">{a.body}</div>
+      </div>
+    </section>
+  );
+}
+
