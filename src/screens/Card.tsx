@@ -337,6 +337,31 @@ function EditSheet({ id, lemma, meaning, orig, onClose }: { id: string; lemma: s
 }
 
 type KEntry = { ar: string; ms: string; pg: string };
+/* Pautan ke shamela.ws. Mufradat (kitab 23636): id = halaman cetakan − 18.
+   Maqayis (kitab 21710): jarak berbeza ikut jilid; titik rujukan disemak pada shamela.ws. */
+const MAQ_ANCHORS: Record<number, [number, number][]> = {
+  1: [[21, 65], [133, 177], [407, 450]],
+  2: [[15, 575], [200, 760], [381, 941], [440, 1000]],
+  3: [[15, 1085], [232, 1300], [471, 1536]],
+  4: [[9, 1550], [259, 1800], [460, 2000], [513, 2053]],
+  5: [[5, 2058], [199, 2250], [450, 2500]],
+  6: [[41, 2575], [159, 2692]],
+}
+function shamelaUrl(muf: boolean, pg: string): string {
+  if (muf) {
+    const p = parseInt(pg, 10)
+    return p ? `https://shamela.ws/book/23636/${p - 18}` : 'https://shamela.ws/book/23636'
+  }
+  const [v, p] = pg.split('/').map(n => parseInt(n, 10))
+  const a = MAQ_ANCHORS[v]
+  if (!a || !p) return 'https://shamela.ws/book/21710'
+  let lo = a[0], hi = a[a.length - 1]
+  for (const x of a) { if (x[0] <= p) lo = x; if (x[0] >= p) { hi = x; break } }
+  const off = lo === hi || hi[0] === lo[0] ? lo[1] - lo[0]
+    : Math.round(lo[1] - lo[0] + ((p - lo[0]) * ((hi[1] - hi[0]) - (lo[1] - lo[0]))) / (hi[0] - lo[0]))
+  return `https://shamela.ws/book/21710/${p + off}`
+}
+
 function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string }) {
   const tabs = [...(muf ? ['q' as const] : []), ...(maq ? ['a' as const] : [])];
   const [pick, setTab] = useState<'q' | 'a'>(tabs[0]);
@@ -359,7 +384,7 @@ function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string })
         {tab === 'a' && root && <div class="kroot ar" lang="ar">{root}</div>}
         <p class="kms" lang="ms">{e.ms}</p>
         <p class="kar ar" lang="ar">{e.ar}</p>
-        <div class="kfoot"><span /><span class="src">{tab === 'q' ? `al-Mufradat, al-Raghib · h. ${e.pg}` : `Maqayis al-Lughah, Ibn Faris · ${e.pg}`}</span></div>
+        <div class="kfoot"><span /><a class="src" href={shamelaUrl(tab === 'q', e.pg)} target="_blank" rel="noopener">{tab === 'q' ? `al-Mufradat, al-Raghib · h. ${e.pg}` : `Maqayis al-Lughah, Ibn Faris · ${e.pg}`} ↗</a></div>
       </div>
       <div class="knote">Terjemahan Melayu petikan kitab: draf tidak rasmi</div>
     </section>

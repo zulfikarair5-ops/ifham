@@ -451,7 +451,8 @@ a.panel.gauge-card { display: block; }
 .kfoot .kc { display: flex; align-items: center; gap: 8px; }
 .kfoot .kc i { font-style: normal; font-size: var(--t-cap); font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .kfoot .kc .ar { font-size: calc(20px * var(--ar-scale)); }
-.kfoot .src { font-size: var(--t-cap); font-weight: 700; color: var(--accent-text); }
+.kfoot .src { font-size: var(--t-cap); font-weight: 700; color: var(--accent-text); text-decoration: none; padding: 10px 0; margin: -10px 0; }
+.kfoot .src:active { opacity: .6; }
 .kamus2 .knote { margin: 8px 4px 0; font-size: var(--t-cap); color: var(--muted); }
 
 .ktabs { position: relative; z-index: 0; }
