@@ -88,7 +88,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
 
   return (
     <div>
-      <div class="topbar">
+      <div class={'topbar' + (seq ? ' sesstop' : '')}>
         {seq ? <span style={{ width: '44px', flex: 'none' }} /> : <button class="round" onClick={() => back('/')} aria-label="Kembali"><IconBack /></button>}
         <div class="grow center">
           {seq ? (

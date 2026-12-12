@@ -117,6 +117,8 @@ a.panel.stat { display: block; }
 .round.accent { background: var(--accent); color: var(--on-accent); }
 .round svg { width: 22px; height: 22px; }
 .sessbar { padding: 0 6px; }
+/* iOS 26 blurs ~20pt below the status bar; keep the session bar clear of it (same as .mushaf-top) */
+.topbar.sesstop { margin-top: 16px; }
 .sessbar .foot { margin-top: 6px; font-weight: 600; }
 .segs { display: flex; gap: 4px; height: 8px; align-items: center; }
 .segs > i { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-3); transition: background 0.25s, box-shadow 0.25s; }
