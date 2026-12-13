@@ -527,3 +527,7 @@ a.panel.gauge-card { display: block; }
 .tabcard .kback.kback-in { padding: 0 14px 18px 44px; flex: 0 1 auto; min-width: 0; }
 .tabcard .kback.kback-in span { overflow: hidden; text-overflow: clip; }
 @media (max-width: 380px) { .kback.kback-in { padding: 0 14px 18px 44px; font-size: var(--t-foot); } }
+
+/* Semua ayat: setiap ayat dalam seksyen sendiri */
+.tabcard .ayah { background: var(--bg); border: 1px solid var(--line); padding: 14px 16px 16px; }
+.tabcard .stack { gap: 12px !important; }
