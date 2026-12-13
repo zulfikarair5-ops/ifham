@@ -366,20 +366,11 @@ function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string })
   const tabs = [...(muf ? ['q' as const] : []), ...(maq ? ['a' as const] : [])];
   const [pick, setTab] = useState<'q' | 'a'>(tabs[0]);
   const tab = tabs.includes(pick) ? pick : tabs[0];
-  const other = tabs.find((x) => x !== tab);
   const label = { q: 'Makna perkataan', a: 'Makna akar kata' };
   const e = (tab === 'q' ? muf : maq)!;
   return (
     <section class="kamus2" aria-label="Kamus">
-      <div class="ktabs">
-        <div class="ktab" role="tab" aria-selected="true">{label[tab]}</div>
-        {other && (
-          <button class="kback kback-in" role="tab" aria-selected="false" onClick={() => setTab(other)}>
-            <BackTabShape />
-            <span>{label[other]}</span>
-          </button>
-        )}
-      </div>
+      <FixedTabs items={tabs.map((k) => ({ k, label: label[k] }))} cur={tab} onPick={(k) => setTab(k as 'q' | 'a')} />
       <div class={'kbody k-' + tab} key={tab}>
         {tab === 'a' && root && <div class="kroot ar" lang="ar">{root}</div>}
         <p class="kms" lang="ms">{e.ms}</p>
@@ -392,31 +383,40 @@ function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string })
 }
 
 type TabItem = { k: string; label: string; sub?: ComponentChildren; body: ComponentChildren };
-function BackTabShape() {
+const CURVE_D = 'M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z';
+const FIRST_D = 'M0 60 L 0 22 Q 0 0 22 0 L 178 0 Q 200 0 200 22 L 200 60 Z';
+function BackTabShape({ first }: { first?: boolean }) {
   return (
     <svg class="kback-bg" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="kshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" class="ks0" /><stop offset="0.68" class="ks1" /></linearGradient><linearGradient id="krim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="kr0" /><stop offset="0.25" class="kr1" /></linearGradient></defs>
-      <path class="kb-fill" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" />
-      <path class="kb-shade" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" />
-      <path class="kb-rim" d="M0 60 C 22 60 26 0 52 0 L 178 0 Q 200 0 200 22 L 200 60 Z" vector-effect="non-scaling-stroke" stroke-width="1.2" />
+      <path class="kb-fill" d={first ? FIRST_D : CURVE_D} />
+      <path class="kb-shade" d={first ? FIRST_D : CURVE_D} />
+      <path class="kb-rim" d={first ? FIRST_D : CURVE_D} vector-effect="non-scaling-stroke" stroke-width="1.2" />
     </svg>
+  );
+}
+/* Tab berkedudukan tetap: tab yang ditekan hanya naik ke depan, tidak bertukar tempat. */
+function FixedTabs({ items, cur, onPick }: { items: { k: string; label: string }[]; cur: string; onPick: (k: string) => void }) {
+  return (
+    <div class="ktabs kfix" role="tablist">
+      {items.map((t, i) => {
+        const on = t.k === cur;
+        return (
+          <button key={t.k} class={'kt' + (on ? ' on' : '')} role="tab" aria-selected={on}
+            onClick={() => !on && onPick(t.k)} style={{ zIndex: on ? 30 : items.length - i }}>
+            <BackTabShape first={i === 0} /><span>{t.label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 function TabCard({ items }: { items: TabItem[] }) {
   const [cur, setCur] = useState(items[0].k);
   const a = items.find((i) => i.k === cur) || items[0];
-  const back = items.filter((i) => i.k !== a.k);
   return (
     <section class="kamus2 tabcard">
-      <div class="ktabs">
-        <div class="ktab" role="tab" aria-selected="true">{a.label}</div>
-        {back.map((b, i) => (
-          <button key={b.k} class="kback kback-in" role="tab" aria-selected="false" onClick={() => setCur(b.k)}
-            style={{ zIndex: back.length - i }}>
-            <BackTabShape /><span>{b.label}</span>
-          </button>
-        ))}
-      </div>
+      <FixedTabs items={items} cur={a.k} onPick={setCur} />
       <div class="kbody" key={a.k}>
         {a.sub && <div class="ksub">{a.sub}</div>}
         <div class="tc-body">{a.body}</div>
