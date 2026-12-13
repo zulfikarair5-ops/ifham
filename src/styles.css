@@ -519,3 +519,15 @@ a.panel.gauge-card { display: block; }
 .sc-back:active { transform: translateY(1px); }
 [data-theme="light"] .sc-back { background-color: #e6e6ea; background-image: linear-gradient(to bottom, rgba(16,24,40,.16) 0, rgba(16,24,40,.05) 26px, rgba(16,24,40,0) 44px); box-shadow: 0 1px 1px rgba(16,24,40,.08), 0 8px 16px -4px rgba(16,24,40,.14), inset 0 -1px 0 rgba(255,255,255,.8); }
 [data-theme="light"] .sc-back.d2 { background-color: #dcdce1; }
+
+/* Tab belakang kamus: rapat di sebelah kanan tab depan, terselit di belakangnya */
+.kamus2 .ktabs { gap: 0; }
+.kback.kback-in { position: relative; right: auto; top: 18px; bottom: auto; flex: none; width: auto; height: 58px; margin-left: -22px; padding: 0 18px 18px 50px; white-space: nowrap; }
+.kamus2 .ktab { flex: none; white-space: nowrap; }
+.tabcard .kback.kback-in { padding: 0 14px 18px 44px; flex: 0 1 auto; min-width: 0; }
+.tabcard .kback.kback-in span { overflow: hidden; text-overflow: clip; }
+@media (max-width: 380px) { .kback.kback-in { padding: 0 14px 18px 44px; font-size: var(--t-foot); } }
+
+/* Semua ayat: setiap ayat dalam seksyen sendiri */
+.tabcard .ayah { background: var(--bg); border: 1px solid var(--line); padding: 14px 16px 16px; }
+.tabcard .stack { gap: 12px !important; }
