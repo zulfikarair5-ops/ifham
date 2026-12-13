@@ -374,7 +374,7 @@ function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string })
       <div class="ktabs">
         <div class="ktab" role="tab" aria-selected="true">{label[tab]}</div>
         {other && (
-          <button class="kback" role="tab" aria-selected="false" onClick={() => setTab(other)}>
+          <button class="kback kback-in" role="tab" aria-selected="false" onClick={() => setTab(other)}>
             <BackTabShape />
             <span>{label[other]}</span>
           </button>
