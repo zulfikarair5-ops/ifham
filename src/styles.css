@@ -521,7 +521,9 @@ a.panel.gauge-card { display: block; }
 [data-theme="light"] .sc-back.d2 { background-color: #dcdce1; }
 
 /* Tab belakang kamus: rapat di sebelah kanan tab depan, terselit di belakangnya */
-.kamus2:not(.tabcard) .ktabs { gap: 0; }
+.kamus2 .ktabs { gap: 0; }
 .kback.kback-in { position: relative; right: auto; top: 18px; bottom: auto; flex: none; width: auto; height: 58px; margin-left: -22px; padding: 0 18px 18px 50px; white-space: nowrap; }
-.kamus2:not(.tabcard) .ktab { flex: none; white-space: nowrap; }
+.kamus2 .ktab { flex: none; white-space: nowrap; }
+.tabcard .kback.kback-in { padding: 0 14px 18px 44px; flex: 0 1 auto; min-width: 0; }
+.tabcard .kback.kback-in span { overflow: hidden; text-overflow: clip; }
 @media (max-width: 380px) { .kback.kback-in { padding: 0 14px 18px 44px; font-size: var(--t-foot); } }

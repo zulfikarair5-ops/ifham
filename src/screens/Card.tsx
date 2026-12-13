@@ -406,14 +406,13 @@ function TabCard({ items }: { items: TabItem[] }) {
   const [cur, setCur] = useState(items[0].k);
   const a = items.find((i) => i.k === cur) || items[0];
   const back = items.filter((i) => i.k !== a.k);
-  const W = back.length > 1 ? 36 : 56;
   return (
     <section class="kamus2 tabcard">
       <div class="ktabs">
         <div class="ktab" role="tab" aria-selected="true">{a.label}</div>
         {back.map((b, i) => (
-          <button key={b.k} class="kback" role="tab" aria-selected="false" onClick={() => setCur(b.k)}
-            style={{ width: W + '%', right: (back.length - 1 - i) * (W - 13) + '%', zIndex: back.length - i, paddingLeft: (i > 0 ? 15 : W * 0.28) + '%' }}>
+          <button key={b.k} class="kback kback-in" role="tab" aria-selected="false" onClick={() => setCur(b.k)}
+            style={{ zIndex: back.length - i }}>
             <BackTabShape /><span>{b.label}</span>
           </button>
         ))}
