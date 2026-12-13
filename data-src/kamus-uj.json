@@ -1,0 +1,106 @@
+{
+"roots": {
+"ربب": {
+"ms": "Makna teras akar ini ialah cecair yang dipekatkan hingga padu supaya elok dan berguna, seperti air anggur atau kurma yang dimasak menjadi manisan (rubb), dan bekas kulit yang disapu tar supaya tidak bocor. Jadi unsur utamanya ialah memperbaiki dan menguatkan sesuatu hingga ia elok.",
+"pg": "737"
+},
+"أمن": {
+"ms": "Makna teras akar ini ialah kukuh dan teguh di bahagian dalam, seperti unta yang kuat binaan tubuhnya dan tali yang kuat pintalannya. Dari situ datang makna aman (lawan takut), seolah-olah orang yang aman berada dalam kubu atau hatinya penuh dengan ketenangan. Amanah ialah barang yang disimpan di tempat yang paling selamat, dan beriman ialah menerima sesuatu dengan yakin hingga ia tertanam kukuh dalam hati.",
+"pg": "2125"
+},
+"يوم": {
+"ms": "Makna teras akar ini ialah satu tempoh masa yang berterusan tanpa putus, seperti sehari dari terbit hingga terbenam matahari. Dalam al-Quran, yaum boleh bermaksud hari tertentu, masa sekarang (ketika ayat diturunkan), satu ketika, atau satu zaman yang dilalui sesuatu kaum.",
+"pg": "2017"
+},
+"قوم": {
+"ms": "Makna teras akar ini ialah sesuatu yang tegak ke atas dan kekal di tempatnya, seperti manusia yang berdiri, haiwan yang berhenti dan air yang bertakung. Dari situ datang makna bangkit melakukan sesuatu, mendirikan (solat, hukum) dan lurus. Menurut Jabal, qaum asalnya ialah sekumpulan manusia secara umum, kemudian dikhususkan kepada kaum lelaki kerana merekalah yang bangun memikul urusan.",
+"pg": "1836"
+},
+"رسل": {
+"ms": "Makna teras akar ini ialah sesuatu yang terlepas dari tempatnya lalu bergerak jauh dan terpisah dengan jelas, seperti burung yang dilepaskan dari tangan, susu yang mengalir dari tetek, dan kumpulan unta yang datang berturut-turut. Rasul ialah orang yang berangkat dari pihak yang mengutusnya dengan membawa risalah yang bukan ciptaannya sendiri.",
+"pg": "799"
+},
+"عذب": {
+"ms": "Makna teras akar ini ialah sesuatu yang tebal atau tajam di dalam benda keluar ke permukaan atau hujungnya, lalu bahagian dalamnya menjadi kosong daripadanya, seperti lumut yang naik ke permukaan air. Dari situ datang air tawar ('azb) yang bersih daripada keladak dan masin. Menurut Jabal, azab asalnya ialah melenyapkan kekuatan dan daya hidup dalam tubuh dengan kesakitan, kelaparan atau kehinaan.",
+"pg": "1428"
+},
+"نفس": {
+"ms": "Makna teras akar ini ialah sesuatu yang halus mengalir di celah-celah dalam sesuatu, lalu menghidupkannya dan membolehkannya bergerak, seperti nafas dalam tubuh makhluk hidup dan juga darah. Dari situ nafs bermaksud roh atau nyawa, dan diri seseorang.",
+"pg": "2237"
+},
+"كفر": {
+"ms": "Makna teras akar ini ialah menutup dengan sepenuhnya hingga tiada apa yang kelihatan, seperti daun yang membungkus tandan anggur, kelopak mayang kurma, gelap malam dan petani yang menimbus benih dengan tanah. Orang kafir dinamakan begitu kerana dia menutup tanda-tanda kewujudan dan keagungan Allah daripada dirinya. Kufur nikmat pula ialah mengingkari nikmat seolah-olah ia tiada.",
+"pg": "1907"
+},
+"كتب": {
+"ms": "Makna teras akar ini ialah melekatkan sesuatu dengan rapi dan kuat, seperti menjahit belahan kulit untuk dijadikan bekas air. Dari situ datang makna menulis, iaitu melekatkan kata-kata dengan mengukir lambangnya pada permukaan yang kuat (batu, kulit) supaya sukar dipadam. Dari makna melekatkan ini juga datang makna mewajibkan dan menetapkan, seperti \"diwajibkan ke atas kamu berpuasa\".",
+"pg": "1867"
+},
+"رحم": {
+"ms": "Makna teras akar ini ialah ruang yang luas di dalam sesuatu yang tertutup, disertai kelembutan dan kelembapan, seperti rahim (kantung janin) yang lembut dan meluas untuk janin. Dari situ datang makna kasih sayang dan rahmat, serta kaum kerabat yang lahir dari rahim yang sama.",
+"pg": "776"
+}
+},
+"lemmas": {
+"Lb492926": {
+"ar": "الرب: الملك والسيد والمصلح والصاحب، وكلها معان متقاربة. ولا يقال مطلقا إلا للباري تعالى. … والرب في الأصل قيل: وصف، وقيل مصدرا واقع موقع اسم الفاعل ربه يربه ربا، ورباه يرببه تربية، ورببه يرببه تربيبا، كله بمعنى أصلحه.",
+"pg": "2/59",
+"r": "ربب",
+"ms": "Ar-Rabb bermaksud raja, tuan, yang memperbaiki (mengurus) dan pemilik; semua makna ini berdekatan. Perkataan ar-Rabb tanpa sandaran hanya digunakan untuk Allah Ta'ala. Asalnya, menurut satu pendapat, ialah kata sifat, dan menurut pendapat lain ialah kata terbitan (masdar) yang membawa makna pelaku. Kata kerja rabbahu (rabban), rabbahu (tarbiyah) dan rabbabahu (tarbiban) semuanya bermaksud memperbaikinya."
+},
+"L3271a23": {
+"ar": "الأمن: الطمأنينة عند الخوف. … الإيمان هو التصديق الذي معه أمن. … والإيمان لغة: التصديق، وعند كثير من أهل العلم اعتقاد بالجنان وإقرار باللسان وعمل بالأركان.",
+"pg": "1/123",
+"r": "أمن",
+"ms": "Al-amn ialah rasa tenteram ketika takut. Iman ialah membenarkan yang disertai rasa aman. Dari segi bahasa, iman ialah membenarkan; menurut ramai ulama, iman ialah keyakinan dalam hati, ikrar dengan lisan dan amalan dengan anggota."
+},
+"L6afa86f": {
+"ar": "واليوم عبارة عن مدة الزمان من طلوع الفجر إلى غروب الشمس، والنهار مثله، وقيل: بل هو من طلوع الشمس إلى غروبها. … وقد يعبر باليوم عن مطلق الزمان قل أو كثر من ليل أو نهار. … والأيام يعبر بها عن الشدائد والوقائع.",
+"pg": "4/359",
+"r": "يوم",
+"ms": "Hari ialah tempoh masa dari terbit fajar hingga terbenam matahari, sama seperti siang. Menurut pendapat lain, ia dari terbit hingga terbenam matahari. Kadang-kadang hari bermaksud apa-apa masa, sedikit atau banyak, malam atau siang. Bentuk jamak ayyam juga digunakan untuk peristiwa dan kesusahan besar."
+},
+"L5309afb": {
+"ar": "والقوم سموا بذلك لقيامهم بمهمات الأمور، والأصل إطلاقهم على الرجال دون النساء. … وذلك قوله تعالى: {لا يسخر قوم من قوم} [الحجرات: 11] ثم قال: {ولا نساء من نساء} إلا أنه أكثر ما ورد في القرآن، والمراد به الرجال والنساء جميعا.",
+"pg": "3/357",
+"r": "قوم",
+"ms": "Mereka dinamakan qaum kerana mereka bangun memikul urusan-urusan penting. Asalnya perkataan ini untuk kaum lelaki sahaja, bukan wanita, seperti firman Allah \"janganlah satu kaum mengejek kaum yang lain\", kemudian \"dan jangan pula wanita mengejek wanita lain\". Namun, dalam kebanyakan ayat al-Quran, maksudnya lelaki dan wanita bersama."
+},
+"Lf8124fb": {
+"ar": "الرسل: الإنبعاث على تؤدة. … والرسول: المنبعث، … ورسل الله: يراد بهم الملائكة، كقوله تعالى: {توفته رسلنا} [الأنعام: 61]، {إنا رسل ربك} [هود: 81]، وأخرى الأنبياء عليهم الصلاة والسلام",
+"pg": "2/90",
+"r": "رسل",
+"ms": "Ar-rasl ialah bergerak keluar dengan tenang. Rasul ialah yang diutus. Rasul-rasul Allah kadang-kadang bermaksud para malaikat, seperti \"Dia diwafatkan oleh utusan-utusan Kami\" dan \"Kami ialah utusan Tuhanmu\", dan kadang-kadang bermaksud para nabi."
+},
+"L8521e95": {
+"ar": "الإيجاع الشديد، وأصله من المنع، وسميت العقوبة والإيلام عذابا باعتبار منعها من معاودة ما عوقب عليه، ومنه الماء العذب لأنه يعذب العطش، أي يمنعه.",
+"pg": "3/42",
+"r": "عذب",
+"ms": "Azab ialah menyakitkan dengan sangat. Asalnya bermaksud menghalang. Hukuman dan kesakitan dinamakan azab kerana ia menghalang seseorang daripada mengulangi kesalahan yang dihukum. Dari makna ini juga air tawar disebut 'azb, kerana ia menghalang dahaga."
+},
+"Lfee8af7": {
+"ar": "النفس هنا ذات الشيء وجملته، فقيل: المراد بها الروح … وقال أهل اللغة: النفس في كلام العرب على وجهين: أحدهما قولك: خرجت نفس فلان، أي روحه، وفي نفسه أن يفعل كذا، أي في روعه. والثاني أن معنى النفس حقيقة الشيء وجملته.",
+"pg": "4/204",
+"r": "نفس",
+"ms": "Dalam ayat \"setiap nafs akan merasai mati\", nafs ialah zat dan keseluruhan sesuatu; ada yang berkata maksudnya roh. Ahli bahasa berkata nafs dalam bahasa Arab ada dua makna. Pertama, roh, seperti \"nafs si fulan telah keluar\" dan \"dalam nafsnya (hatinya) dia mahu berbuat begini\". Kedua, hakikat dan keseluruhan sesuatu, iaitu dirinya."
+},
+"L6aed0d4": {
+"ar": "الكفر أصله التغطية والستر. وسمي الكافر الشرعي كافرا لأنه ستر الحق وغطى عليه. وسمي الليل كافرا لستره الأشياء بظلامه. … وكفر النعمة: سترها بعدم أداء شكرها",
+"pg": "3/406",
+"r": "كفر",
+"ms": "Asal kufur ialah menutup dan menyelubungi. Orang kafir dari segi syarak dinamakan kafir kerana dia menutup kebenaran. Malam juga disebut kafir kerana kegelapannya menutup segala sesuatu. Kufur nikmat ialah menutup nikmat dengan tidak bersyukur."
+},
+"L84391ce": {
+"ar": "الكتاب -في الأصل- مصدر كتب أي جمع. … ثم يطلق على المكتوب … وسميت الكتابة كتابة لضم الحروف فيها بعضها إلى بعض",
+"pg": "3/370",
+"r": "كتب",
+"ms": "Asalnya kitab ialah kata terbitan (masdar) bagi kataba, iaitu menghimpun. Kemudian ia digunakan untuk sesuatu yang ditulis. Tulisan dinamakan kitabah kerana huruf-hurufnya dihimpunkan antara satu sama lain."
+},
+"L8845e63": {
+"ar": "والرحمة: مأخوذة من الرحم وذلك لأن الرحم منعطفة على ما فيها. والرحمن أبلغ من الرحيم … وأما رحيم فيطلق على غيره. قال تعالى في صفة نبيه بذلك: {بالمؤمنين رؤوف رحيم} [التوبة: 128]",
+"pg": "2/80",
+"r": "رحم",
+"ms": "Rahmat diambil daripada perkataan rahim, kerana rahim melindungi dengan lembut apa yang ada di dalamnya. Ar-Rahman lebih kuat maknanya daripada ar-Rahim. Ar-Rahman khusus untuk Allah, manakala rahim boleh digunakan untuk selain-Nya, seperti sifat Nabi: \"amat belas kasihan dan penyayang terhadap orang yang beriman\"."
+}
+}
+}
