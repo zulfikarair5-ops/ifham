@@ -15,9 +15,10 @@ export interface LemmaDetail {
     passive?: number; weak?: boolean; deriv?: string; derivAr?: string; verb?: string;
   };
   forms: [string, number][]; nForms: number; occ: string;
+  umd?: { ar: string; ms: string; pg: string };
   muf?: { ar: string; ms: string; pg: string };
 }
-export interface GroupDetail { id: string; root: string | null; freq: number; lemmas: LemmaDetail[]; maq?: { ar: string; ms: string; pg: string } }
+export interface GroupDetail { id: string; root: string | null; freq: number; lemmas: LemmaDetail[]; jab?: { ms: string; pg: string }; maq?: { ar: string; ms: string; pg: string } }
 export type Ayah = [string[], string, string[]]; // words, Basmeih, per-word card orders ('12.345')
 
 let index: Index | null = null;

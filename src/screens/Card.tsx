@@ -120,7 +120,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
 
       {!d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
         <>
-          {(d.muf || g?.maq) && <Kamus muf={d.muf} maq={g?.maq} root={c.root} />}
+          {(d.umd || d.muf || g?.jab || g?.maq) && <Kamus umd={d.umd} jab={g?.jab} muf={d.muf} maq={g?.maq} root={c.root} />}
           <Ayat d={d} example />
           {g && <RootFamily g={g} self={id} root={c.root} lemma={c.lemma} meaning={c.meaning} own={d.forms} />}
           <TabCard items={[
@@ -336,7 +336,20 @@ function EditSheet({ id, lemma, meaning, orig, onClose }: { id: string; lemma: s
   );
 }
 
-type KEntry = { ar: string; ms: string; pg: string };
+type UEntry = { ar: string; ms: string; pg: string };
+type JEntry = { ms: string; pg: string };
+/* Pautan ke shamela.ws.
+   'Umdat al-Huffaz (kitab 17829): id = halaman cetakan + jarak ikut jilid (disemak pada shamela.ws).
+   al-Mu'jam al-Ishtiqaqi, Jabal (kitab 21017): nombor halaman bersambung, id = halaman − 1. */
+const UMD_OFF: Record<number, number> = { 1: -36, 2: 515, 3: 945, 4: 1392 }
+function umdUrl(pg: string): string {
+  const [v, p] = (pg || '').split('/').map(n => parseInt(n, 10))
+  return v in UMD_OFF && p ? `https://shamela.ws/book/17829/${p + UMD_OFF[v]}` : 'https://shamela.ws/book/17829'
+}
+function jabUrl(pg: string): string {
+  const p = parseInt(pg, 10)
+  return p ? `https://shamela.ws/book/21017/${p - 1}` : 'https://shamela.ws/book/21017'
+}
 /* Pautan ke shamela.ws. Mufradat (kitab 23636): id = halaman cetakan − 18.
    Maqayis (kitab 21710): jarak berbeza ikut jilid; titik rujukan disemak pada shamela.ws. */
 const MAQ_ANCHORS: Record<number, [number, number][]> = {
@@ -362,22 +375,44 @@ function shamelaUrl(muf: boolean, pg: string): string {
   return `https://shamela.ws/book/21710/${p + off}`
 }
 
-function Kamus({ muf, maq, root }: { muf?: KEntry; maq?: KEntry; root: string }) {
-  const tabs = [...(muf ? ['q' as const] : []), ...(maq ? ['a' as const] : [])];
+type KEntry = UEntry;
+const quranBrackets = (s: string) => s.replace(/\{([^{}]*)\}/g, '﴿$1﴾')
+
+function Kamus({ umd, jab, muf, maq, root }: { umd?: UEntry; jab?: JEntry; muf?: KEntry; maq?: KEntry; root: string }) {
+  const tabs = [...(umd || muf ? ['q' as const] : []), ...(jab || maq ? ['a' as const] : [])];
   const [pick, setTab] = useState<'q' | 'a'>(tabs[0]);
   const tab = tabs.includes(pick) ? pick : tabs[0];
   const label = { q: 'Makna perkataan', a: 'Makna akar kata' };
-  const e = (tab === 'q' ? muf : maq)!;
   return (
     <section class="kamus2" aria-label="Kamus">
       <FixedTabs items={tabs.map((k) => ({ k, label: label[k] }))} cur={tab} onPick={(k) => setTab(k as 'q' | 'a')} />
-      <div class={'kbody k-' + tab} key={tab}>
-        {tab === 'a' && root && <div class="kroot ar" lang="ar">{root}</div>}
-        <p class="kms" lang="ms">{e.ms}</p>
-        <p class="kar ar" lang="ar">{e.ar}</p>
-        <div class="kfoot"><span /><a class="src" href={shamelaUrl(tab === 'q', e.pg)} target="_blank" rel="noopener">{tab === 'q' ? `al-Mufradat, al-Raghib · h. ${e.pg}` : `Maqayis al-Lughah, Ibn Faris · ${e.pg}`} ↗</a></div>
-      </div>
-      <div class="knote">Terjemahan Melayu petikan kitab: draf tidak rasmi</div>
+      {tab === 'q' && umd ? (
+        <div class="kbody k-q" key="q">
+          <p class="kms" lang="ms">{umd.ms}</p>
+          <p class="kar ar" lang="ar">{quranBrackets(umd.ar)}</p>
+          <div class="kfoot"><span /><a class="src" href={umdUrl(umd.pg)} target="_blank" rel="noopener">{`ʿUmdat al-Huffaz, al-Samin al-Halabi · ${umd.pg}`} ↗</a></div>
+        </div>
+      ) : tab === 'q' && muf ? (
+        <div class="kbody k-q" key="q">
+          <p class="kms" lang="ms">{muf.ms}</p>
+          <p class="kar ar" lang="ar">{muf.ar}</p>
+          <div class="kfoot"><span /><a class="src" href={shamelaUrl(true, muf.pg)} target="_blank" rel="noopener">{`al-Mufradat, al-Raghib · h. ${muf.pg}`} ↗</a></div>
+        </div>
+      ) : jab ? (
+        <div class="kbody k-a" key="a">
+          {root && <div class="kroot ar" lang="ar">{root}</div>}
+          <p class="kms" lang="ms">{jab.ms}</p>
+          <div class="kfoot"><span /><a class="src" href={jabUrl(jab.pg)} target="_blank" rel="noopener">{`al-Muʿjam al-Ishtiqaqi, Jabal · h. ${jab.pg}`} ↗</a></div>
+        </div>
+      ) : maq ? (
+        <div class="kbody k-a" key="a">
+          {root && <div class="kroot ar" lang="ar">{root}</div>}
+          <p class="kms" lang="ms">{maq.ms}</p>
+          <p class="kar ar" lang="ar">{maq.ar}</p>
+          <div class="kfoot"><span /><a class="src" href={shamelaUrl(false, maq.pg)} target="_blank" rel="noopener">{`Maqayis al-Lughah, Ibn Faris · ${maq.pg}`} ↗</a></div>
+        </div>
+      ) : null}
+      <div class="knote">{tab === 'q' || maq ? 'Terjemahan Melayu petikan kitab: draf tidak rasmi' : 'Ringkasan Melayu kami berdasarkan kitab ini (draf tidak rasmi). Teks asal di pautan.'}</div>
     </section>
   );
 }
