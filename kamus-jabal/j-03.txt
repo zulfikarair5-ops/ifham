@@ -1,0 +1,600 @@
+@سجن
+J: Makna terasnya ialah mengurung sesuatu di ruang yang kukuh, seperti penjara dan takungan air di pangkal pokok tamar. Sijjin pula disebut dalam satu riwayat sebagai lubang di dalam neraka Jahannam.
+JP: 961
+@قهر
+J: Makna terasnya ialah menghilangkan kesegaran atau kelenturan sesuatu dengan kekuatan yang amat keras, seperti daging yang dipanggang hingga keluar airnya. Dari situ datang makna menundukkan sepenuhnya dan menindas orang lemah.
+JP: 1853
+@طرف
+J: Makna terasnya ialah hujung sesuatu yang halus dan memanjang, seperti jari dan tepi kain. Dari situ datang makna pinggir, sebahagian, dan kelipan mata.
+JP: 1321
+@كهف
+J: Makna terasnya ialah rongga yang luas di dalam sesuatu yang keras. Dalam al-Quran ia hanya bermakna gua besar di gunung.
+JP: 1932
+@لؤلؤ
+J: Makna terasnya ialah kejernihan dan kilauan yang tertumpu pada satu tempat lalu memancar keluar, seperti mutiara dan bintang. Dalam al-Quran ia bermakna mutiara.
+JP: 1940
+@فرر
+J: Makna terasnya ialah merenggangkan dengan ringan dan berulang, seperti membuka bibir haiwan untuk melihat giginya. Melarikan diri ialah menjauhkan diri dengan pantas daripada sesuatu.
+JP: 1644
+@كأس
+J: Makna terasnya ialah lekuk yang dalam pada sesuatu yang padu. Ia digunakan untuk gelas yang berisi minuman, dan dalam al-Quran tentang minuman ahli syurga.
+JP: 1892
+@ختم
+J: Makna terasnya ialah menamatkan sesuatu dan menutup permukaannya supaya tiada yang ditambah, seperti lebah menutup sarang madu dengan lilin. Dari situ datang makna hati yang dimeterai, dan penutup para nabi.
+JP: 529
+@برق
+J: Makna terasnya ialah sesuatu yang tajam memancar keluar dari dalam yang melingkunginya, seperti kilat dari celah awan. Dari situ datang makna kilauan, dan mata yang terbeliak ketakutan.
+JP: 105
+@عثو
+J: Makna terasnya ialah kusut dan keringnya sesuatu yang sepatutnya segar dan teratur, seperti rambut yang lama tidak disikat. Dalam al-Quran ia bermakna berbuat kerosakan yang berat di bumi.
+JP: 1403
+@مصر
+J: Makna terasnya ialah mengambil sesuatu sedikit demi sedikit seperti memerah, contohnya memerah susu dengan hujung jari. Ia juga digunakan untuk bandar, dan nama negeri Mesir.
+JP: 2084
+@ذبح
+J: Makna terasnya ialah belahan yang sempit dan dalam pada sesuatu yang bercantum, seperti rekahan tanah akibat banjir. Dalam al-Quran ia bermakna menyembelih.
+JP: 699
+@ثور
+J: Makna terasnya ialah sesuatu yang terpendam di dalam lalu tersebar ke permukaan, seperti debu yang naik dan ruam campak. Dari situ datang makna membajak tanah dan menggerakkan awan.
+JP: 235
+@سبط
+J: Makna terasnya ialah memanjang dengan licin dan rata, seperti rambut yang lurus dan batang kayu tanpa buku. Keturunan dinamakan sibt kerana mereka seperti sambungan daripada asalnya.
+JP: 948
+@شطر
+J: Makna terasnya ialah terbahagi dua mengikut arah, seperti kantung susu unta yang terbahagi kepada bahagian depan dan belakang. Dari situ datang makna separuh, dan arah yang dituju.
+JP: 2346
+@بثث
+J: Makna terasnya ialah menyebarkan apa yang asalnya terkumpul, seperti tamar yang bertaburan. Dari situ datang makna membiakkan makhluk di bumi, dan kesedihan yang diluahkan.
+JP: 70
+@خطو
+J: Makna terasnya ialah melangkah, iaitu menggerakkan kaki ke depan menjauhi kaki yang satu lagi. Dalam al-Quran ia tentang larangan mengikut jejak langkah syaitan.
+JP: 573
+@خنزر
+J: Makna terasnya ialah sesuatu yang kasar dan buruk rupa serta sifatnya, seperti ketulan keras yang tumbuh di leher. Dalam al-Quran ia bermakna babi.
+JP: 613
+@عسر
+J: Makna terasnya ialah sukarnya sesuatu masuk atau keluar dari dalam, seperti unta yang tidak mahu bunting. Dari situ datang makna kesusahan dan kesempitan, lawan kepada mudah.
+JP: 1463
+@قبض
+J: Makna terasnya ialah menggenggam sesuatu dengan tapak tangan secara kuat, seperti memegang hulu pedang. Dari situ datang makna menahan, menyempitkan rezeki dan menguasai.
+JP: 1727
+@غرف
+J: Makna terasnya ialah mengangkat sebahagian sesuatu dari tempat yang dalam dengan lembut, seperti menceduk air sungai. Bilik di tingkat atas juga dinamakan dengan akar ini kerana terangkat tinggi.
+JP: 1572
+@برز
+J: Makna terasnya ialah tampil dengan jelas dan kuat daripada apa yang melingkunginya, seperti emas tulen dan tanah lapang. Dari situ datang makna keluar berhadapan musuh dan tampak di hari kiamat.
+JP: 103
+@خوي
+J: Makna terasnya ialah kosongnya ruang yang sepatutnya berisi, seperti udara di antara dua benda. Dalam al-Quran ia menggambarkan negeri yang runtuh ditinggalkan dan batang tamar yang lapuk.
+JP: 515
+@حمر
+J: Makna terasnya ialah ketajaman yang mengupas permukaan dengan kuat, seperti panas terik yang membakar kulit. Warna merah dikaitkan dengannya kerana kuat kesannya pada mata, dan daripada akar ini juga datang keldai.
+JP: 500
+@سلف
+J: Makna terasnya ialah sesuatu yang mendahului jenisnya dengan lembut, seperti titisan pertama perahan anggur. Dari situ datang makna yang telah berlalu, dan umat terdahulu.
+JP: 1057
+@بخس
+J: Makna terasnya ialah kekurangan di dalam sesuatu, seperti tanaman yang tidak cukup air. Dari situ datang makna mengurangkan hak dan sukatan orang lain, serta harga yang terlalu murah.
+JP: 77
+@أدي
+J: Makna terasnya ialah memperoleh atau memberikan pegangan yang kukuh terhadap sesuatu, seperti tali pengikat kantung air. Dari situ datang makna menyampaikan amanah atau bayaran kepada tuannya.
+JP: 620
+@خيل
+J: Makna terasnya ialah tampaknya petanda bahawa sesuatu mengandungi lebihan di dalamnya, seperti awan yang membawa hujan. Dari situ datang makna berlagak sombong, membayangkan sesuatu, dan kuda.
+JP: 591
+@حور
+J: Makna terasnya ialah berongga dan bulat, seperti cangkerang dan lubang telinga. Daripada bentuk bulat datang makna kembali dan berdialog, dan daripada akar ini juga datang bidadari serta para pengikut setia Nabi Isa.
+JP: 398
+@درس
+J: Makna terasnya ialah hilangnya kebaharuan atau kekerasan sesuatu kerana kerap dikenakan sesuatu padanya, seperti kain yang lusuh. Belajar ialah mengulang bacaan sehingga yang sukar menjadi mudah.
+JP: 647
+@عصم
+J: Makna terasnya ialah lapisan yang melekat kuat pada permukaan, seperti kesan inai di kulit. Dari situ datang makna melindungi, memelihara, dan berpegang teguh pada tali Allah.
+JP: 1475
+@بغض
+J: Makna terasnya ialah hati yang menyimpan perasaan kasar terhadap sesuatu, iaitu benci, lawan kepada kasih. Dalam al-Quran ia hanya digunakan untuk kebencian.
+JP: 151
+@وهن
+J: Makna terasnya ialah lemahnya sesuatu kerana hilang kekerasan di dalamnya, seperti tulang yang rapuh. Dari situ datang makna lemah badan dan patah semangat.
+JP: 2326
+@رعب
+J: Makna terasnya ialah rongga yang dipenuhi sesuatu yang lembut lalu bergetar, seperti bonggol unta yang berlemak. Ketakutan digambarkan sebagai gegaran yang memenuhi hati.
+JP: 818
+@دفع
+J: Makna terasnya ialah sesuatu yang banyak meluru ke depan sekali demi sekali, seperti air yang mencurah dan ombak. Dari situ datang makna menolak, mempertahankan, dan menyerahkan harta kepada pemiliknya.
+JP: 661
+@حرق
+J: Makna terasnya ialah mengubah hakikat sesuatu secara tajam, seperti api yang menjadikan benda abu. Dalam al-Quran ia bermakna membakar dan azab api.
+JP: 412
+@عزم
+J: Makna terasnya ialah terus bertenaga tanpa mengalah walaupun ada penghalang, seperti kuda yang meluru tanpa berhenti. Dari situ datang makna tekad yang bulat dan keteguhan para rasul.
+JP: 1458
+@رضع
+J: Makna terasnya ialah menghisap susu dari dada ibu. Dalam al-Quran semuanya tentang penyusuan anak dan ibu yang menyusukan.
+JP: 811
+@طمس
+J: Makna terasnya ialah menghapuskan kesan yang tampak sehingga rata atau tertutup, seperti jalan yang hilang tandanya. Dari situ datang makna mata yang dibutakan dan bintang yang padam.
+JP: 1353
+@حرر
+J: Makna terasnya ialah bersih daripada campuran yang kasar, seperti tanah liat tanpa pasir dan kain sutera. Dari situ datang makna merdeka, membebaskan hamba, dan juga panas.
+JP: 394
+@حيص
+J: Makna terasnya ialah bukaan yang sangat sempit, seperti mata yang sepet dan jahitan kain. Dalam al-Quran ia digunakan untuk menafikan adanya jalan lari daripada azab.
+JP: 440
+@شحح
+J: Makna terasnya ialah permukaan yang padat dan kering sehingga tiada yang masuk atau keluar, seperti tanah yang tidak menyerap air. Dari situ datang makna kedekut yang disertai ketamakan.
+JP: 1108
+@صيد
+J: Makna terasnya ialah memegang dengan kukuh apa yang dapat ditangkap, seperti periuk yang menahan isinya. Dalam al-Quran ia bermakna memburu dan haiwan buruan.
+JP: 1202
+@ندم
+J: Makna terasnya ialah hilangnya sebahagian besar sesuatu sehingga tinggal kesannya sahaja. Menyesal ialah merasai kehilangan yang tidak dapat ditebus lagi.
+JP: 2170
+@وقد
+J: Makna terasnya ialah bahan yang menghidupkan api, seperti kayu api. Dari situ datang makna menyalakan dan bernyala.
+JP: 1741
+@مري
+J: Makna terasnya ialah sesuatu yang cair dan banyak dikeluarkan dengan cara tertentu, seperti susu unta yang keluar selepas kantungnya diusap. Berbantah dikaitkan dengan mengeluarkan isi lawan bicara, dan daripada akar ini juga datang makna ragu.
+JP: 2052
+@فرط
+J: Makna terasnya ialah sesuatu yang meluru mendahului kumpulannya, seperti orang yang pergi dahulu ke tempat air. Dari situ datang makna melampaui batas, dan juga cuai sehingga peluang terlepas.
+JP: 1659
+@صنم
+J: Makna terasnya ialah menghimpunkan perkara yang halus sedangkan luarannya rata, seperti batang bulu burung. Dalam al-Quran ia bermakna berhala yang disembah selain Allah.
+JP: 1261
+@كوكب
+J: Makna terasnya ialah kilauan sesuatu yang berkumpul padat, seperti bintang dan kilatan besi. Dalam al-Quran ia bermakna bintang atau planet.
+JP: 1910
+@زيت
+J: Makna terasnya ialah minyak yang pekat, iaitu minyak yang diperah daripada zaitun. Dalam al-Quran ia hanya digunakan untuk minyak, buah dan pokok zaitun.
+JP: 873
+@شرح
+J: Makna terasnya ialah membelah sesuatu yang tebal sehingga menjadi nipis dan lebar, seperti menghiris daging. Dari situ datang makna menjelaskan, dan melapangkan dada.
+JP: 1125
+@صغر
+J: Makna terasnya ialah rendah atau kurang saiznya berbanding yang lain, seperti matahari yang condong hendak terbenam. Dari situ datang makna kecil, muda, dan juga hina kedudukan.
+JP: 1227
+@عقر
+J: Makna terasnya ialah beku dan tidak berkembang kerana kering di dalam, seperti pasir yang tidak menumbuhkan apa-apa. Dari situ datang makna mandul, dan menyembelih unta Nabi Salih.
+JP: 1499
+@عتو
+J: Makna terasnya ialah memanjang atau bertahan lama dalam keadaan keras, seperti orang tua yang mencapai usia lanjut. Dari situ datang makna degil, melampau dan enggan tunduk.
+JP: 1398
+@جثم
+J: Makna terasnya ialah melekat berlonggok di tanah, seperti arnab atau burung yang mendekam. Dalam al-Quran ia menggambarkan mayat kaum yang dibinasakan bergelimpangan di rumah mereka.
+JP: 277
+@لوح
+J: Makna terasnya ialah permukaan yang lebar, rata dan keras, seperti kepingan kayu dan papan tulis. Dari situ datang papan kapal, kepingan Taurat dan Luh Mahfuz.
+JP: 1959
+@حوت
+J: Makna terasnya ialah tubuh yang besar dan bulat. Dalam al-Quran ia bermakna ikan, termasuk ikan besar yang menelan Nabi Yunus.
+JP: 371
+@كلب
+J: Makna terasnya ialah menggigit dan memegang dengan kuat supaya tidak terlepas, seperti anjing dan cangkuk besi. Dalam al-Quran ia bermakna anjing dan melatih haiwan pemburu.
+JP: 1919
+@بطش
+J: Makna terasnya ialah tekanan yang sangat berat sehingga hampir meremukkan, seperti muatan unta yang terlalu berat. Dari situ datang makna menyergap dan menghukum dengan keras.
+JP: 137
+@غدو
+J: Makna terasnya ialah cahaya pagi yang muncul dan bertambah selepas gelap. Dari situ datang makna keluar pada awal pagi, dan hari esok.
+JP: 1558
+@خون
+J: Makna terasnya ialah kekurangan yang berlaku secara tersembunyi dari dalam, seperti tali timba yang tiba-tiba putus. Khianat ialah mengurangkan amanah atau janji secara diam-diam.
+JP: 611
+@عذر
+J: Makna terasnya ialah sesuatu yang melintang dan menghalang, seperti tebing lembah dan jambang di pipi. Alasan atau keuzuran ialah perkara yang menghalang daripada dipersalahkan.
+JP: 1429
+@بكي
+J: Makna terasnya ialah keluarnya cecair sedikit demi sedikit seperti diperah, contohnya tumbuhan yang mengalirkan getah apabila dipotong. Menangis ialah air mata yang keluar kerana tekanan rasa di dalam.
+JP: 159
+@رهق
+J: Makna terasnya ialah mengejar sehingga dapat lalu menyelubungi dengan kasar, seperti anjing yang mengepung buruan. Dari situ datang makna menutupi wajah dengan kehinaan, dan membebani seseorang.
+JP: 864
+@ضيف
+J: Makna terasnya ialah condong dan bersandar kepada sesuatu, seperti matahari yang hampir terbenam. Tetamu ialah orang yang singgah kepada tuan rumah.
+JP: 1292
+@بضع
+J: Makna terasnya ialah kepingan daging atau seumpamanya yang terpisah dalam ketulan. Dari situ datang makna barang dagangan sebagai sebahagian harta, dan beberapa tahun.
+JP: 133
+@خضر
+J: Makna terasnya ialah penuh dengan kesegaran dan air, seperti tumbuhan muda. Warna hijau diambil daripadanya kerana lembut pada pandangan dan lazim pada tanaman.
+JP: 570
+@خطب
+J: Makna terasnya ialah menarik perhatian dengan lembut tetapi berpengaruh. Dari situ datang makna meminang, berucap kepada orang lain, dan urusan penting.
+JP: 576
+@قرع
+J: Makna terasnya ialah permukaan keras yang terdedah tanpa penutup, seperti halaman rumah dan kepala yang botak. Daripada ketukan pada permukaan itu datang al-Qari'ah, iaitu kiamat yang mengetuk hati.
+JP: 1770
+@عرج
+J: Makna terasnya ialah condong daripada lurus ketika bergerak naik atau ke sisi, seperti orang tempang dan jalan yang membelok. Dari situ datang makna naik ke langit, dan tangga-tangga.
+JP: 1441
+@ترف
+J: Makna terasnya ialah penuh dengan kelembutan sehingga menonjol, seperti bonjol kecil di bibir atas. Dalam al-Quran ia menggambarkan orang yang hidup mewah dan tenggelam dalam kesenangan.
+JP: 205
+@لوم
+J: Makna terasnya ialah melekat dan padat, seperti madu yang masih dalam sarangnya. Dari situ datang makna menyalahkan seseorang kerana perbuatannya yang melekat padanya.
+JP: 1998
+@تسع
+J: Jabal tidak menemui kegunaan lain bagi akar ini selain bilangan sembilan. Beliau cenderung mengaitkannya dengan makna keluasan.
+JP: 207
+@أرك
+J: Makna terasnya ialah menetap atau bertaut dengan lembut, seperti unta yang tidak meninggalkan tempatnya dan luka yang merapat. Arikah ialah katil berkelambu tempat seseorang duduk dengan selesa.
+JP: 843
+@طرق
+J: Makna terasnya ialah memanjangnya sesuatu yang lembut kerana tekanan, seperti logam yang diketuk dan jalan yang kerap dipijak. Dari situ datang makna jalan, cara hidup, dan yang datang pada waktu malam.
+JP: 1323
+@علق
+J: Makna terasnya ialah tersangkut dan melekat, seperti buruan yang terkena jerat. 'Alaqah ialah peringkat janin yang melekat pada dinding rahim.
+JP: 1510
+@نشر
+J: Makna terasnya ialah tersebar dan terbentang, seperti tumbuhan yang merata dan kain yang dibuka lipatannya. Dari situ datang makna menyebarkan rahmat, membuka kitab amalan, dan menghidupkan semula.
+JP: 2197
+@فوج
+J: Makna terasnya ialah satu kumpulan yang terpisah daripada kumpulan lain. Dalam al-Quran ia bermakna manusia yang datang berbondong-bondong.
+JP: 1633
+@عون
+J: Makna terasnya ialah tambahan tenaga dari dalam atau luar, seperti lembu yang beranak lagi selepas anak sulungnya. Dari situ datang makna pertolongan, dan umur pertengahan.
+JP: 1532
+@حرف
+J: Makna terasnya ialah tepi atau hujung sesuatu, seperti tepi gunung dan kapal. Dari situ datang makna menyelewengkan kata daripada maksudnya, dan orang yang beribadat di pinggiran tanpa keyakinan.
+JP: 410
+@أسر
+J: Makna terasnya ialah mengikat dengan tali halus supaya kekal pada tempatnya, seperti tali kulit yang mengikat pelana. Dari situ datang makna tawanan, dan kekukuhan tubuh manusia.
+JP: 989
+@قفو
+J: Makna terasnya ialah berada di bahagian belakang, seperti tengkuk. Dari situ datang makna mengikut jejak, menyusulkan rasul demi rasul, dan larangan mengikut sesuatu tanpa ilmu.
+JP: 1818
+@قدس
+J: Makna terasnya ialah memelihara sesuatu yang bernilai supaya tidak tercemar, seperti mutiara dalam cangkerang. Dari situ datang makna kesucian Allah, Ruhul Qudus dan tanah yang disucikan.
+JP: 1746
+@هات
+J: Jabal membincangkan ungkapan ajakan ini di bawah akar yang bermakna jurang yang sangat dalam. Beliau mencadangkan ia membawa maksud "marilah, mendekatlah segera", dan menolak dakwaan ia kata pinjaman.
+JP: 2283
+@نسك
+J: Makna terasnya ialah membersihkan sesuatu daripada kotoran, seperti perak yang dileburkan dan kain yang dibasuh. Dari situ datang makna ibadat yang menyucikan, terutama ibadat haji dan sembelihan.
+JP: 2191
+@رغب
+J: Makna terasnya ialah perut yang luas dan banyak menerima makanan. Dari situ datang makna keinginan yang kuat kepada sesuatu, atau berpaling daripadanya.
+JP: 822
+@جوع
+J: Makna terasnya ialah kosongnya perut atau bekas daripada isinya, seperti periuk yang tidak penuh. Dalam al-Quran ia bermakna lapar, lawan kepada kenyang.
+JP: 314
+@هلل
+J: Makna terasnya ialah hilangnya bahagian tengah sesuatu sedangkan tepinya masih ada, seperti anak bulan. Dari situ datang makna anak bulan, dan menyebut nama dengan suara kuat ketika menyembelih.
+JP: 2309
+@عقد
+J: Makna terasnya ialah ikatan yang kuat hingga ke dalam, seperti simpulan tali dan binaan yang dilekatkan. Dari situ datang makna perjanjian, akad nikah dan sumpah yang disengajakan.
+JP: 1498
+@جوز
+J: Makna terasnya ialah merentas dari satu hujung ke hujung lain, seperti kayu alang yang menahan bumbung. Dari situ datang makna menyeberang laut, dan melepaskan kesalahan.
+JP: 307
+@سنبل
+J: Makna terasnya ialah hujung tanaman yang menjulur dan mengandungi biji. Dalam al-Quran ia bermakna tangkai bijirin seperti gandum.
+JP: 1083
+@حرب
+J: Makna terasnya ialah merampas atau mengambil sesuatu dengan kuat dan tajam, seperti mata tombak. Dari situ datang makna peperangan, dan mihrab.
+JP: 401
+@دأب
+J: Makna terasnya ialah terus melakukan sesuatu dengan bersungguh tanpa kendur, seperti perjalanan jauh yang tidak berhenti. Dari situ datang makna tabiat atau kebiasaan sesuatu kaum.
+JP: 626
+@أمد
+J: Makna terasnya ialah had paling jauh yang dapat dicapai, seperti kapal yang sarat muatan dan garis penamat lumba kuda. Dari situ datang makna tempoh masa yang panjang.
+JP: 2045
+@قلم
+J: Makna terasnya ialah meraut hujung sesuatu sedikit demi sedikit sehingga kemas. Dari situ datang makna pena, dan batang anak panah untuk mengundi.
+JP: 1832
+@نقذ
+J: Makna terasnya ialah melepaskan sesuatu dengan kuat daripada genggaman yang tidak disukai. Dalam al-Quran ia bermakna menyelamatkan.
+JP: 2245
+@فشل
+J: Makna terasnya ialah tampak besar di luar tetapi kosong di dalam. Dari situ datang makna hilang semangat dan gentar ketika berhadapan musuh.
+JP: 1675
+@صرر
+J: Makna terasnya ialah terikat rapat sehingga tidak merebak, seperti wang yang disimpul dalam uncang. Dari situ datang makna berterusan dalam dosa, dan angin yang sangat sejuk.
+JP: 1210
+@درأ
+J: Makna terasnya ialah menolak atau meluru dengan kuat tanpa beransur, seperti banjir yang datang mengejut. Dari situ datang makna menolak hukuman dan menangkis keburukan dengan kebaikan.
+JP: 644
+@هنأ
+J: Makna terasnya ialah sesuatu yang meresap dalam badan dengan baik dan menyenangkan, seperti makanan yang lazat dan mudah dihadam. Dalam al-Quran ia digunakan untuk makan dan minum dengan selesa.
+JP: 2326
+@فخر
+J: Makna terasnya ialah besar pada rupa tetapi kosong di dalam, seperti tembikar yang keras dan ringan. Dari situ datang makna berbangga diri dan tanah liat yang dibakar.
+JP: 1638
+@لمس
+J: Makna terasnya ialah menyentuh permukaan dengan lembut untuk mengenali atau memperbaikinya, seperti meraba haiwan untuk mengetahui gemuknya. Dari situ datang makna mencari, dan kiasan untuk hubungan suami isteri.
+JP: 2000
+@صعد
+J: Makna terasnya ialah naik dengan berat atau sedikit demi sedikit, seperti mendaki bukit yang sukar. Dari situ datang makna azab yang mendaki, dan permukaan bumi.
+JP: 1223
+@برج
+J: Makna terasnya ialah menonjol dengan jelas daripada sekelilingnya, seperti bunga pada pokok. Dari situ datang makna menara, gugusan bintang, dan mempamerkan perhiasan.
+JP: 99
+@كفل
+J: Makna terasnya ialah menyokong bahagian belakang, seperti kain alas yang menahan penunggang unta. Dari situ datang makna menjaga anak yatim, menjamin, dan bahagian yang ditanggung.
+JP: 1908
+@غنم
+J: Makna terasnya ialah memperoleh sesuatu yang baru ke dalam milik dengan mudah. Dari situ datang makna harta rampasan perang, dan kambing yang cepat berkembang biak.
+JP: 1612
+@سلح
+J: Makna terasnya ialah menembusi dengan tajam dan memanjang, seperti pedang. Dalam al-Quran ia bermakna senjata.
+JP: 1055
+@أسو
+J: Makna terasnya ialah sesuatu yang kuat mengisi ruang sehingga sama rata, seperti tiang yang menyangga bumbung dan ubat yang merapatkan luka. Teladan ialah orang yang kita berusaha menyamainya.
+JP: 938
+@صلب
+J: Makna terasnya ialah keras dan padu serta memanjang, seperti batu pejal dan tulang belakang. Menyalib dinamakan demikian kerana tubuh diikat pada sesuatu yang tegak.
+JP: 1248
+@حبر
+J: Makna terasnya ialah kesan indah yang tampak daripada sesuatu yang lembut di dalam, seperti kain bercorak. Dari situ datang makna digembirakan dalam syurga, dan ulama Yahudi.
+JP: 364
+@وبل
+J: Makna terasnya ialah besar, tebal dan berat, seperti kayu pemukul yang kasar. Dari situ datang makna hujan lebat, dan akibat buruk yang berat.
+JP: 167
+@كنن
+J: Makna terasnya ialah terlindung dalam rongga yang kukuh, seperti anak panah dalam bekasnya dan orang di dalam gua. Dari situ datang makna menyembunyikan isi hati dan mutiara yang tersimpan.
+JP: 1925
+@بلس
+J: Makna terasnya ialah menyimpan ketajaman yang tidak tampak di luar, seperti biji-biji keras di dalam buah tin. Dari situ datang makna terdiam berputus asa, dan daripadanya dikaitkan nama Iblis.
+JP: 172
+@صدف
+J: Makna terasnya ialah renggang dan menyimpang sehingga tidak bertemu rapat, seperti kaki kuda yang mengangkang ke luar. Dari situ datang makna berpaling, dan dua sisi gunung.
+JP: 1206
+@كرب
+J: Makna terasnya ialah sesuatu yang tebal menghimpit sehingga hampir bersambung, seperti tali yang dililit pada tali lain. Dari situ datang makna kesusahan yang menekan jiwa.
+JP: 1882
+@خرق
+J: Makna terasnya ialah menembusi dengan kasar dan kuat, seperti lubang pada dinding atau kain. Dari situ datang makna membocorkan kapal, dan mereka-reka dusta.
+JP: 549
+@زخرف
+J: Makna terasnya ialah hiasan halus dan banyak pada permukaan, seperti riak air ditiup angin. Dari situ datang makna emas, perhiasan, dan kata-kata yang diperindah untuk menipu.
+JP: 883
+@قرف
+J: Makna terasnya ialah mengupas kulit yang melekat, seperti kulit kayu dan kuping luka. Dari situ datang makna mengusahakan sesuatu, terutama melakukan dosa.
+JP: 1771
+@خرص
+J: Makna terasnya ialah sesuatu yang keluar daripada yang lain secara tersendiri, seperti ranting daripada pokok. Dari situ datang makna meneka atau berkata tanpa ilmu, lalu berdusta.
+JP: 547
+@وسوس
+J: Makna terasnya ialah bisikan yang amat halus, seperti geseran barang kemas. Syaitan membisikkan kejahatan ke dalam hati manusia dengan cara itu.
+JP: 2363
+@قصر
+J: Makna terasnya ialah menahan sesuatu daripada memanjang atau merebak, seperti rambut yang dipendekkan. Dari situ datang makna meringkaskan solat, istana yang tertutup, dan menundukkan pandangan.
+JP: 1792
+@نحت
+J: Makna terasnya ialah mengikis permukaan yang keras dengan teliti, seperti tukang kayu. Dalam al-Quran ia bermakna memahat gunung menjadi rumah dan mengukir berhala.
+JP: 2161
+@رجف
+J: Makna terasnya ialah bergoncang kuat dari pangkalnya sehingga hampir tercabut, seperti gigi yang longgar. Dari situ datang makna gempa, dan menyebarkan berita yang menggemparkan.
+JP: 764
+@جسد
+J: Makna terasnya ialah jisim yang padat, kering dan beku, seperti darah yang telah mengering. Dalam al-Quran ia bermakna tubuh, seperti patung anak lembu yang tidak bernyawa.
+JP: 312
+@نزغ
+J: Makna terasnya ialah mencucuk untuk menggerakkan atau menghasut. Dalam al-Quran ia tentang hasutan syaitan yang merosakkan hubungan sesama manusia.
+JP: 2177
+@غوث
+J: Makna terasnya ialah menjerit meminta dilepaskan daripada kesusahan yang berat. Dari situ datang makna meminta pertolongan dan memberi bantuan.
+JP: 1555
+@مضي
+J: Makna terasnya ialah menembusi atau berlalu dengan kuat, seperti pedang yang tajam. Dari situ datang makna berlalu, meneruskan perjalanan, dan kisah umat dahulu.
+JP: 2087
+@نوم
+J: Makna terasnya ialah tenang dan hilang ketajaman, seperti air yang diam dan angin yang reda. Dalam al-Quran ia bermakna tidur.
+JP: 2263
+@حصد
+J: Makna terasnya ialah memotong tanaman setelah kering dan matang. Secara kiasan ia menggambarkan kaum yang dibinasakan seperti tanaman yang telah dituai.
+JP: 442
+@شفي
+J: Makna terasnya ialah tepi atau hujung sesuatu, seperti bibir jurang. Sembuh dikaitkan dengannya kerana badan terlepas daripada beban penyakit, dan hati juga lega daripada kemarahan.
+JP: 1150
+@شأن
+J: Makna terasnya ialah cabang halus yang menjalar dan menghubungkan, seperti urat air mata di kepala. Dari situ datang makna urusan atau hal keadaan.
+JP: 1174
+@رذل
+J: Makna terasnya ialah yang tinggal setelah bahagian baiknya diambil. Dari situ datang makna hina, dan umur paling lemah ketika tua.
+JP: 792
+@شيخ
+J: Makna terasnya ialah keringnya badan dan pudarnya kesegaran muda. Dalam al-Quran ia bermakna orang tua.
+JP: 1112
+@مجد
+J: Makna terasnya ialah penuh dengan isi yang baik dan menguatkan, seperti unta yang kenyang di padang subur. Keagungan ialah terkumpulnya sifat-sifat mulia dengan sempurna.
+JP: 2032
+@شقو
+J: Makna terasnya ialah penat yang memerah seluruh tenaga, seperti berlawan ketahanan dengan unta. Dari situ datang makna celaka dan sengsara, lawan kepada bahagia.
+JP: 1156
+@عصب
+J: Makna terasnya ialah mengikat beberapa benda bersama dengan sesuatu yang kuat, seperti urat yang menyambung sendi. Dari situ datang makna kumpulan yang bersatu, dan hari yang amat berat.
+JP: 1472
+@سول
+J: Makna terasnya ialah melondeh kerana lembut tetapi mengandungi isi yang berat, seperti awan yang labuh. Dari situ datang makna nafsu atau syaitan memudahkan dan memperindahkan sesuatu keburukan.
+JP: 1049
+@قدد
+J: Makna terasnya ialah memotong sesuatu yang kuat secara memanjang, seperti menghiris kulit menjadi tali. Dari situ datang makna baju yang koyak memanjang, dan golongan yang berpecah-pecah.
+JP: 1739
+@بول
+J: Makna terasnya ialah menyimpan sesuatu yang halus di dalam yang kemudian keluar atau tampak kesannya, seperti botol dan bekas wangian. Dalam al-Quran ia bermakna hal, keadaan atau fikiran.
+JP: 166
+@سرق
+J: Makna terasnya ialah mengambil sesuatu dari tempat simpanannya secara tersembunyi. Dari situ datang makna mencuri harta, dan mencuri dengar berita langit.
+JP: 1000
+@لحق
+J: Makna terasnya ialah menyusul sesuatu yang mendahului lalu bersambung dengannya, seperti buah yang keluar selepas buah pertama. Dari situ datang makna mengikuti dan digabungkan bersama.
+JP: 1961
+@حلي
+J: Makna terasnya ialah sesuatu yang diterima dengan senang oleh deria dan jiwa, seperti rasa manis. Dari situ datang makna perhiasan emas dan perak.
+JP: 478
+@مكث
+J: Makna terasnya ialah tinggal dan menunggu di suatu tempat untuk suatu masa. Ia juga menggambarkan bacaan yang perlahan dan tenang.
+JP: 2100
+@خيب
+J: Makna terasnya ialah kosong daripada kebaikan yang diharapkan, seperti tanah yang tidak terkena hujan sedangkan sekelilingnya basah. Dari situ datang makna kecewa dan rugi.
+JP: 519
+@شهب
+J: Makna terasnya ialah api atau cahaya yang memancar terang di bahagian atas, seperti hujung kayu yang menyala. Dalam al-Quran ia bermakna suluh api dan tahi bintang yang mengejar syaitan.
+JP: 1175
+@صلصل
+J: Makna terasnya ialah padat dan kering sehingga berbunyi, seperti tanah liat yang telah mengeras. Dalam al-Quran ia tentang bahan asal kejadian manusia.
+JP: 1240
+@قنط
+J: Makna terasnya ialah jiwa yang dipenuhi kekerasan sehingga tiada ruang untuk harapan masuk. Dalam al-Quran ia bermakna putus asa daripada rahmat Allah.
+JP: 1849
+@سقف
+J: Makna terasnya ialah penutup yang menaungi ruang kosong di bawahnya, seperti bumbung rumah. Langit juga disifatkan sebagai bumbung yang dipelihara.
+JP: 1035
+@دخر
+J: Makna terasnya ialah lemahnya jiwa sehingga tiada lagi rasa megah atau daya melawan. Dalam al-Quran ia bermakna tunduk dan hina.
+JP: 635
+@عتب
+J: Makna terasnya ialah sesuatu yang tinggi dan kasar melintang di laluan, seperti ambang pintu. Teguran ialah rasa kurang senang yang menghalang keredaan, dan meminta uzur bermakna memohon supaya ia dihilangkan.
+JP: 1398
+@نفد
+J: Makna terasnya ialah habis sepenuhnya, seperti telaga yang kering airnya. Dalam al-Quran ia menegaskan bahawa apa yang ada di sisi Allah tidak akan habis.
+JP: 2233
+@حصب
+J: Makna terasnya ialah melontar permukaan dengan benda kecil yang keras, seperti batu kerikil. Dari situ datang makna ribut batu sebagai azab, dan bahan bakar yang dicampakkan ke neraka.
+JP: 441
+@كسف
+J: Makna terasnya ialah memotong satu kepingan daripada sesuatu yang lebar, seperti cebisan roti atau kain. Dalam al-Quran ia bermakna kepingan langit atau gumpalan awan.
+JP: 1893
+@سفن
+J: Makna terasnya ialah mengikis permukaan untuk meratakan atau melubangkannya, seperti menarah kayu. Kapal dinamakan safinah kerana ia dibuat daripada kayu yang ditarah.
+JP: 1027
+@سدد
+J: Makna terasnya ialah bahan yang bertimbun mengisi celah sehingga tiada yang dapat lalu, seperti empangan dan penyumbat botol. Dari situ datang makna penghalang, dan perkataan yang tepat.
+JP: 973
+@طفل
+J: Makna terasnya ialah sesuatu yang baru lahir daripada asalnya dalam keadaan kecil dan lembut. Dalam al-Quran ia bermakna kanak-kanak kecil.
+JP: 1337
+@هزز
+J: Makna terasnya ialah bergerak-gerak dengan ringan, seperti air yang berkocak. Dari situ datang makna menggoncang pokok tamar, dan bumi yang hidup bergerak selepas hujan.
+JP: 2300
+@صبب
+J: Makna terasnya ialah mencurahkan sesuatu dari atas ke bawah dengan kuat. Dalam al-Quran ia digunakan untuk hujan, air panas neraka dan azab.
+JP: 1182
+@زور
+J: Makna terasnya ialah himpunan yang melengkung atau condong, seperti tulang-tulang dada. Dari situ datang makna menziarahi, matahari yang condong, dan perkataan dusta yang menyimpang.
+JP: 888
+@عقم
+J: Makna terasnya ialah kering dan keras di dalam sehingga tiada yang keluar daripadanya, seperti sendi tulang. Dari situ datang makna mandul, dan angin yang tidak membawa kebaikan.
+JP: 1502
+@غضض
+J: Makna terasnya ialah lembut dan segar, seperti tumbuhan yang baru tumbuh. Daripada makna melembutkan datang perintah merendahkan pandangan dan suara.
+JP: 1585
+@عور
+J: Makna terasnya ialah celah atau bukaan pada permukaan yang mendedahkan bahagian dalam, seperti rekahan gunung. Dari situ datang makna aurat, dan rumah yang terdedah kepada musuh.
+JP: 1435
+@ثبر
+J: Makna terasnya ialah mengecut dan tertahan, seperti air laut yang surut. Dari situ datang makna kebinasaan, kerana kebaikan seseorang terhenti.
+JP: 229
+@سرج
+J: Makna terasnya ialah sumbu memanjang yang membawa cahaya yang menenangkan, seperti pelita. Dalam al-Quran ia menggambarkan matahari dan Rasulullah sebagai pelita yang menerangi.
+JP: 993
+@زلف
+J: Makna terasnya ialah bergerak turun menuju satu tempat sehingga berkumpul di situ, seperti air yang memenuhi kolam. Dari situ datang makna mendekatkan, kedudukan yang hampir, dan bahagian awal malam.
+JP: 913
+@صرح
+J: Makna terasnya ialah tampak jelas kerana tiada yang menutupinya, seperti bangunan tinggi yang tersendiri. Dalam al-Quran ia bermakna istana atau binaan tinggi.
+JP: 1215
+@مهن
+J: Makna terasnya ialah lemah kerana hilang kekuatannya, seperti kain yang koyak. Dari situ datang makna hina, dan air mani yang dipandang lemah.
+JP: 2133
+@نعج
+J: Makna terasnya ialah tubuh berisi yang lembut, seperti tanah datar yang subur. Dalam al-Quran ia bermakna kambing biri-biri betina.
+JP: 2222
+@كوب
+J: Makna terasnya ialah benda berongga yang bulat, seperti gelas tanpa pemegang dan gendang. Dalam al-Quran ia bermakna piala minuman ahli syurga.
+JP: 1861
+@طبق
+J: Makna terasnya ialah menutup sesuatu dengan penutup yang sepadan dan rapat, seperti penutup tempayan. Dari situ datang makna langit yang berlapis-lapis, dan keadaan demi keadaan.
+JP: 1310
+@ضوأ
+J: Makna terasnya ialah sinar yang keluar daripada sesuatu dan menghapuskan gelap. Jabal membezakannya daripada nur kerana dhiya' memancar daripada puncanya sendiri, seperti matahari.
+JP: 1265
+@خطف
+J: Makna terasnya ialah merampas sesuatu dengan pantas, seperti serigala menyambar kambing. Dalam al-Quran ia digunakan untuk kilat yang menyambar penglihatan dan manusia yang diculik.
+JP: 578
+@فرش
+J: Makna terasnya ialah terhampar dengan nipis atau lembut, seperti tanah yang rata. Dari situ datang makna hamparan, ternakan kecil, dan kelkatu yang berterbangan lemah.
+JP: 1656
+@رغد
+J: Makna terasnya ialah lembut dan menyenangkan kerana bercampur elok, seperti susu yang dimasak dengan tepung. Dari situ datang makna rezeki yang luas dan mudah diperoleh.
+JP: 823
+@رهب
+J: Makna terasnya ialah kosong di dalam sedangkan luarannya masih utuh, seperti unta yang sangat kurus. Gerun ialah rasa kosong dan lemah di dalam hati, dan rahib ialah orang yang takut lalu beribadat.
+JP: 862
+@سلو
+J: Makna terasnya ialah menyimpan sesuatu yang istimewa dan mencukupi di dalam, seperti lemak pada kambing. Daripadanya datang makna terhibur kerana merasa cukup, dan Jabal cenderung mentafsirkan salwa sebagai madu.
+JP: 1047
+@صبأ
+J: Makna terasnya ialah keluar menembusi yang melingkunginya dengan kuat, seperti gigi yang tumbuh dan bintang yang terbit. Dari situ datang makna keluar daripada satu agama ke agama lain, dan kaum Sabi'in.
+JP: 1187
+@قرد
+J: Makna terasnya ialah benda halus yang melekat dan menggumpal, seperti bulu yang kusut. Dalam al-Quran ia bermakna kera.
+JP: 1765
+@خسأ
+J: Makna terasnya ialah menghalau sesuatu yang hina supaya menjauh, seperti menghalau anjing. Dari situ datang makna terusir dan hina, dan pandangan yang kembali dengan hampa.
+JP: 554
+@نكل
+J: Makna terasnya ialah mengikat sesuatu dengan yang keras supaya tidak terlepas, seperti belenggu kaki. Dari situ datang makna hukuman yang menjadi pengajaran supaya orang lain berhenti.
+JP: 2259
+@قسو
+J: Makna terasnya ialah keras dan kering di dalam, seperti batu dan tanah yang tidak bertumbuhan. Dalam al-Quran ia menggambarkan hati yang tidak tersentuh oleh peringatan.
+JP: 1777
+@لفو
+J: Makna terasnya ialah sesuatu yang didapati berada di atas muka bumi atau dalam jangkauan. Dari situ datang makna mendapati seseorang dalam sesuatu keadaan.
+JP: 1984
+@زلزل
+J: Makna terasnya ialah tergelincir dari tempatnya, seperti kaki di atas batu licin. Pengulangan bunyinya menggambarkan goncangan yang berkali-kali, iaitu gempa bumi dan ujian yang menggegarkan.
+JP: 909
+@حيض
+J: Makna terasnya ialah mengalirnya cecair seperti darah yang terkumpul di dalam. Dalam al-Quran ia bermakna darah haid dan tempohnya.
+JP: 449
+@فيأ
+J: Makna terasnya ialah beralih dari satu sisi ke sisi lain dengan ringan, seperti tanaman yang dilenggokkan angin. Dari situ datang makna bayang yang bergerak, kembali, dan harta yang kembali kepada kaum Muslimin.
+JP: 1617
+@سرح
+J: Makna terasnya ialah bergerak lepas dengan mudah dan lapang, seperti ternakan yang dilepaskan ke padang. Dari situ datang makna melepaskan isteri dengan cara yang baik.
+JP: 994
+@فرغ
+J: Makna terasnya ialah kosongnya bekas daripada isinya, seperti bejana dan lembah yang kering. Dari situ datang makna selesai daripada kerja, hati yang kosong, dan mencurahkan kesabaran.
+JP: 1661
+@كسو
+J: Makna terasnya ialah menutupi sesuatu sepenuhnya seperti pakaian. Dalam al-Quran ia digunakan untuk memberi pakaian, dan daging yang membaluti tulang.
+JP: 1891
+@جزأ
+J: Makna terasnya ialah sebahagian tertentu daripada sesuatu yang digenggam atau dilingkungi, seperti hulu pisau. Dari situ datang makna bahagian, pecahan dan juzuk.
+JP: 306
+@سأم
+J: Makna terasnya ialah jemu, iaitu tidak sabar terhadap sesuatu yang berpanjangan. Dalam al-Quran ia tentang larangan jemu menulis hutang, dan malaikat yang tidak jemu bertasbih.
+JP: 1070
+@أصر
+J: Makna terasnya ialah mengikat untuk menahan atau mengumpulkan, seperti kain pembungkus rumput. Dari situ datang makna perjanjian yang berat dan beban kewajipan.
+JP: 1214
+@قنطر
+J: Makna terasnya ialah melangkaui secara berturutan, seperti menyeberang sungai melalui jambatan. Dalam al-Quran qintar menggambarkan harta yang amat banyak.
+JP: 1849
+@سود
+J: Makna terasnya ialah himpunan yang padat atau besar dan menetap, seperti kumpulan pokok yang lebat. Dari situ datang makna warna hitam, dan sayyid iaitu ketua kaumnya.
+JP: 975
+@حسس
+J: Makna terasnya ialah sampai ke permukaan sesuatu dengan membuang apa yang melitupinya, seperti membakar bulu haiwan sembelihan. Dari situ datang makna membunuh, dan merasai dengan pancaindera.
+JP: 422
+@لوي
+J: Makna terasnya ialah membengkokkan atau memintal sesuatu, seperti ekor yang melengkung. Dari situ datang makna memutarbelitkan lidah ketika membaca kitab, dan memalingkan kepala.
+JP: 1937
+@أني
+J: Makna terasnya ialah sesuatu yang bersedia dan sesuai untuk tujuannya, seperti tanaman yang cukup masa. Dari situ datang makna bekas, tibanya waktu, saat-saat malam, dan air yang amat panas.
+JP: 2138
+@عنت
+J: Makna terasnya ialah patah atau rosak, seperti tulang yang retak semula. Dari situ datang makna kesukaran yang berat, dan takut terjerumus dalam zina.
+JP: 1536
+@خمس
+J: Makna terasnya ialah himpunan yang mengandungi ramai, seperti pasukan tentera. Jabal mengaitkan bilangan lima dengan tangan yang menghimpunkan jari-jari yang halus.
+JP: 607
+@كبت
+J: Makna terasnya ialah menolak dan menjatuhkan seseorang dengan hina, seperti rebah tersungkur ke muka. Dalam al-Quran ia bermakna menghinakan dan mengalahkan musuh.
+JP: 1861
+@قرح
+J: Makna terasnya ialah terkupasnya permukaan yang sihat sehingga keluar apa yang di dalam, seperti luka pada kulit. Dalam al-Quran ia bermakna luka dan kepedihan dalam peperangan.
+JP: 1764
