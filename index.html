@@ -12,22 +12,22 @@
     <title>Ifham</title>
   <style>
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0B0C;overflow:hidden}
-#splash svg{width:min(78vw,360px);height:auto;overflow:visible}
+#splash svg{width:min(52vw,220px);height:auto;overflow:visible}
 #splash path{transform-box:fill-box}
 
-#splash .sp-bk{transform-origin:50% 50%;animation:sp-open .45s cubic-bezier(.2,.9,.3,1) .1s both}
+#splash .sp-bk{transform-origin:50% 50%;animation:sp-open 0.28s cubic-bezier(.2,.9,.3,1) 0.06s both}
 @keyframes sp-open{0%{transform:scaleX(0.04) scaleY(1.2)}100%{transform:none}}
 #splash .sp-pg1,#splash .sp-pg2{transform-origin:0% 100%;opacity:0}
-#splash .sp-pg2{animation:sp-flip .34s ease-in-out .5s 2 forwards}#splash .sp-pg1{animation:sp-flip .34s ease-in-out .62s 2 forwards}
+#splash .sp-pg2{animation:sp-flip 0.21s ease-in-out 0.31s 2 forwards}#splash .sp-pg1{animation:sp-flip 0.21s ease-in-out 0.38s 2 forwards}
 @keyframes sp-flip{0%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(1);opacity:1}}
-#splash .sp-l-m{animation:sp-fade .3s ease-out .3s both}
-#splash .sp-l-a,#splash .sp-l-h,#splash .sp-l-f,#splash .sp-l-i{animation:sp-slide .4s cubic-bezier(.2,.9,.3,1) both}
-#splash .sp-l-a{animation-delay:1.0s}#splash .sp-l-h{animation-delay:1.06s}#splash .sp-l-f{animation-delay:1.12s}#splash .sp-l-i{animation-delay:1.18s}
+#splash .sp-l-m{animation:sp-fade 0.19s ease-out 0.19s both}
+#splash .sp-l-a,#splash .sp-l-h,#splash .sp-l-f,#splash .sp-l-i{animation:sp-slide 0.25s cubic-bezier(.2,.9,.3,1) both}
+#splash .sp-l-a{animation-delay:0.62s}#splash .sp-l-h{animation-delay:0.66s}#splash .sp-l-f{animation-delay:0.69s}#splash .sp-l-i{animation-delay:0.73s}
 @keyframes sp-slide{from{transform:translateX(420px);opacity:0}to{transform:none;opacity:1}}
 @keyframes sp-fade{from{opacity:0}to{opacity:1}}
-#splash .sp-dot{transform-origin:50% 100%;animation:sp-pop .3s cubic-bezier(.2,.9,.3,1) 1.5s both}
+#splash .sp-dot{transform-origin:50% 100%;animation:sp-pop 0.19s cubic-bezier(.2,.9,.3,1) 0.93s both}
 @keyframes sp-pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:none}}
-#splash{animation:sp-out .3s ease-in 2.05s forwards}@keyframes sp-out{to{opacity:0;transform:scale(1.08)}}
+#splash{animation:sp-out 0.19s ease-in 1.27s forwards}@keyframes sp-out{to{opacity:0;transform:scale(1.08)}}
 </style>
 </head>
   <body>
@@ -37,7 +37,7 @@
 if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.classList.add('top-dark');
 var s=document.getElementById('splash');if(!s){window.dispatchEvent(new Event('ifham:splashdone'));return}var done=function(){if(s&&s.parentNode)s.parentNode.removeChild(s);s=null;window.dispatchEvent(new Event('ifham:splashdone'))};
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
-s.addEventListener('click',done);setTimeout(done,2350);})();
+s.addEventListener('click',done);setTimeout(done,1500);})();
 </script>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
