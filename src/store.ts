@@ -47,10 +47,23 @@ export function exportJSON() {
   const s = state.value;
   return JSON.stringify({ app: 'ifham', version: 1, exportedAt: new Date().toISOString(), ...s }, null, 1);
 }
-export function importJSON(text: string) {
-  const d = JSON.parse(text);
-  if (d.app !== 'ifham' || typeof d.known !== 'object') throw new Error('Fail ini bukan sandaran Ifham.');
-  save({ known: d.known, cursor: d.cursor || 1, cats: d.cats || ALL, reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || 'dark', edits: d.edits || {}, focus: null, onboarded: true });
+export function importJSON(text: string): number {
+  let d: any;
+  try {
+    // buang BOM / teks lain di sekeliling objek JSON (cth. bila fail disimpan semula sebagai .txt)
+    const t = text.replace(/^\uFEFF/, '');
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    d = JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t);
+  } catch { throw new Error('Fail ini bukan sandaran Ifham (JSON rosak).'); }
+  if (d && d.app !== 'ifham' && d.state) d = d.state;
+  if (!d || typeof d.known !== 'object' || d.known === null) throw new Error('Fail ini bukan sandaran Ifham.');
+  save({
+    known: d.known, cursor: d.cursor || 1, cats: Array.isArray(d.cats) && d.cats.length ? d.cats : ALL,
+    reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || state.value.theme, edits: d.edits || {},
+    focus: null, onboarded: true, showTr: !!d.showTr, lastRead: d.lastRead || 0, lastPage: d.lastPage || 0,
+    lastExportKnown: Object.keys(d.known).length,
+  });
+  return Object.keys(d.known).length;
 }
 export const resetAll = () => { localStorage.removeItem(KEY); state.value = { ...initial, onboarded: true }; save({}); };
 

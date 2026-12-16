@@ -20,8 +20,18 @@ export function Settings() {
     } catch (e: any) { if (e?.name !== 'AbortError') toast('Eksport gagal'); }
   };
   const doImport = () => {
-    const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
-    i.onchange = async () => { const f = i.files?.[0]; if (!f) return; try { importJSON(await f.text()); toast('Kemajuan dipulihkan'); } catch (e: any) { toast(e.message || 'Fail tidak sah'); } };
+    // iOS Safari: input mesti berada dalam DOM supaya 'change' sentiasa berlaku, dan
+    // accept="application/json" menyebabkan fail sandaran kelabu (tak boleh dipilih) dalam app Fail.
+    const i = document.createElement('input'); i.type = 'file';
+    i.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+    document.body.appendChild(i);
+    const done = () => setTimeout(() => i.remove(), 0);
+    i.onchange = async () => {
+      const f = i.files?.[0]; done(); if (!f) return;
+      try { const n = importJSON(await f.text()); toast(`Kemajuan dipulihkan: ${fmt(n)} perkataan`); }
+      catch (e: any) { toast(e?.message || 'Fail tidak sah'); }
+    };
+    i.addEventListener('cancel', done);
     i.click();
   };
   const doReset = () => ask({ title: 'Padam semua kemajuan?', message: `${fmt(knownCount.value)} perkataan yang ditanda faham dan pembetulan makna akan dipadam dari peranti ini. Tindakan ini tidak boleh dibuat asal.`, confirm: 'Padam semua', destructive: true, run: () => { resetAll(); toast('Kemajuan dipadam'); go('/'); } });
