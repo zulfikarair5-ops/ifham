@@ -17,9 +17,9 @@
 
 #splash .sp-bk{transform-origin:50% 50%;animation:sp-open 0.28s cubic-bezier(.2,.9,.3,1) 0.06s both}
 @keyframes sp-open{0%{transform:scaleX(0.04) scaleY(1.2)}100%{transform:none}}
-#splash .sp-pg1,#splash .sp-pg2{transform-origin:0% 100%;opacity:0}
-#splash .sp-pg2{animation:sp-flip 0.21s ease-in-out 0.31s 2 forwards}#splash .sp-pg1{animation:sp-flip 0.21s ease-in-out 0.38s 2 forwards}
-@keyframes sp-flip{0%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(1);opacity:1}}
+#splash .sp-pg1,#splash .sp-pg2{animation:sp-fade .25s ease-out .2s both}
+
+
 #splash .sp-l-m{animation:sp-fade 0.19s ease-out 0.19s both}
 #splash .sp-l-a,#splash .sp-l-h,#splash .sp-l-f,#splash .sp-l-i{animation:sp-slide 0.25s cubic-bezier(.2,.9,.3,1) both}
 #splash .sp-l-a{animation-delay:0.62s}#splash .sp-l-h{animation-delay:0.66s}#splash .sp-l-f{animation-delay:0.69s}#splash .sp-l-i{animation-delay:0.73s}
