@@ -23,7 +23,7 @@ export function Home() {
   return (
     <div class="stack">
       <section class="home-hero" style={{ backgroundImage: `url(${masjid})` }}>
-        <div class="hh-brand"><img class="hh-wm" src={import.meta.env.BASE_URL + 'icons/v5/wordmark.svg'} alt="Ifham" width="84" height="30" /></div>
+        <div class="hh-brand"><img class="hh-wm" src={import.meta.env.BASE_URL + 'icons/v6/wordmark.svg'} alt="Ifham" width="84" height="30" /></div>
         <div class="hh-in">
           <div class="hh-date">{today()}</div>
           <h1 class="hh-title">Kenali<br />bahasa<br /><span>al-Quran</span></h1>
