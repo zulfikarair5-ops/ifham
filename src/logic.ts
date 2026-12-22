@@ -4,19 +4,6 @@ import { state } from './store';
 
 export const selected = (c: Card) => state.value.cats.includes(c.cat);
 
-/** first card at or after `order` that is selected and not yet known */
-export function nextCard(fromOrder: number): Card | undefined {
-  const cards = idx().cards, s = state.value;
-  for (let i = Math.max(0, fromOrder - 1); i < cards.length; i++) { const c = cards[i]; if (s.cats.includes(c.cat) && !s.known[c.id]) return c; }
-  for (let i = 0; i < Math.min(fromOrder - 1, cards.length); i++) { const c = cards[i]; if (s.cats.includes(c.cat) && !s.known[c.id]) return c; }
-  return undefined;
-}
-export function prevCard(beforeOrder: number): Card | undefined {
-  const cards = idx().cards, s = state.value;
-  for (let i = beforeOrder - 2; i >= 0; i--) { const c = cards[i]; if (s.cats.includes(c.cat)) return c; }
-  return undefined;
-}
-
 export const knownFreq = computed(() => {
   const k = state.value.known; let n = 0;
   for (const c of idx().cards) if (k[c.id]) n += c.freq;
@@ -70,25 +57,29 @@ export function focusList(kind: 'juz' | 'surah', n: number): Card[] {
   focusCache.set(key, list); return list;
 }
 export const focusLabel = (f: { kind: 'juz' | 'surah'; n: number }, surahMs: (n: number) => string) => (f.kind === 'juz' ? `Juz ${f.n}` : surahMs(f.n));
-const focusNext = (list: Card[], start: number) => {
+const NONE: ReadonlySet<string> = new Set();
+/** words the session draws from, and where the learner is in them */
+function queue(): { list: Card[]; at: number } {
   const s = state.value;
-  for (let k = 0; k < list.length; k++) { const c = list[(start + k) % list.length]; if (s.cats.includes(c.cat) && !s.known[c.id]) return c; }
-  return undefined;
+  if (!s.focus) return { list: idx().cards, at: Math.max(0, s.cursor - 1) };
+  const list = focusList(s.focus.kind, s.focus.n);
+  return { list, at: Math.max(0, list.findIndex((c) => c.order === s.focus!.cur)) };
+}
+const learnable = (c: Card, not: ReadonlySet<string>) => selected(c) && !state.value.known[c.id] && !not.has(c.id);
+const byDue = (list: Card[], not: ReadonlySet<string>) => {
+  const { skip } = state.value;
+  return list.filter((c) => skip[c.id] && learnable(c, not)).sort((a, b) => skip[a.id].due - skip[b.id].due || a.order - b.order);
+};
+/** next new word from the learner's place; skipped words only when nothing new is left */
+export function nextCard(not: ReadonlySet<string> = NONE): Card | undefined {
+  const { list, at } = queue(), { skip } = state.value;
+  for (let k = 0; k < list.length; k++) { const c = list[(at + k) % list.length]; if (!skip[c.id] && learnable(c, not)) return c; }
+  return byDue(list, not)[0];
+}
+/** a skipped word whose waiting time is over */
+export const returningCard = (not: ReadonlySet<string> = NONE): Card | undefined => {
+  const c = byDue(queue().list, not)[0];
+  return c && state.value.skip[c.id].due <= state.value.sess ? c : undefined;
 };
 /** the card to show now (Home / Sambung) */
-export function currentCard(): Card | undefined {
-  const s = state.value;
-  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.findIndex((c) => c.order === s.focus!.cur); return focusNext(list, Math.max(0, i)); }
-  return nextCard(s.cursor);
-}
-/** the card after `c` in the active sequence */
-export function followingCard(c: Card): Card | undefined {
-  const s = state.value;
-  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.indexOf(c); return focusNext(list, i + 1); }
-  return nextCard(c.order + 1);
-}
-export function precedingCard(c: Card): Card | undefined {
-  const s = state.value;
-  if (s.focus) { const list = focusList(s.focus.kind, s.focus.n); const i = list.indexOf(c); for (let k = i - 1; k >= 0; k--) if (s.cats.includes(list[k].cat)) return list[k]; return undefined; }
-  return prevCard(c.order);
-}
+export const currentCard = () => nextCard();

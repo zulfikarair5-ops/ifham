@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { effect, signal } from '@preact/signals';
 import { loadCore, loadCoverage, applyEdits } from './data';
-import { state } from './store';
+import { state, migrate } from './store';
+import { maintain } from './offline';
 import { route, go, Nav, Toast, Dialog, Skeleton, applyScroll } from './ui';
 import { Home } from './screens/Home';
 import { CardScreen, SessionDone } from './screens/Card';
@@ -49,7 +50,8 @@ export function App() {
   const [err, setErr] = useState('');
   useEffect(() => {
     loadCore()
-      .then(async () => { applyEdits(state.value.edits); if (state.value.focus) await loadCoverage(); setReady(true); })
+      
+      .then(async (ix) => { migrate(ix); applyEdits(state.value.edits); if (state.value.focus) await loadCoverage(); setReady(true); setTimeout(() => maintain().catch(() => {}), 4000); })
       .catch((e) => setErr(String(e)));
   }, []);
   const r = route.value;
@@ -63,7 +65,7 @@ export function App() {
 
   let screen, nav = true;
   let m;
-  if ((m = r.match(/^\/kad\/(\w+)/))) { screen = <CardScreen id={m[1]} seq={r.includes('s=1')} key={m[1]} />; nav = false; }
+  if ((m = r.match(/^\/kad\/(\w+)/))) { screen = <CardScreen id={m[1]} seq={r.includes('s=1')} re={r.includes('r=1')} key={m[1]} />; nav = false; }
   else if (r.startsWith('/sesi')) { screen = <SessionDone />; nav = false; }
   else if ((m = r.match(/^\/baca\/(juz|surah)\/(\d+)/))) screen = <Portion kind={m[1] as any} n={+m[2]} key={r} />;
   else if ((m = r.match(/^\/baca\/(\d+)/))) { screen = <Reader n={+m[1]} key={r} />; nav = false; }

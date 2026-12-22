@@ -4,35 +4,39 @@ import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
 import { alignWord } from '../align';
 import { card as getCard, groupCards, loadGroup, loadSurah, surahName, idx, byOrder, type GroupDetail, type LemmaDetail, type Ayah } from '../data';
-import { state, save, setKnown, isKnown, setEdit } from '../store';
-import { followingCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
+import { state, save, setKnown, setSkipped, isKnown, setEdit } from '../store';
+import { nextCard, returningCard, focusLabel, fmt, impactPct, coveragePct, currentCard, pct } from '../logic';
 import { go, back, toast, Sheet, IconArrow, IconBack, IconCheck, IconEdit, IconX, IconDown, IconChevron, IconHome } from '../ui';
 
 // ---------- learning session (10 cards) ----------
 export const SESSION = 10;
 // ids = cards met in this session, in order; res = what was decided on each (f = Faham, l = Langkau).
 // Position comes from the current card's place in ids, so going back and forward never counts a card twice.
-type Session = { ids: string[]; res: Record<string, 'f' | 'l'>; cov: number };
+// re = skipped words brought back in this session; they do not move the learner's place in the queue.
+type Session = { ids: string[]; re: string[]; res: Record<string, 'f' | 'l'>; cov: number };
 const session = signal<Session | null>(null);
-export const startSession = () => { session.value = { ids: [], res: {}, cov: coveragePct.value }; };
+const newSession = () => { session.value = { ids: [], re: [], res: {}, cov: coveragePct.value }; };
+export const startSession = () => { save({ sess: state.value.sess + 1 }); newSession(); };
+const RETURN_AT = [3, 6, 9]; // places (from 0) where a skipped word may come back: at most 3 of 10 cards
 const tally = (s: Session) => { const v = Object.values(s.res); return { done: v.length, known: v.filter((x) => x === 'f').length }; };
 const open = signal<Record<string, boolean>>({});
 
 const CAT_MS: Record<string, string> = {};
 
-export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
+export function CardScreen({ id, seq, re }: { id: string; seq: boolean; re?: boolean }) {
   const c = getCard(id);
   const [g, setG] = useState<GroupDetail | null>(null);
+  const [failed, setFailed] = useState(false);
   const [report, setReport] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number; dx: number; lock?: boolean } | null>(null);
 
   useEffect(() => {
     if (!c) return;
-    loadGroup(c.group).then(setG);
-    if (seq) { const f = state.value.focus; if (f) { if (f.cur !== c.order) save({ focus: { ...f, cur: c.order } }); } else if (state.value.cursor !== c.order) save({ cursor: c.order }); }
+    loadGroup(c.group).then(setG, () => setFailed(true));
+    if (seq && !re) { const f = state.value.focus; if (f) { if (f.cur !== c.order) save({ focus: { ...f, cur: c.order } }); } else if (state.value.cursor !== c.order) save({ cursor: c.order }); }
     // preload the next 3 cards' groups
-    let cur = c; for (let i = 0; i < 3; i++) { const n = followingCard(cur); if (!n) break; loadGroup(n.group); cur = n; }
+    const seen = new Set([id]); for (let i = 0; i < 3; i++) { const n = nextCard(seen); if (!n) break; loadGroup(n.group).catch(() => {}); seen.add(n.id); }
   }, [id]);
 
   if (!c) return <div><p>Kad tidak dijumpai.</p></div>;
@@ -40,8 +44,8 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
   const d = g?.lemmas.find((l) => l.id === id);
   const known = isKnown(id);
 
-  if (seq && !session.value) startSession();
-  if (seq && session.value && !session.value.ids.includes(id) && session.value.ids.length < SESSION) session.value = { ...session.value, ids: [...session.value.ids, id] };
+  if (seq && !session.value) newSession();
+  if (seq && session.value && !session.value.ids.includes(id) && session.value.ids.length < SESSION) session.value = { ...session.value, ids: [...session.value.ids, id], re: re ? [...session.value.re, id] : session.value.re };
   const ses = seq ? session.value : null;
   const pos = ses ? ses.ids.indexOf(id) : -1;
   const step = (k: boolean) => {
@@ -49,23 +53,25 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
     const r = k ? 'f' : s.res[id] === 'f' ? 'f' : 'l'; // Langkau on a card already understood keeps it as Faham
     session.value = { ...s, res: { ...s.res, [id]: r } };
   };
+  const show = (n: string, back = !!session.value?.re.includes(n)) => go(`/kad/${n}?s=1${back ? '&r=1' : ''}`, true);
   const goNext = () => {
     const s = session.value;
-    if (s && pos >= 0 && pos < s.ids.length - 1) return go(`/kad/${s.ids[pos + 1]}?s=1`, true); // revisiting: step forward through cards already met
+    if (s && pos >= 0 && pos < s.ids.length - 1) return show(s.ids[pos + 1]); // revisiting: step forward through cards already met
     if (s && s.ids.length >= SESSION) return go('/sesi', true);
-    let n = followingCard(c);
-    while (n && s && s.ids.includes(n.id)) n = followingCard(n);
-    if (n) go(`/kad/${n.id}?s=1`, true);
+    const met = new Set(s?.ids);
+    const again = s && RETURN_AT.includes(s.ids.length) ? returningCard(met) : undefined;
+    const n = again || nextCard(met);
+    if (n) show(n.id, !!again);
     else { toast(state.value.focus ? 'Semua perkataan di bahagian ini sudah difahami' : 'Tiada kad lagi dalam jenis pilihan anda'); go('/sesi', true); }
   };
   const prevId = ses && pos > 0 ? ses.ids[pos - 1] : null;
-  const goPrev = () => { if (prevId) go(`/kad/${prevId}?s=1`, true); };
+  const goPrev = () => { if (prevId) show(prevId); };
   const faham = () => {
     setKnown(id, true);
     if (seq) { step(true); goNext(); }
     // outside a session the button itself flips to "Sudah faham" (tap again to undo), so no toast
   };
-  const langkau = () => { step(false); goNext(); };
+  const langkau = () => { step(false); setSkipped(id); goNext(); };
   const unmark = () => setKnown(id, false);
 
   // swipe (sequence mode only): left = langkau, right = previous card
@@ -118,7 +124,7 @@ export function CardScreen({ id, seq }: { id: string; seq: boolean }) {
         <div class="impact">{known ? <>Sudah dikira dalam liputan anda</> : <><b>+{impactPct(c.freq, idx().total)}%</b> Al-Quran bila anda faham</>}</div>
       </div>
 
-      {!d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
+      {!d && failed ? <div class="empty"><b>Butiran tidak dapat dimuat</b><div>Sambung ke internet, atau muat turun data untuk luar talian di Tetapan.</div></div> : !d ? <div class="skel" style={{ height: '120px', marginTop: '12px' }} /> : (
         <>
           {(d.umd || d.muf || g?.jab || g?.maq) && <Kamus umd={d.umd} jab={g?.jab} muf={d.muf} maq={g?.maq} root={c.root} />}
           <Ayat d={d} example />
@@ -224,7 +230,7 @@ function Facts({ d, root }: { d: LemmaDetail; root: string }) {
       )}
       {s?.table && s.table.length > 1 && (
         <div class="fact" style={{ display: 'block' }}>
-          <span class="k">Struktur sarf (dalam Quran)</span>
+          <span class="k">Struktur sarf</span>
           <div class="sarf" style={{ marginTop: '8px' }}>
             {s.table.map(([k, v]) => <div key={k}><span class="k">{k}</span><span class="ar" lang="ar">{v}</span></div>)}
           </div>

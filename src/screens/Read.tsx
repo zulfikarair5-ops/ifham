@@ -59,6 +59,8 @@ export function Reader({ n }: { n: number }) {
   const [ayat, setAyat] = useState<Record<number, Ayah[]>>({});
   const strip = useRef<HTMLDivElement>(null);
   const known = state.value.known;
+  // keep the address on the page being read, so coming back from a word card returns here
+  const keepPlace = (p: number) => { const at = pageList()[p - 1]; if (at) try { history.replaceState(history.state, '', `#/baca/${at[0]}?a=${at[1]}`); } catch {} };
 
   // go to the starting page without animation
   useLayoutEffect(() => { const el = strip.current; if (el) el.scrollLeft = -(startPage - 1) * el.clientWidth; }, [n]);
@@ -69,6 +71,7 @@ export function Reader({ n }: { n: number }) {
     need.forEach((s) => { if (!ayat[s]) loadSurah(s).then((a) => setAyat((x) => ({ ...x, [s]: a }))); });
     const [s0] = pageList()[page - 1] || [n];
     save({ lastPage: page, lastRead: s0 });
+    if (page !== startPage || !route.value.includes('a=')) keepPlace(page);
   }, [page]);
 
   const onScroll = () => { const el = strip.current; if (!el) return; const p = Math.round(Math.abs(el.scrollLeft) / el.clientWidth) + 1; if (p !== page) setPage(p); };
@@ -116,9 +119,10 @@ function pageAyat(p: number): [number, number][] {
 
 function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; known: Record<string, number> }) {
   const [lines, setLines] = useState<MLine[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   // the basmala line uses page 1's QPC glyphs so it matches the size of the mushaf text
-  useEffect(() => { let live = true; loadMushafPage(p).then((l) => (l.some((x) => x[0] === 'b') ? loadMushafPage(1).then(() => l) : l)).then((l) => live && setLines(l)); return () => { live = false; }; }, [p]);
+  useEffect(() => { let live = true; loadMushafPage(p).then((l) => (l.some((x) => x[0] === 'b') ? loadMushafPage(1).then(() => l) : l)).then((l) => live && setLines(l), () => live && setFailed(true)); return () => { live = false; }; }, [p]);
   // size the page like print: widest line fills the width, 15 lines fill the height
   useLayoutEffect(() => {
     const el = ref.current; if (!el || !lines) return;
@@ -140,6 +144,7 @@ function Page({ p, ayat, known }: { p: number; ayat: Record<number, Ayah[]>; kno
     fit();
     const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
   }, [lines]);
+  if (failed) return <div class="mtext"><div class="empty"><b>Muka surat tidak dapat dimuat</b><div>Sambung ke internet, atau muat turun mushaf untuk luar talian di Tetapan.</div></div></div>;
   if (!lines) return <div class="mtext"><Skeleton rows={6} /></div>;
   const stat = (s: number, a: number, w: number) => { const ay = ayat[s]?.[a - 1]; return ay ? status(wordCards(ay[2]?.[w - 1]), known) : ''; };
   return (

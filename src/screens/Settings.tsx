@@ -1,5 +1,5 @@
-import { useState } from 'preact/hooks';
-import { idx, downloadAll } from '../data';
+import { idx } from '../data';
+import { download, isReady, progress, type Pack } from '../offline';
 import { state, save, exportJSON, importJSON, resetAll, knownCount } from '../store';
 import { go, back, TopBar, LargeTitle, Row, Seg, ask, toast, IconCheck } from '../ui';
 import type { CatId } from '../data';
@@ -7,7 +7,6 @@ import { fmt } from '../logic';
 
 export function Settings() {
   const s = state.value;
-  const [dl, setDl] = useState<string>('');
   const doExport = async () => {
     const text = exportJSON();
     const name = `ifham-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
@@ -26,7 +25,12 @@ export function Settings() {
   };
   const doReset = () => ask({ title: 'Padam semua kemajuan?', message: `${fmt(knownCount.value)} perkataan yang ditanda faham dan pembetulan makna akan dipadam dari peranti ini. Tindakan ini tidak boleh dibuat asal.`, confirm: 'Padam semua', destructive: true, run: () => { resetAll(); toast('Kemajuan dipadam'); go('/'); } });
   const toggleCat = (id: CatId) => { const on = s.cats.includes(id); if (on && s.cats.length === 1) return toast('Pilih sekurang-kurangnya satu jenis'); save({ cats: on ? s.cats.filter((c) => c !== id) : [...s.cats, id] }); };
-  const doDownload = async () => { if (dl && dl !== 'siap') return; setDl('0%'); await downloadAll((d, t) => setDl(Math.round((d / t) * 100) + '%')); setDl('siap'); toast('Semua data tersedia tanpa internet'); };
+  const doDownload = async (p: Pack) => {
+    if (progress[p].value !== null || isReady(p)) return;
+    const failed = await download(p);
+    toast(failed ? `${fmt(failed)} fail gagal. Tekan sekali lagi untuk sambung` : p === 'data' ? 'Kad dan tafsir tersedia tanpa internet' : 'Mushaf tersedia tanpa internet');
+  };
+  const packSub = (p: Pack, size: string) => { const n = progress[p].value; return n !== null ? `Memuat turun ${n}%` : isReady(p) ? 'Siap. Tersedia tanpa internet' : size; };
 
   return (
     <div class="stack">
@@ -65,7 +69,8 @@ export function Settings() {
 
       <div class="section">Data</div>
       <div class="group">
-        <Row onClick={doDownload} title="Muat turun untuk luar talian" sub={dl ? (dl === 'siap' ? 'Siap. Semua data tersedia tanpa internet' : `Memuat turun ${dl}`) : 'Kira-kira 12 MB'} chevron={!dl} />
+        <Row onClick={() => doDownload('data')} title="Kad dan tafsir luar talian" sub={packSub('data', 'Kira-kira 18 MB')} chevron={!isReady('data')} />
+        <Row onClick={() => doDownload('mushaf')} title="Mushaf luar talian" sub={packSub('mushaf', 'Kira-kira 50 MB. Guna Wi-Fi')} chevron={!isReady('mushaf')} />
         <Row href="#/tetapan/sumber" title="Sumber dan lesen" sub={`Versi data ${idx().version}`} />
       </div>
 
