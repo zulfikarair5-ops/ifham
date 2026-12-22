@@ -30,20 +30,21 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webp}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
+        globPatterns: ['**/*.{js,css,html,woff2,ttf,png,svg,webp}', 'data/index.json', 'data/coverage.json', 'data/surah.json'],
         globIgnores: ['fonts/qpc-v1/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: base + 'index.html',
+        // RegExp only: a function here is copied into sw.js as text and cannot see `base`
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.startsWith(base + 'fonts/qpc-v1/') || url.pathname.startsWith(base + 'data/mushaf/'),
+            urlPattern: new RegExp(`${base}(fonts/qpc-v1|data/mushaf)/`),
             handler: 'CacheFirst',
-            options: { cacheName: 'ifham-mushaf', expiration: { maxEntries: 1300 } },
+            options: { cacheName: 'ifham-mushaf', matchOptions: { ignoreVary: true } },
           },
           {
-            urlPattern: ({ url }) => url.pathname.startsWith(base + 'data/roots/') || url.pathname.startsWith(base + 'data/ayat/') || url.pathname.startsWith(base + 'data/tafsir/') || url.pathname.startsWith(base + 'data/tafsir-ms/'),
+            urlPattern: new RegExp(`${base}data/(roots|ayat|tafsir|tafsir-ms)/`),
             handler: 'CacheFirst',
-            options: { cacheName: 'ifham-data', expiration: { maxEntries: 3000 } },
+            options: { cacheName: 'ifham-data', matchOptions: { ignoreVary: true } }, // old versions are pruned in src/offline.ts
           },
         ],
       },

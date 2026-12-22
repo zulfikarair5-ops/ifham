@@ -21,6 +21,8 @@ npm run build        # binaan produksi ke dist/
 | `jalalain-ar.json` | Tafsir al-Jalalayn (al-Mahalli & al-Suyuti), teks Arab, QUL/Tarteel sumber 523 melalui spa5k/tafsir_api (`node scripts/fetch-jalalain.mjs`) | Karya klasik (domain awam) |
 | `jalalain-ms.json` | Terjemahan Melayu petikan Jalalain (draf tidak rasmi oleh Claude), juz 1–30 (1:1–114:6), lengkap | Milik projek |
 | `makna-lemma.csv` | Makna Melayu per lemma, draf berpandukan terjemahan JAKIM | Milik projek |
+| `lemma-kerja.tsv` | Bentuk madhi (kamus) bagi kata kerja yang lemmanya dalam Corpus bukan madhi | Milik projek |
+| `lemma-gabung.json` | Lemma Corpus yang sebenarnya kata kerja yang sama (id lama → id kekal) | Milik projek |
 | `categories.json`, `tags.json`, `surah.json` | Konfigurasi kategori, nama jenis kata dan surah | Milik projek |
 
 Untuk mengubah makna: sunting `data-src/makna-lemma.csv` (lajur `status`: `draf` atau `disemak`), kemudian `npm run build:data`.

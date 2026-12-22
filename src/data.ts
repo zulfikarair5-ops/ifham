@@ -5,7 +5,7 @@ export interface Cat { id: CatId; ms: string; ar: string; tags: string[] }
 export interface Card {
   id: string; lemma: string; group: string; root: string; cat: CatId; freq: number; meaning: string; draft: boolean; order: number; orig: string; origDraft: boolean;
 }
-export interface Index { version: string; total: number; juzTotal: number[]; surahTotal: number[]; cats: Cat[]; cards: Card[] }
+export interface Index { version: string; mushafVersion: string; ord: string; alias: Record<string, string>; total: number; juzTotal: number[]; surahTotal: number[]; cats: Cat[]; cards: Card[] }
 export interface Surah { n: number; ar: string; ms: string; ayat: number; type: string }
 export interface SarfRow { 0: string; 1: string; 2?: string | null }
 export interface LemmaDetail {
@@ -106,16 +106,6 @@ export function loadTafsirMs(n: number) {
   return p;
 }
 
-/** Fetch every data file so the whole app works offline (service worker caches them). */
-export async function downloadAll(onProgress: (done: number, total: number) => void) {
-  const groups = groupsInOrder();
-  const v = index?.version; const files = [...groups.map((g) => `${D}/roots/${g}.json?v=${v}`), ...Array.from({ length: 114 }, (_, i) => `${D}/ayat/${i + 1}.json?v=${v}`)];
-  let done = 0;
-  const queue = [...files];
-  const worker = async () => { while (queue.length) { const f = queue.shift()!; try { await fetch(f); } catch {} onProgress(++done, files.length); } };
-  await Promise.all(Array.from({ length: 6 }, worker));
-}
-
 const strip = (s: string) => s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s/g, '');
 export const arNorm = strip;
 export const isArabic = (s: string) => /[؀-ۿ]/.test(s);
@@ -125,10 +115,12 @@ export type MLine = ['h', number] | ['b'] | ['t', [number, number, number, strin
 const mushafCache = new Map<number, Promise<MLine[]>>();
 const fontReady = new Map<number, Promise<unknown>>();
 export function loadMushafPage(p: number) {
-  if (!mushafCache.has(p)) mushafCache.set(p, fetch(`${D}/mushaf/p${p}.json`).then((r) => r.json()));
+  if (!mushafCache.has(p)) mushafCache.set(p, fetch(`${D}/mushaf/p${p}.json?v=${index?.mushafVersion}`).then((r) => r.json()));
   if (!fontReady.has(p)) {
     const f = new FontFace('qpc' + p, `url(${import.meta.env.BASE_URL}fonts/qpc-v1/p${p}.woff2)`, { display: 'block' });
-    fontReady.set(p, f.load().then((ff) => { (document.fonts as any).add(ff); }).catch(() => {}));
+    fontReady.set(p, f.load().then((ff) => { (document.fonts as any).add(ff); }));
   }
-  return Promise.all([mushafCache.get(p)!, fontReady.get(p)!]).then(([l]) => l);
+  const both = Promise.all([mushafCache.get(p)!, fontReady.get(p)!]).then(([l]) => l);
+  both.catch(() => { mushafCache.delete(p); fontReady.delete(p); }); // offline: allow a retry
+  return both;
 }

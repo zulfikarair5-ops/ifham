@@ -121,12 +121,21 @@ for (const k of Object.keys(tanzil)) {
 console.log('ayat needing merged alignment:', mismatch);
 
 // ---------- Lemmas ----------
+// The Corpus lemma of many verbs is an attested form (yaf'alu, fa'alat, uf'ul ...), not the dictionary form.
+// lemma-kerja.tsv gives the 3MS madhi per id; lemma-gabung.json folds Corpus lemmas that turn out to be the same verb (old id -> kept id).
+const MADHI = new Map(read('lemma-kerja.tsv').trim().split('\n').slice(1).map((l) => { const [id, , madhi] = l.split('\t'); return [id, madhi]; }));
+const MERGE = JSON.parse(read('lemma-gabung.json'));
+// verbs whose madhi is not in use: shown as they are, never labelled madhi
+const NO_MADHI = { 'يَذَرُ': "Fi'l mudhari' — madhinya tidak digunakan", 'يَدَعُ': "Fi'l mudhari' — madhinya jarang digunakan", 'تَعالَ': "Fi'l amr sahaja", 'هاتِ': "Fi'l amr sahaja" };
+// in a madhi, damma means passive, except the pattern fa'ula (hasuna)
+const isPassive = (v) => /\u064f/.test(v) && !/^.\u064e.\u064f.\u064e$/.test(v);
 const lemmas = new Map(); // key -> lemma
 const wordLem = {}; // 's:a' -> [word index -> lemma[]]
 for (const sg of segs) {
   const key = sg.lem + '|' + (sg.root || '');
-  let L = lemmas.get(key);
-  if (!L) { L = { builtinMeaning: sg.builtinMeaning, key, id: 'L' + sha(key, 7), lemma: sg.synthetic || sg.lem, lemRaw: sg.lem, root: sg.root, synthetic: !!sg.synthetic, pgnKey: sg.pgnKey, freq: 0, cats: {}, pos: {}, vf: {}, pgn: {}, passive: 0, forms: {}, occ: [], occSet: new Set(), juz: {}, surah: {}, segForms: {} }; lemmas.set(key, L); }
+  const ownId = 'L' + sha(key, 7), id = MERGE[ownId] || ownId;
+  let L = lemmas.get(id);
+  if (!L) { L = { builtinMeaning: sg.builtinMeaning, key, id, lemma: sg.synthetic || MADHI.get(id) || sg.lem, lemRaw: sg.lem, root: sg.root, synthetic: !!sg.synthetic, pgnKey: sg.pgnKey, freq: 0, cats: {}, pos: {}, vf: {}, pgn: {}, passive: 0, forms: {}, occ: [], occSet: new Set(), juz: {}, surah: {}, segForms: {} }; lemmas.set(id, L); }
   L.freq++;
   const c = catOf(sg); L.cats[c] = (L.cats[c] || 0) + 1;
   const p = posTag(sg); L.pos[p] = (L.pos[p] || 0) + 1;
@@ -201,6 +210,20 @@ const WAZAN = {
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const PGN_MS = { '1S': 'aku', '1P': 'kami', '2MS': 'engkau (lelaki)', '2FS': 'engkau (perempuan)', '2MP': 'kamu semua (lelaki)', '2FP': 'kamu semua (perempuan)', '2D': 'kamu berdua', '2MD': 'kamu berdua', '3MS': 'dia (lelaki)', '3FS': 'dia (perempuan)', '3MP': 'mereka (lelaki)', '3FP': 'mereka (perempuan)', '3D': 'mereka berdua', '3MD': 'mereka berdua (lelaki)', '3FD': 'mereka berdua (perempuan)' };
 const pickForm = (L, k) => { const o = L.segForms[k]; return o ? top(o) : null; };
+// mudhari' in its plain (marfu') form: an attested one if there is one, else restore the damma on sound verbs
+const mudhari = (L) => {
+  const o = L.segForms['IMPF:3MS']; if (!o) return null;
+  const plain = Object.fromEntries(Object.entries(o).filter(([f]) => /[\u064fىي]\u0670?$/.test(f)));
+  if (Object.keys(plain).length) return top(plain);
+  const f = top(o), r = L.root || '';
+  return r && !weak(r) && new Set(r).size === r.length ? f.replace(/[\u064b-\u0650\u0652]$/, '') + '\u064f' : f;
+};
+// amr: singular if attested, else the plural with its waw (the Corpus stores the waw as a separate pronoun)
+const amr = (L) => {
+  const s = pickForm(L, 'IMPV:2MS'); if (s) return s;
+  const p = pickForm(L, 'IMPV:2MP'); if (!p || /[أء]$/.test(L.root || '')) return null; // final hamza: spelling of the plural varies
+  return /\u064f$/.test(p) ? p + 'وا۟' : /\u064e$/.test(p) ? p + 'وْا۟' : p;
+};
 const weak = (r) => r && /[وىيءأؤئا]/.test(r);
 
 function sarfOf(L, G) {
@@ -211,9 +234,9 @@ function sarfOf(L, G) {
     return {
       bab: f === 1 ? 'Bab I (thulathi mujarrad)' : `Bab ${ROMAN[f]}`, wazan: f === 1 ? undefined : w[0],
       table: [
-        ['Madhi (lampau)', L.lemma, 'q'],
-        ['Mudhari\' (kini)', pickForm(L, 'IMPF:3MS') || null, pickForm(L, 'IMPF:3MS') ? 'q' : null],
-        ['Amr (perintah)', pickForm(L, 'IMPV:2MS') || pickForm(L, 'IMPV:2MP') || null, 'q'],
+        ['Madhi (lampau)', NO_MADHI[L.lemma] ? null : L.lemma, 'q'],
+        ['Mudhari\' (kini)', mudhari(L), 'q'],
+        ['Amr (perintah)', amr(L), 'q'],
         ['Masdar', rel('VN')?.lemma || null, 'q'],
         ['Isim fa\'il', rel('ACT_PCPL')?.lemma || null, 'q'],
         ['Isim maf\'ul', rel('PASS_PCPL')?.lemma || null, 'q'],
@@ -235,7 +258,7 @@ function sarfOf(L, G) {
 function baseOf(L) {
   const t = L.mainPos;
   if (L.synthetic) return INDEP.has(L.lemRaw.split(':')[1].split('|')[0].replace('!', '')) && !L.lemRaw.startsWith('PRON:ه|') ? `Kata ganti diri berasingan (dhamir munfasil), ${PGN_MS[L.pgnKey] || ''}` : `Kata ganti bersambung (dhamir muttasil), ${PGN_MS[L.pgnKey] || ''}`;
-  if (L.cat === 'verb') return `Fi'l madhi, ${PGN_MS['3MS']} — bentuk kamus`;
+  if (L.cat === 'verb') return NO_MADHI[L.lemma] || `Fi'l madhi${isPassive(L.lemma) ? ' majhul (pasif)' : ''}, ${PGN_MS['3MS']} — bentuk kamus`;
   const g = Object.keys(L.pgn);
   const d = tags[t] ? tags[t][0] : 'Kata';
   if (L.cat === 'noun' || L.cat === 'adj') {
@@ -262,14 +285,17 @@ const kamus = readK('kamus-uj.json'), kamusOld = readK('kamus.json');
 const cards = [];
 const cov = {}; // id -> "j:c,j:c;s:c,s:c"
 let order = 0, missing = 0;
-for (const G of gList) {
-  for (const L of G.lemmas) {
+// Learning order: words seen at least RARE times first (still clustered by root), rarer ones after them.
+const RARE = 10;
+const all = gList.flatMap((G) => G.lemmas.map((L) => [G, L]));
+for (const [G, L] of [...all.filter(([, L]) => L.freq >= RARE), ...all.filter(([, L]) => L.freq < RARE)]) {
     order++; L.order = order;
     const mm = meanings[L.id] || (L.builtinMeaning ? { m: L.builtinMeaning, d: true } : null);
     if (!mm) missing++;
     cards.push([L.id, L.lemma, G.id, G.root ? [...G.root].join(' ') : '', L.cat, L.freq, mm ? mm.m : '', mm ? (mm.d ? 1 : 0) : 1]);
     cov[L.id] = Object.entries(L.juz).map(([k, v]) => k + ':' + v).join(',') + ';' + Object.entries(L.surah).map(([k, v]) => k + ':' + v).join(',');
-  }
+}
+for (const G of gList) {
   const km = G.root && kamus.roots[G.root];
   const detail = {
     id: G.id, root: G.root ? [...G.root].join(' ') : null, freq: G.freq,
@@ -292,8 +318,6 @@ for (const S of surahs) {
   fs.writeFileSync(path.join(OUT, 'ayat', S.n + '.json'), J(ay));
 }
 
-const version = new Date().toISOString().slice(0, 10) + '-' + sha(JSON.stringify(cards), 6);
-fs.writeFileSync(path.join(OUT, 'index.json'), J({ version, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'coverage.json'), JSON.stringify(cov));
 fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ, pages: JSON.parse(read('pages.json')) }));
 { // mushaf page layout (Madinah 1405, QPC V1 glyphs), one file per page
@@ -313,6 +337,10 @@ fs.writeFileSync(path.join(OUT, 'surah.json'), JSON.stringify({ surahs, juz: JUZ
   for (const [s, arr] of Object.entries(bySurah)) fs.writeFileSync(path.join(OUT, 'tafsir-ms', s + '.json'), JSON.stringify(arr));
   fs.writeFileSync(path.join(OUT, 'tafsir-ms', 'index.json'), JSON.stringify(Object.keys(bySurah).map(Number)));
 }
+// Content hashes, not dates: phones keep their offline copy until the data really changes.
+const hashDir = (...dirs) => { const h = crypto.createHash('sha1'); for (const d of dirs) for (const f of fs.readdirSync(path.join(OUT, d)).sort()) h.update(d + '/' + f).update(fs.readFileSync(path.join(OUT, d, f))); return h.digest('hex').slice(0, 10); };
+const version = hashDir('roots', 'ayat', 'tafsir', 'tafsir-ms'), mushafVersion = hashDir('mushaf');
+fs.writeFileSync(path.join(OUT, 'index.json'), J({ version, mushafVersion, ord: sha(cards.map((c) => c[0]).join(), 8), alias: MERGE, total: totalOcc, juzTotal, surahTotal, cats, cards }));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version }));
 
 // worksheet for drafting meanings
