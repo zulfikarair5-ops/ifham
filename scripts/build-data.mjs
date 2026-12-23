@@ -66,14 +66,19 @@ function pronClass(form, pgn, suff) {
   const k = sk + '|' + p;
   return PRON_CLASS[k] ? k : null;
 }
+const tsv = (f) => read(f).trim().split('\n').slice(1).map((l) => l.split('\t'));
+// Homographs the Corpus files under one lemma (labasa / labisa, dalla / dalla(w) ...): location -> own lemma, root and verb form.
+const SPLIT = new Map(tsv('lemma-asing.tsv').map(([loc, lem, root, vf]) => [loc, { lem, root, vf: vf || null }]));
 const segs = []; // {s,a,w,form,coarse,tag,feats,lem,root,vf,pgn,...}
 for (const line of read('quran-morphology.txt').split('\n')) {
   if (!line) continue;
   const [loc, form, coarse, f] = line.split('\t');
   const [s, a, w] = loc.split(':').map(Number);
   const feats = f.split('|');
+  const own = SPLIT.get(loc);
   const g = (k) => { const x = feats.find((t) => t.startsWith(k + ':')); return x ? x.slice(k.length + 1) : null; };
   const seg = { s, a, w, form, coarse, feats, tag: feats[0], lem: g('LEM'), root: g('ROOT'), vf: g('VF'), pgn: feats.find((t) => PGN.test(t)) || null, suff: feats.includes('SUFF'), pref: feats.includes('PREF') };
+  if (own) { Object.assign(seg, own); SPLIT.delete(loc); }
   if (!seg.lem) {
     if (seg.tag === 'PRON') { const k = pronClass(form, seg.pgn, seg.suff); if (!k) { console.warn('unclassified pronoun', loc, form, f); continue; } seg.lem = 'PRON:' + k; seg.synthetic = PRON_CLASS[k][0]; seg.pgnKey = k.split('|')[1]; seg.builtinMeaning = PRON_CLASS[k][1]; }
     else if (seg.tag === 'INL') { seg.lem = form; }
@@ -81,6 +86,8 @@ for (const line of read('quran-morphology.txt').split('\n')) {
   }
   segs.push(seg);
 }
+
+if (SPLIT.size) throw new Error('lemma-asing.tsv: unknown location ' + [...SPLIT.keys()].join(', '));
 
 // category of a segment
 const catOf = (sg) => {
@@ -125,6 +132,10 @@ console.log('ayat needing merged alignment:', mismatch);
 // lemma-kerja.tsv gives the 3MS madhi per id; lemma-gabung.json folds Corpus lemmas that turn out to be the same verb (old id -> kept id).
 const MADHI = new Map(read('lemma-kerja.tsv').trim().split('\n').slice(1).map((l) => { const [id, , madhi] = l.split('\t'); return [id, madhi]; }));
 const MERGE = JSON.parse(read('lemma-gabung.json'));
+// kerja-betul.tsv: verb form (bab) where the Corpus gives none or a wrong one (R1/R4 = quadriliteral), and the marfu' mudhari' where only a majzum/mansub one is attested.
+const VERB_FIX = new Map(tsv('kerja-betul.tsv').map(([id, , bab, mudhari]) => [id, { bab, mudhari }]));
+// kata-nama.tsv: headwords that are themselves plural/dual (the rest are singular), and the word type where the Corpus wrongly says masdar.
+const NOUN_FIX = new Map(tsv('kata-nama.tsv').map(([id, kata, bil, jenis]) => [id, { kata, bil, jenis }]));
 // verbs whose madhi is not in use: shown as they are, never labelled madhi
 const NO_MADHI = { 'يَذَرُ': "Fi'l mudhari' — madhinya tidak digunakan", 'يَدَعُ': "Fi'l mudhari' — madhinya jarang digunakan", 'تَعالَ': "Fi'l amr sahaja", 'هاتِ': "Fi'l amr sahaja" };
 // in a madhi, damma means passive, except the pattern fa'ula (hasuna)
@@ -135,7 +146,7 @@ for (const sg of segs) {
   const key = sg.lem + '|' + (sg.root || '');
   const ownId = 'L' + sha(key, 7), id = MERGE[ownId] || ownId;
   let L = lemmas.get(id);
-  if (!L) { L = { builtinMeaning: sg.builtinMeaning, key, id, lemma: sg.synthetic || MADHI.get(id) || sg.lem, lemRaw: sg.lem, root: sg.root, synthetic: !!sg.synthetic, pgnKey: sg.pgnKey, freq: 0, cats: {}, pos: {}, vf: {}, pgn: {}, passive: 0, forms: {}, occ: [], occSet: new Set(), juz: {}, surah: {}, segForms: {} }; lemmas.set(id, L); }
+  if (!L) { L = { builtinMeaning: sg.builtinMeaning, key, id, lemma: sg.synthetic || MADHI.get(id) || NOUN_FIX.get(id)?.kata || sg.lem, lemRaw: sg.lem, root: sg.root, synthetic: !!sg.synthetic, pgnKey: sg.pgnKey, freq: 0, cats: {}, pos: {}, vf: {}, pgn: {}, passive: 0, forms: {}, occ: [], occSet: new Set(), juz: {}, surah: {}, segForms: {} }; lemmas.set(id, L); }
   L.freq++;
   const c = catOf(sg); L.cats[c] = (L.cats[c] || 0) + 1;
   const p = posTag(sg); L.pos[p] = (L.pos[p] || 0) + 1;
@@ -171,7 +182,8 @@ const mergeForms = (forms) => {
   }).sort((a, b) => b[1] - a[1]);
 };
 const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
-for (const L of lemmas.values()) { L.cat = top(L.cats); L.mainPos = top(L.pos); }
+for (const L of lemmas.values()) { L.cat = top(L.cats); L.mainPos = NOUN_FIX.get(L.id)?.jenis || top(L.pos); }
+for (const [f, m] of [['kerja-betul.tsv', VERB_FIX], ['kata-nama.tsv', NOUN_FIX]]) for (const id of m.keys()) if (!lemmas.has(id)) throw new Error(f + ': unknown card ' + id);
 
 // ---------- Malay meanings ----------
 const meanings = {};
@@ -206,12 +218,27 @@ const WAZAN = {
   10: ['ٱسْتَفْعَلَ', 'يَسْتَفْعِلُ', 'ٱسْتِفْعَال', 'مُسْتَفْعِل', 'مُسْتَفْعَل'],
   11: ['ٱفْعَالَّ', 'يَفْعَالُّ', 'ٱفْعِيلَال', 'مُفْعَالّ', '—'],
   12: ['ٱفْعَوْعَلَ', 'يَفْعَوْعِلُ', 'ٱفْعِيعَال', 'مُفْعَوْعِل', '—'],
+  R1: ['فَعْلَلَ', 'يُفَعْلِلُ', 'فَعْلَلَة', 'مُفَعْلِل', 'مُفَعْلَل'],
+  R4: ['ٱفْعَلَلَّ', 'يَفْعَلِلُّ', 'ٱفْعِلَّال', 'مُفْعَلِلّ', '—'],
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const PGN_MS = { '1S': 'aku', '1P': 'kami', '2MS': 'engkau (lelaki)', '2FS': 'engkau (perempuan)', '2MP': 'kamu semua (lelaki)', '2FP': 'kamu semua (perempuan)', '2D': 'kamu berdua', '2MD': 'kamu berdua', '3MS': 'dia (lelaki)', '3FS': 'dia (perempuan)', '3MP': 'mereka (lelaki)', '3FP': 'mereka (perempuan)', '3D': 'mereka berdua', '3MD': 'mereka berdua (lelaki)', '3FD': 'mereka berdua (perempuan)' };
+const babOf = (L) => VERB_FIX.get(L.id)?.bab || top(L.vf) || '1';
+const babMs = (f) => (f === '1' ? 'Bab I (thulathi mujarrad)' : f === 'R1' ? "Ruba'i mujarrad" : f === 'R4' ? "Ruba'i mazid" : `Bab ${ROMAN[f]}`);
+// Same root and bab, but the noun is not derived from the verb in the sense used in the Quran (verb id -> noun ids)
+const UNRELATED = new Set([
+  'L99d6aba|L96c5fc4', // بئس / بائس
+  'L89b7963|L68e3d06', // نعم / ناعمة
+  'Le21eb81|L3cee3d7', // عقر / عاقر
+  'Lf6740ab|Lc0cc88b', // مرج / مارج
+  'L5f810d0|L3f0e1a7', // فرض / فارض
+  'L6c4d44b|L2a70a09', // طاب / طوبى
+  'L5b1cd28|Ledad7d9', // تعال (marilah) / متعال
+]);
 const pickForm = (L, k) => { const o = L.segForms[k]; return o ? top(o) : null; };
 // mudhari' in its plain (marfu') form: an attested one if there is one, else restore the damma on sound verbs
 const mudhari = (L) => {
+  const own = VERB_FIX.get(L.id)?.mudhari; if (own) return own;
   const o = L.segForms['IMPF:3MS']; if (!o) return null;
   const plain = Object.fromEntries(Object.entries(o).filter(([f]) => /[\u064fىي]\u0670?$/.test(f)));
   if (Object.keys(plain).length) return top(plain);
@@ -227,12 +254,11 @@ const amr = (L) => {
 const weak = (r) => r && /[وىيءأؤئا]/.test(r);
 
 function sarfOf(L, G) {
-  const vf = top(L.vf);
+  const f = babOf(L), w = WAZAN[f];
   if (L.cat === 'verb') {
-    const f = +(vf || 1), w = WAZAN[f] || WAZAN[1];
-    const rel = (tag) => G.lemmas.find((x) => x !== L && x.pos[tag] && (top(x.vf) || '1') === String(f));
+    const rel = (tag) => G.lemmas.find((x) => x !== L && x.pos[tag] && !NOUN_FIX.get(x.id)?.jenis && babOf(x) === f && !UNRELATED.has(L.id + '|' + x.id));
     return {
-      bab: f === 1 ? 'Bab I (thulathi mujarrad)' : `Bab ${ROMAN[f]}`, wazan: f === 1 ? undefined : w[0],
+      bab: babMs(f), wazan: f === '1' ? undefined : w[0],
       table: [
         ['Madhi (lampau)', NO_MADHI[L.lemma] ? null : L.lemma, 'q'],
         ['Mudhari\' (kini)', mudhari(L), 'q'],
@@ -241,16 +267,16 @@ function sarfOf(L, G) {
         ['Isim fa\'il', rel('ACT_PCPL')?.lemma || null, 'q'],
         ['Isim maf\'ul', rel('PASS_PCPL')?.lemma || null, 'q'],
       ].filter((r) => r[1]),
-      pattern: { madhi: w[0], mudhari: f === 1 ? null : w[1], masdar: f === 1 ? null : w[2], fail: w[3], maful: w[4] === '—' ? null : w[4] },
+      pattern: { madhi: w[0], mudhari: f === '1' ? null : w[1], masdar: f === '1' ? null : w[2], fail: w[3], maful: w[4] === '—' ? null : w[4] },
       passive: L.passive || 0,
       weak: weak(L.root),
     };
   }
   if (L.cat === 'noun' || L.cat === 'adj') {
-    const deriv = ['VN', 'ACT_PCPL', 'PASS_PCPL'].find((t) => L.pos[t]);
+    const deriv = ['VN', 'ACT_PCPL', 'PASS_PCPL'].find((t) => L.pos[t] && !NOUN_FIX.get(L.id)?.jenis);
     const out = {};
-    if (deriv) { out.deriv = tags[deriv][0]; out.derivAr = tags[deriv][1]; const f = +(vf || 1); out.bab = f === 1 ? 'Bab I (thulathi mujarrad)' : `Bab ${ROMAN[f]}`; const w = WAZAN[f]; if (deriv === 'ACT_PCPL') out.wazan = w[3]; else if (deriv === 'PASS_PCPL') out.wazan = w[4] === '—' ? undefined : w[4]; else if (f > 1) out.wazan = w[2];
-      const verb = G.lemmas.find((x) => x.cat === 'verb' && (top(x.vf) || '1') === String(f)); if (verb) out.verb = verb.lemma; }
+    if (deriv) { out.deriv = tags[deriv][0]; out.derivAr = tags[deriv][1]; out.bab = babMs(f); if (deriv === 'ACT_PCPL') out.wazan = w[3]; else if (deriv === 'PASS_PCPL') out.wazan = w[4] === '—' ? undefined : w[4]; else if (f !== '1') out.wazan = w[2];
+      const verb = G.lemmas.find((x) => x.cat === 'verb' && babOf(x) === f && !UNRELATED.has(x.id + '|' + L.id)); if (verb) out.verb = verb.lemma; }
     return Object.keys(out).length ? out : null;
   }
   return null;
@@ -262,6 +288,7 @@ function baseOf(L) {
   const g = Object.keys(L.pgn);
   const d = tags[t] ? tags[t][0] : 'Kata';
   if (L.cat === 'noun' || L.cat === 'adj') {
+    const bil = NOUN_FIX.get(L.id)?.bil; if (bil) return `${d}, ${bil}`;
     const fem = L.lemma.endsWith('ة') || L.lemma.endsWith('ةٌ');
     return `${d}, mufrad${fem ? ' muannath' : ''}`;
   }
@@ -278,7 +305,7 @@ const juzTotal = Array(31).fill(0), surahTotal = Array(115).fill(0);
 for (const sg of segs) { juzTotal[juzOf(sg.s, sg.a)]++; surahTotal[sg.s]++; }
 
 // Kamus: 'Umdat al-Huffaz excerpts (word) + our Malay summaries based on Jabal's al-Mu'jam al-Ishtiqaqi (root).
-// Malay = unofficial Claude draft. data-src/kamus-uj.json
+// Malay = unofficial Claude draft. data-src/kamus-uj.json (verses quoted in the Arabic excerpts are corrected to the mushaf)
 // Transition: roots/words not yet in kamus-uj.json fall back to the old al-Mufradat + Maqayis data (kamus.json).
 const readK = (f) => { const p = path.join(SRC, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : { roots: {}, lemmas: {} }; };
 const kamus = readK('kamus-uj.json'), kamusOld = readK('kamus.json');
