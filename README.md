@@ -23,10 +23,17 @@ npm run build        # binaan produksi ke dist/
 | `makna-lemma.csv` | Makna Melayu per lemma, draf berpandukan terjemahan JAKIM | Milik projek |
 | `lemma-kerja.tsv` | Bentuk madhi (kamus) bagi kata kerja yang lemmanya dalam Corpus bukan madhi | Milik projek |
 | `lemma-gabung.json` | Lemma Corpus yang sebenarnya kata kerja yang sama (id lama → id kekal) | Milik projek |
+| `lemma-asing.tsv` | Lokasi kata yang Corpus campurkan di bawah satu lemma (contoh لَبِسَ dan لَبَسَ) → lemma, akar dan bab sendiri | Milik projek |
+| `kerja-betul.tsv` | Bab yang tiada/silap dalam Corpus (R1/R4 = ruba'i) dan mudhari' marfu' bagi kata kerja yang hanya muncul majzum/mansub | Milik projek |
+| `kata-nama.tsv` | Kata nama yang bentuk kadnya jamak atau muthanna (selainnya mufrad), dan jenis kata yang silap dilabel masdar | Milik projek |
+| `kamus-uj.json` | Petikan 'Umdat al-Huffaz (al-Samin al-Halabi, Shamela 17829) dan ringkasan Melayu kami berpandukan al-Mu'jam al-Isytiqaqi (Jabal, Shamela 21017) | Teks Arab 'Umdat: domain awam; kitab Jabal berhak cipta, jangan salin teksnya |
+| `kamus.json` | Data lama al-Mufradat dan Maqayis, dipakai hanya bila tiada dalam `kamus-uj.json` | Teks Arab: domain awam |
 | `categories.json`, `tags.json`, `surah.json` | Konfigurasi kategori, nama jenis kata dan surah | Milik projek |
+
+Ayat Al-Quran dan rujukannya di dalam petikan 'Umdat dibetulkan terus dalam `kamus-uj.json` mengikut mushaf (edisi digitalnya ada silap taip). Jangan jana semula fail itu tanpa memasukkan semula pembetulan tersebut.
 
 Untuk mengubah makna: sunting `data-src/makna-lemma.csv` (lajur `status`: `draf` atau `disemak`), kemudian `npm run build:data`.
 
 ## Deploy
 
-Netlify membina dari cawangan `main` menggunakan `netlify.toml`.
+GitHub Pages membina dari cawangan `main` melalui `.github/workflows/pages.yml`.

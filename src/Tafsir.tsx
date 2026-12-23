@@ -9,6 +9,10 @@ function Body({ text }: { text: string }) {
   return <>{text.replace(/﴿\s*([^﴾]*?)\s*﴾/g, '($1)')}</>;
 }
 
+// Ayat whose commentary carries a report that hadith scholars reject. The book's text stays as it is; the reader is told.
+const GHARANIQ = 'Kisah «al-gharaniq» dalam huraian ini ditolak ulama hadis: Ibn Khuzaimah menyatakan ia rekaan golongan zindik, al-Baihaqi menyatakan ia tidak sabit dari segi riwayat, dan Ibn Kathir menyatakan semua jalannya mursal tanpa sanad yang sahih. Teks kitab dikekalkan seperti asal.';
+const NOTES: Record<string, string> = { '22:52': GHARANIQ, '22:53': GHARANIQ };
+
 export function Jalalain({ s, a }: { s: number; a: number /* 1-based */ }) {
   const [on, setOn] = useState(false);
   const [text, setText] = useState<string | null | undefined>(undefined); // undefined = loading, null = failed
@@ -39,6 +43,11 @@ export function Jalalain({ s, a }: { s: number; a: number /* 1-based */ }) {
           {text === undefined && <div class="skel" style={{ height: '64px' }} />}
           {text === null && <div class="foot muted">Tafsir tidak dapat dimuat. Semak sambungan internet dan cuba lagi.</div>}
           {text === '' && <div class="foot muted">Tafsir Jalalain tiada huraian khusus untuk ayat ini.</div>}
+          {text && NOTES[`${s}:${a}`] && (
+            <div class="tafsir-note" role="note">
+              <b>Perhatian</b> {NOTES[`${s}:${a}`]} <a href="https://shamela.ws/book/37458/5815" target="_blank" rel="noopener">Rujukan: Fath al-Bayan 9/68</a>
+            </div>
+          )}
           {text && <p class="tafsir-ar" lang="ar" dir="rtl"><Body text={text} /></p>}
           {text && <div class="tafsir-src">Tafsir al-Jalalayn · al-Mahalli &amp; al-Suyuti</div>}
           {text && ms && (
