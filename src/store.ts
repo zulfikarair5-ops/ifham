@@ -6,7 +6,7 @@ const KEY = 'ifham:v1';
 export interface Report { id: string; lemma: string; note: string; at: number }
 export interface State {
   known: Record<string, number>; // lemma id -> time marked
-  cursor: number; // order (1-based) of the next card in the main sequence
+  cursor: number; // `order` of the current card in the main sequence, 0 = start
   cats: CatId[];
   arabicScale: number; // 0.8 – 1.6
   theme: 'dark' | 'light' | 'system';
@@ -24,7 +24,7 @@ export interface State {
   offline: { data?: string; mushaf?: string }; // version of each pack stored for offline use
 }
 const ALL: CatId[] = ['verb', 'noun', 'adj', 'propn', 'pron', 'part'];
-const initial: State = { known: {}, cursor: 1, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0, edits: {}, focus: null, showTr: false, lastRead: 0, lastPage: 0, skip: {}, sess: 0, ord: '', offline: {} };
+const initial: State = { known: {}, cursor: 0, cats: ALL, arabicScale: 1, theme: 'dark', onboarded: false, reports: [], lastExportKnown: 0, edits: {}, focus: null, showTr: false, lastRead: 0, lastPage: 0, skip: {}, sess: 0, ord: '', offline: {} };
 
 function load(): State {
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) return { ...initial, ...s }; } catch {}
@@ -64,7 +64,7 @@ export function migrate(o = order) {
   const move = <T,>(r: Record<string, T>) => { const out = { ...r }; for (const [a, b] of Object.entries(o.alias)) if (a in out) { if (!(b in out)) out[b] = out[a]; delete out[a]; } return out; };
   const known = move(s.known), skip = move(s.skip);
   for (const id in skip) if (known[id]) delete skip[id];
-  save({ known, skip, edits: move(s.edits), cursor: 1, focus: s.focus && { kind: s.focus.kind, n: s.focus.n }, ord: o.ord });
+  save({ known, skip, edits: move(s.edits), cursor: 0, focus: s.focus && { kind: s.focus.kind, n: s.focus.n }, ord: o.ord });
 }
 export function exportJSON() {
   const s = state.value;
@@ -74,7 +74,7 @@ export function exportJSON() {
 export function importJSON(text: string) {
   const d = JSON.parse(text);
   if (d.app !== 'ifham' || typeof d.known !== 'object') throw new Error('Fail ini bukan sandaran Ifham.');
-  save({ known: d.known, cursor: d.cursor || 1, cats: d.cats || ALL, reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || 'dark', edits: d.edits || {}, focus: null, onboarded: true, skip: d.skip || {}, sess: d.sess || 0, ord: d.ord || '' });
+  save({ known: d.known, cursor: d.cursor || 0, cats: d.cats || ALL, reports: d.reports || [], arabicScale: d.arabicScale || 1, theme: d.theme || 'dark', edits: d.edits || {}, focus: null, onboarded: true, skip: d.skip || {}, sess: d.sess || 0, ord: d.ord || '' });
   migrate();
 }
 export const resetAll = () => { localStorage.removeItem(KEY); state.value = { ...initial, onboarded: true, offline: state.value.offline }; save({}); migrate(); };

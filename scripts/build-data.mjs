@@ -312,7 +312,7 @@ const kamus = readK('kamus-uj.json'), kamusOld = readK('kamus.json');
 const cards = [];
 const cov = {}; // id -> "j:c,j:c;s:c,s:c"
 let order = 0, missing = 0;
-// Learning order: words seen at least RARE times first (still clustered by root), rarer ones after them.
+// Card numbers (the app teaches rarest first, see learningCards in src/data.ts): words seen at least RARE times first (still clustered by root), rarer ones after them.
 const RARE = 10;
 const all = gList.flatMap((G) => G.lemmas.map((L) => [G, L]));
 for (const [G, L] of [...all.filter(([, L]) => L.freq >= RARE), ...all.filter(([, L]) => L.freq < RARE)]) {

@@ -1,6 +1,6 @@
 # Ifham (افهم)
 
-App web peribadi (PWA, iPhone dahulu) untuk belajar makna setiap perkataan Al-Quran, satu lemma satu kad, disusun ikut kekerapan dan dikumpul ikut akar.
+App web peribadi (PWA, iPhone dahulu) untuk belajar makna setiap perkataan Al-Quran, satu lemma satu kad, disusun daripada yang paling jarang muncul kepada yang paling kerap.
 
 ## Bina
 

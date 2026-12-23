@@ -22,6 +22,7 @@ export interface GroupDetail { id: string; root: string | null; freq: number; le
 export type Ayah = [string[], string, string[]]; // words, Basmeih, per-word card orders ('12.345')
 
 let index: Index | null = null;
+let learning: Card[] = [];
 let byId = new Map<string, Card>();
 let byGroup = new Map<string, Card[]>();
 let surahs: Surah[] = [];
@@ -37,7 +38,10 @@ export async function loadCore() {
   const cards: Card[] = ix.cards.map((c: any[], i: number) => ({
     id: c[0], lemma: c[1], group: c[2], root: c[3], cat: c[4], freq: c[5], meaning: c[6], draft: !!c[7], order: i + 1, orig: c[6], origDraft: !!c[7],
   }));
-  index = { ...ix, cards };
+  // `ord` tells saved progress that the learning order changed, see migrate()
+  index = { ...ix, cards, ord: ix.ord + '-jarang' };
+  // Learning order: fewest occurrences first. Ties keep the data order (common roots first, same root together).
+  learning = [...cards].sort((a, b) => a.freq - b.freq || a.order - b.order);
   byId = new Map(cards.map((c) => [c.id, c]));
   byGroup = new Map();
   for (const c of cards) { const a = byGroup.get(c.group) || []; a.push(c); byGroup.set(c.group, a); }
@@ -45,6 +49,8 @@ export async function loadCore() {
   return index!;
 }
 export const idx = () => index!;
+/** cards in the order they are taught; `order` is only their number in the data files */
+export const learningCards = () => learning;
 export const byOrder = (o: number) => index!.cards[o - 1];
 /** apply the user's own meaning corrections on top of the bundled drafts */
 export function applyEdits(edits: Record<string, { m: string; ok: boolean }>) {

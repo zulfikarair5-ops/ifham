@@ -4,7 +4,8 @@ import { state, save } from '../store';
 import { IconArrow, IconCheck } from '../ui';
 
 export function Onboarding() {
-  const first = idx().cards.slice(0, 50);
+  // common words are the ones a learner most likely knows already
+  const first = [...idx().cards].sort((a, b) => b.freq - a.freq).slice(0, 50);
   const [picked, setPicked] = useState<Record<string, boolean>>(() => Object.fromEntries(first.filter((c) => state.value.known[c.id]).map((c) => [c.id, true])));
   const standalone = (navigator as any).standalone || matchMedia('(display-mode: standalone)').matches;
   const start = () => {
@@ -21,9 +22,9 @@ export function Onboarding() {
         <div class="title3" style={{ marginTop: '6px' }}>Fahami setiap perkataan Al-Quran, satu kad satu perkataan.</div>
       </div>
       <div class="panel stack steps" style={{ gap: '14px' }}>
-        <div class="row"><span class="stepno">1</span><div class="grow">Kad disusun ikut <b>kekerapan</b>: perkataan yang paling banyak muncul datang dahulu, dikumpul ikut akar.</div></div>
+        <div class="row"><span class="stepno">1</span><div class="grow">Kad bermula dengan perkataan yang <b>paling jarang</b> muncul dalam Al-Quran, kemudian beralih kepada yang lebih kerap.</div></div>
         <div class="row"><span class="stepno">2</span><div class="grow">Tekan <b>Faham</b> bila anda tahu maknanya. Sekali tekan sudah cukup.</div></div>
-        <div class="row"><span class="stepno">3</span><div class="grow">Beberapa ratus kad pertama sudah meliputi lebih separuh teks Al-Quran.</div></div>
+        <div class="row"><span class="stepno">3</span><div class="grow">Mahu fokus? Pilih satu surah dan belajar perkataan di dalamnya sahaja.</div></div>
       </div>
       {!standalone && (
         <div class="panel">
