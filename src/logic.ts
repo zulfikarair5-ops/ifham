@@ -1,5 +1,5 @@
 import { computed } from '@preact/signals';
-import { idx, loadCoverage, coverageSync, type Card } from './data';
+import { idx, learningCards, loadCoverage, coverageSync, type Card } from './data';
 import { state } from './store';
 
 export const selected = (c: Card) => state.value.cats.includes(c.cat);
@@ -51,9 +51,7 @@ const focusCache = new Map<string, Card[]>();
 export function focusList(kind: 'juz' | 'surah', n: number): Card[] {
   const key = kind + n; const hit = focusCache.get(key); if (hit) return hit;
   const cov = coverageSync(); if (!cov) return [];
-  const rows: { c: Card; n: number }[] = [];
-  for (const c of idx().cards) { const h = cov.get(c.id)?.[kind].find((p) => p[0] === n); if (h) rows.push({ c, n: h[1] }); }
-  const list = rows.sort((a, b) => b.n - a.n || a.c.order - b.c.order).map((r) => r.c);
+  const list = learningCards().filter((c) => cov.get(c.id)?.[kind].some((p) => p[0] === n));
   focusCache.set(key, list); return list;
 }
 export const focusLabel = (f: { kind: 'juz' | 'surah'; n: number }, surahMs: (n: number) => string) => (f.kind === 'juz' ? `Juz ${f.n}` : surahMs(f.n));
@@ -61,14 +59,14 @@ const NONE: ReadonlySet<string> = new Set();
 /** words the session draws from, and where the learner is in them */
 function queue(): { list: Card[]; at: number } {
   const s = state.value;
-  if (!s.focus) return { list: idx().cards, at: Math.max(0, s.cursor - 1) };
-  const list = focusList(s.focus.kind, s.focus.n);
-  return { list, at: Math.max(0, list.findIndex((c) => c.order === s.focus!.cur)) };
+  const list = s.focus ? focusList(s.focus.kind, s.focus.n) : learningCards();
+  const cur = s.focus ? s.focus.cur : s.cursor;
+  return { list, at: Math.max(0, list.findIndex((c) => c.order === cur)) };
 }
 const learnable = (c: Card, not: ReadonlySet<string>) => selected(c) && !state.value.known[c.id] && !not.has(c.id);
 const byDue = (list: Card[], not: ReadonlySet<string>) => {
   const { skip } = state.value;
-  return list.filter((c) => skip[c.id] && learnable(c, not)).sort((a, b) => skip[a.id].due - skip[b.id].due || a.order - b.order);
+  return list.filter((c) => skip[c.id] && learnable(c, not)).sort((a, b) => skip[a.id].due - skip[b.id].due);
 };
 /** next new word from the learner's place; skipped words only when nothing new is left */
 export function nextCard(not: ReadonlySet<string> = NONE): Card | undefined {
